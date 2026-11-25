@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+<p><small><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></small></p>
+<article>
+{{ content }}
+</article>

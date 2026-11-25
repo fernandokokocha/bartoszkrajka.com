@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} – {% endif %}{{ site.title }}</title>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header>
+<a class="site-name" href="/">{{ site.title }}</a>
+<nav aria-label="Site">
+{%- for item in site.nav %}
+<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+{%- endfor %}
+</nav>
+</header>
+<main>
+{{ content }}
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="/assets/code.js"></script>
+</body>
+</html>

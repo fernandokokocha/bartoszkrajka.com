@@ -1,3 +1,15 @@
 title: Bartosz Krajka
 url: https://bartoszkrajka.com
 permalink: /:year/:month/:day/:title/
+defaults:
+  - scope:
+      type: posts
+    values:
+      layout: post
+nav:
+  - title: Writing
+    url: /writing/
+  - title: Projects
+    url: /projects/
+  - title: About
+    url: /about/
