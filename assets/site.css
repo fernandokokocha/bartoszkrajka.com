@@ -40,6 +40,22 @@ nav a { margin-right: 12px; text-decoration: none; }
 nav a:last-child { margin-right: 0; }
 nav a[aria-current] { text-decoration: underline; }
 
+figure { margin: 0 0 1em; }
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+th > :first-child, td > :first-child { margin-top: 0; }
+th > :last-child, td > :last-child { margin-bottom: 0; }
+
 pre {
   overflow: auto;
   padding: 12px;
