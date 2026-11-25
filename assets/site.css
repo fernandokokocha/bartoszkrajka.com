@@ -7,6 +7,8 @@
   --code-background: #0E1013;
   --code-string: #9FD39F;
   --code-comment: #7A828E;
+  --code-keyword: #FF8FC7;
+  --code-name: #7CC4FF;
 }
 
 * { box-sizing: border-box; }
@@ -64,3 +66,5 @@ pre {
 }
 .hljs-string { color: var(--code-string); }
 .hljs-comment { color: var(--code-comment); font-style: italic; }
+.hljs-keyword, .hljs-built_in, .hljs-literal { color: var(--code-keyword); }
+.hljs-title, .hljs-type { color: var(--code-name); }
