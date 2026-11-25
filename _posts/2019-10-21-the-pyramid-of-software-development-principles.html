@@ -1,0 +1,170 @@
+---
+title: The pyramid of software development principles
+date: '2019-10-21 04:36:33 +0000'
+last_modified_at: '2022-03-24 12:30:36 +0000'
+permalink: "/2019/10/21/the-pyramid-of-software-development-principles/"
+wordpress_id: 882
+guid: https://bartoszkrajka.com/?p=882
+categories:
+- Programming
+tags:
+- boy scout rule
+- clean code
+- design patterns
+- dry
+- kiss
+- principles
+- pyramid
+- SOLID
+- YAGNI
+excerpt: "<p>This post was originally posted on medium. Here I paste it and give it
+  a fresh look in a few places. Was anyone else ever under impression that&nbsp;principles
+  of software development are a mess?</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph"><em>This post was originally posted </em><a href="https://medium.com/@bartoszkrajka/principle-of-software-development-principles-f0143d6f405"><em>on medium</em></a><em>. Here I paste it and give it a fresh look in a few places.</em></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Was anyone else ever under impression that&nbsp;principles of software development are a mess?</strong></p>
+
+
+
+<!--more-->
+
+
+
+<p class="wp-block-paragraph">Take a look at the following list of arbitrarily chosen, but — I believe — a fair list of software development principles. I&#8217;m pretty sure most programmers come across them sooner than later.</p>
+
+
+
+<ul class="wp-block-list"><li><a href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself" target="_blank" rel="noreferrer noopener">DRY</a></li><li><a href="https://en.wikipedia.org/wiki/KISS_principle" target="_blank" rel="noreferrer noopener">KISS</a></li><li>Make it work, make it right, make it fast</li><li>Be&nbsp;<a href="https://en.wikipedia.org/wiki/Agile_software_development" target="_blank" rel="noreferrer noopener">agile</a></li><li><a href="https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it" target="_blank" rel="noreferrer noopener">YAGNI</a></li><li>Write&nbsp;<a href="https://gist.github.com/wojteklu/73c6914cc446146b8b533c0988cf8d29" target="_blank" rel="noreferrer noopener">clean code</a></li><li><a href="https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)" target="_blank" rel="noreferrer noopener">SOLID</a></li><li>Use&nbsp;<a href="https://en.wikipedia.org/wiki/Software_design_pattern" target="_blank" rel="noreferrer noopener">design patterns</a></li><li>Be consistent</li><li><a href="https://en.wikipedia.org/wiki/Principle_of_least_astonishment" target="_blank" rel="noreferrer noopener">Principle of least surprise</a></li><li><a href="http://programmer.97things.oreilly.com/wiki/index.php/The_Boy_Scout_Rule" target="_blank" rel="noreferrer noopener">Boy scout rule</a></li></ul>
+
+
+
+<p class="wp-block-paragraph">11 rules (15 if SOLID counts for 5).</p>
+
+
+
+<p class="wp-block-paragraph">Each of those is very popular. Each seems very reasonable. However, it’s not like I challenge my code every second against each and every principle. Do you?</p>
+
+
+
+<p class="wp-block-paragraph">Yes, sometimes I immerse into a single one — I code with a strong resolution that&nbsp;<em>this code will be clean af, Uncle, you’ll be proud</em>. Or:&nbsp;<em>this stuff is going to be almost like that one — let’s not repeat ourselves, extract that stuff, extract it, now</em>. Some of them naturally take me over.</p>
+
+
+
+<p class="wp-block-paragraph">Following a relatively small group of the principles — fine. But following all of them constantly — I doubt if anyone does that. And yet we are reminded to follow this rule and that rule, eventually ending up with such a big pile.</p>
+
+
+
+<p class="wp-block-paragraph">And after I thought about it, I discovered&nbsp;<strong>that there’s a worse problem than the quantity of the principles.</strong></p>
+
+
+
+<p class="wp-block-paragraph">They all make perfect sense in isolation from the others:</p>
+
+
+
+<ul class="wp-block-list"><li>After learning SOLID I almost despised people that don’t follow it. No excuses.</li><li>DRY &#8211; come on, why would you want to repeat yourself? Are you stupid or something?</li><li>And being consistent — perfect. Nobody likes inconsistent code. All the styleguides agree — you better turn a blind eye on our rules if your team decides otherwise.</li><li>…and so on</li></ul>
+
+
+
+<p class="wp-block-paragraph">Now the scary part —&nbsp;<strong>in reality, some principles can stand in contradiction to each other:</strong></p>
+
+
+
+<ul class="wp-block-list"><li><strong>YAGNI&nbsp;</strong>vs&nbsp;<strong>SOLID.&nbsp;</strong>I&#8217;ve seen many times pull requests that consisted of solid but unnecessary code. Which is better? Speculative solid code or no code at all? </li><li><strong>Boy scout rule</strong>&nbsp;vs&nbsp;<strong>be consistent</strong>. When the code is a mess, but somehow “organized” mess, consistent across all the system — do you stick to the current way, or clean it up?</li><li><strong>KISS</strong>&nbsp;vs&nbsp;<strong>design patterns.&nbsp;</strong>Design patterns always add complexity, don’t they?</li></ul>
+
+
+
+<p class="wp-block-paragraph">I’ve been facing this kind of dilemmas many times. Principle A on one side, Principle B on the other side. You can&#8217;t have both. I’ve been looking for a sweet spot between two opposite virtues along the common axis. I’ve been trying to find a good defense line against accusations like “this solution isn’t consistent”.</p>
+
+
+
+<p class="wp-block-paragraph">In such situations, I was forced to chose one principle over another.&nbsp;<strong>Apparently, some principles are more important than others. </strong></p>
+
+
+
+<p class="wp-block-paragraph">Unfortunately, none of them compare its importance to the others (<em>make it work, make it right, make it fast&nbsp;</em>is close, though). That’s a bummer. Here is my proposition.</p>
+
+
+
+<p class="wp-block-paragraph">I took them 11 principles (<em>well, almost</em>) and laid them on a pyramid, so that the ones below are the foundations for the ones above them — kind of like&nbsp;<a href="https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs" target="_blank" rel="noreferrer noopener">Maslow’s one</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The idea behind the pyramid is that you shouldn’t undermine the lower layers at the expense of higher layers.</strong></p>
+
+
+
+<p class="wp-block-paragraph">I would like to stress that every single principle is close to my heart. However, as given previously, conflicts happen. Ideally, each is implemented, but in a scope that doesn’t interfere with the ones below. I will use the terms &#8220;more important&#8221; and &#8220;less important&#8221;, by which I explicitly mean &#8220;when they are at odds&#8221;.</p>
+
+
+
+<p class="wp-block-paragraph">In other words, it’s good to let a rule go, if another one is:</p>
+
+
+
+<ul class="wp-block-list"><li>lower on the pyramid</li><li>already in place</li><li>in conflict</li></ul>
+
+
+
+<p class="wp-block-paragraph">You can think of the pyramid as presenting the right order of which rules to follow. When you follow it bottom-up, you can&#8217;t be wrong.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>Please keep in mind that this is only a skeleton. A lot of circumstances can influence the positions. Yet I still think this reflects pretty well my current understanding of what’s important, and maybe start some interesting discussions.</p></blockquote>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="982" height="653" src="/wp-content/uploads/2022/03/pyramid.png" alt="" class="wp-image-1087" srcset="/wp-content/uploads/2022/03/pyramid.png 982w, /wp-content/uploads/2022/03/pyramid-300x199.png 300w, /wp-content/uploads/2022/03/pyramid-768x511.png 768w, /wp-content/uploads/2022/03/pyramid-676x450.png 676w" sizes="auto, (max-width: 982px) 100vw, 982px" /><figcaption>The pyramid of software development principles </figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Let&#8217;s elaborate the principles bottom-up (&#8220;more important&#8221; to &#8220;least important&#8221;):</p>
+
+
+
+<ul class="wp-block-list"><li><strong>Make it work.&nbsp;</strong>This is the first most important principle in your everyday job. This may be obvious, but it’s good to remember that all the follow-up principles work best on code that does the job. </li><li><strong>YAGNI.</strong>&nbsp;The second most important thing to assure is to remove unnecessary code. Because we first made it work, all the logic is already in the code &#8211; we won&#8217;t need to add any code that brings business value. YAGNI on top of that guarantees that we don&#8217;t have unnecessary code as well. </li><li><strong>Principle of least surprise.</strong>&nbsp;Now let’s make sure that the remaining code surprises other people as little as possible. If this happens to be the last rule you apply, your code could be unclean or have other flaws — but at least it’s not surprising to anyone. This trait &#8211; predictability &#8211; encourages other people to improve it, if necessary.</li><li><strong>KISS.&nbsp;</strong>Only after that, it’s time to keep it simple. I believe it’s less important than being not surprising. I would rather work with complex, but not surprising code, than the other way around. It’s easier to simplify code if you can get the idea behind it, and the latter is greatly easier if the code is not surprising.</li><li><strong>Be consistent.&nbsp;</strong>Now it’s time to care for consistency. I would rather work with inconsistent, but simple code than the other way around. It’s easier to make code consistent than to make it less complex preserving consistency. This means for example that I would drop Ruby idioms or Rails magic, despite being consistent with the whole ecosystem, if it undermines code simplicity.</li><li><strong>DRY.</strong>&nbsp;I guess this one being so high could surprise a lot of people, but I think DRY is somewhat overrated. Maybe because it’s brain-dead simple to trot out and blindly follow, but hard to spot the danger of it. For example, abstracting a KISS-less code can lead to wrong abstractions. Repetitive code isn’t the end of the world — if consistent, simple and not surprising.</li></ul>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>When I think about it, I’ve always been intuitively looking for an additional reason to stop repeating myself than the repetition itself. If found, it was usually in previous, more vital principles.</p></blockquote>
+
+
+
+<ul class="wp-block-list"><li><strong>Clean code.</strong>&nbsp;Now when we don’t repeat ourselves, it’s time for meaningful names, short methods, etc. This one should be already partially applied by DRY anyway. As much as I’m a fan of clean code, I believe that prior to this point there were more urgent issues to fix. For example, clean but overly complex code seems like caring more about the form than the content.</li><li><strong>SOLID.</strong>&nbsp;In short, this seems to me as the natural continuation of the previous step for design level— “clean design”, so to speak. Clean code is higher because it makes keeping clean design easier.</li><li><strong>Design patterns</strong>&nbsp;(if necessary). This step I would explain as “add complexity to areas where you&nbsp;<strong>already&nbsp;</strong>identified common issues”.</li><li><strong>Agile practices</strong>. In order to have adaptive software, we might want to add some patterns and abstractions to it. However, unlike design patterns, there&#8217;s always the factor of speciation to it, because we&#8217;re talking &#8220;adapting to speculative future&#8221;. I picture this phase as “adding complexity”, but rather to areas where you&nbsp;<strong>predict&nbsp;</strong>to identify common issues. This could be fine, but please make sure you don’t neglect <strong>present </strong>problems.</li><li>Up to this point (except for the first step) it’s&nbsp;<strong>making it right</strong>.</li><li><strong>Boy scout rule</strong>. It’s nice to clean your borough, but not before making your code right. This principle is kind of meta to me: it doesn’t tell what to do with your code, but rather when (<em>always</em>) and how much (<em>not too much</em>).</li><li><strong>And finally — make it fast</strong>. This one is normally applied after noticeable time, after measurements — no need to worry in advance.</li></ul>
+
+
+
+<p class="wp-block-paragraph">Here’s how the pyramid would help with my previously mentioned struggles:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>YAGNI&nbsp;</strong>vs&nbsp;<strong>SOLID.&nbsp;</strong>Of course, let&#8217;s be SOLID, but only in code that we are sure we need in the current iteration.</li><li><strong>Boy scout rul</strong>e&nbsp;vs&nbsp;<strong>be consistent.</strong>&nbsp;First, make sure the code is working and simple; then stay consistent, apply SOLID, etc. Only after that, if the structure of the code still seems messy to you,&nbsp;and&nbsp;you can fix it within a relatively small amount of time — feel free to clean it up. If you find it messy, but&nbsp;<strong>can’t&nbsp;</strong>fix it quickly — don’t do it this time.</li></ul>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>And thank the pyramid for holding you back from optimisation in advance 😉</p></blockquote>
+
+
+
+<ul class="wp-block-list"><li><strong>KISS</strong>&nbsp;vs&nbsp;<strong>design patterns.&nbsp;</strong>Design patterns are fine, but please make sure they are applied in places where clean, simple code reflects the pain that a pattern is supposed to fix.</li></ul>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<p class="wp-block-paragraph">What do you think? Does it even make sense to arrange the principles in such an order?</p>
+
+
+
+<p class="wp-block-paragraph">If not, how else do you deal with code review accusations? How would you judge the value of particular principles?</p>
+
+
+
+<p class="wp-block-paragraph">If yes, does my pyramid speaks to you?</p>

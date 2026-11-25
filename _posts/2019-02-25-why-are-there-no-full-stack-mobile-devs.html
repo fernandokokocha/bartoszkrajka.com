@@ -1,0 +1,204 @@
+---
+title: Why are there no full stack mobile devs?
+date: '2019-02-25 07:28:15 +0000'
+last_modified_at: '2019-03-19 15:05:07 +0000'
+permalink: "/2019/02/25/why-are-there-no-full-stack-mobile-devs/"
+wordpress_id: 625
+guid: http://bartoszkrajka.com/?p=625
+categories:
+- Programming
+tags:
+- full stack
+- lifestyle
+- mobile
+- personal
+- web
+excerpt: "<p>The term &#8220;full stack devs&#8221; seems to be reserved to the web
+  only. What&#8217;s worse, as a web dev I&#8217;ve always felt pressure to know well
+  both frontend and backend. On the other hand, I&#8217;ve worked with many mobile
+  devs, none of whom I would call a full stack. Typical mobile dev needs another dev
+  [&hellip;]</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">The term &#8220;full stack devs&#8221; seems to be reserved to the web only. What&#8217;s worse, as a web dev I&#8217;ve always felt pressure to know well both frontend and backend. </p>
+
+
+
+<p class="wp-block-paragraph">On the other hand, I&#8217;ve worked with many mobile devs, none of whom I would call a full stack. Typical mobile dev needs another dev (backend dev) to create a full-fledged app.</p>
+
+
+
+<p class="wp-block-paragraph">I still don&#8217;t understand why. Let me debunk a few typical answers that I&#8217;ve heard but I don&#8217;t find true.</p>
+
+
+
+<!--more-->
+
+
+
+<p class="wp-block-paragraph"><em>Disclaimer 1: this post may look like <g class="gr_ gr_4 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-del replaceWithoutSep" id="4" data-gr-id="4">a hate</g> on mobile dev, but it&#8217;s not. I&#8217;m really looking for an answer.</em></p>
+
+
+
+<p class="wp-block-paragraph"><em>Disclaimer 2: I&#8217;ve never developed even a half of mobile app, so I&#8217;m obviously biased here.</em></p>
+
+
+
+<h2 class="wp-block-heading">Common refrain 1 &#8211; because mobile is harder</h2>
+
+
+
+<p class="wp-block-paragraph">I&#8217;m not one to measure the difficulties of development branches, but&#8230;</p>
+
+
+
+<div class="wp-block-image"><figure class="aligncenter"><img decoding="async" src="/wp-content/uploads/2019/02/2uie65.jpg" alt="" class="wp-image-689"/><figcaption>Me in this post</figcaption></figure></div>
+
+
+
+<p class="wp-block-paragraph">If you say &#8220;<em>there are hundreds of devices to cover in Android code</em>&#8220;&#8230;</p>
+
+
+
+<p class="wp-block-paragraph">&#8230;I say &#8220;<em>there is an almost endless number of possible screen dimensions in the web</em>&#8220;. </p>
+
+
+
+<p class="wp-block-paragraph">A typical app has to cover 3 layouts (mobile, tablet, desktop) but it doesn&#8217;t mean devs have to implement only those three. Hell no, each of those 3 designs should display properly on every possible width. For example, you have one design for mobile (screen width &lt; 760px) but it should render well for 759px, 758px, 360px etc.</p>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t see how this is easier from Android development, not to mention iOS (which is commonly recognized as <g class="gr_ gr_7 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="7" data-gr-id="7">easier</g> one because of <g class="gr_ gr_19 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins doubleReplace replaceWithoutSep" id="19" data-gr-id="19">low</g> number of devices).</p>
+
+
+
+<p class="wp-block-paragraph">But wait, there&#8217;s more. There are different browsers. It could be like 100 of them, but <strong>only</strong> ~10 are usually important (please remember mobile browsers too). </p>
+
+
+
+<p class="wp-block-paragraph">Browsers not only render HTML differently. Nowadays, browsers are like operating systems. Users add plugins which can interfere with the web app. And you&#8217;d better test it against race conditions, because if the user opens the app in multiple tabs&#8230;</p>
+
+
+
+<p class="wp-block-paragraph">Enough.  The web isn&#8217;t really easier than mobile in my eyes.  </p>
+
+
+
+<p class="wp-block-paragraph">But that was only the presentation layer. If you tought about more complicated stuff&#8230;</p>
+
+
+
+<h2 class="wp-block-heading">Common refrain 2 &#8211; I am a full stack, mobile consists of frontend and backend</h2>
+
+
+
+<p class="wp-block-paragraph">They say <em>It&#8217;s not like on mobile you only present data in </em><g class="gr_ gr_4 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="4" data-gr-id="4"><em class="">pretty</em></g><em> way. There&#8217;s a </em><em class=""><g class="gr_ gr_5 gr-alert gr_gramm gr_inline_cards gr_disable_anim_appear Grammar only-ins replaceWithoutSep" id="5" data-gr-id="5">lot</g>&nbsp;of</em><em> networking, databasing, computation etc. going on.</em></p>
+
+
+
+<p class="wp-block-paragraph">But what if I told you web frontend is the same?</p>
+
+
+
+<p class="wp-block-paragraph">The web is no longer static. Modern frontend frameworks and ecosystems (Angular, React. Vue) use a lot of data transfers, dynamic page loads and whatnot. It happens that presentation&nbsp;is only a very tiny layer on top of huge JavaScript code. More and more responsibilities are being transitioned to frontend part of the web apps. </p>
+
+
+
+<p class="wp-block-paragraph"><strong>Nowadays you have to think of frontend as a separate app.</strong></p>
+
+
+
+<p class="wp-block-paragraph">I simply cannot see things that you do on mobile and not do on web frontend. With one exception &#8211; low-level communication with devices via BT. Fair enough &#8211; it requires knowledge about protocols, networking etc.</p>
+
+
+
+<p class="wp-block-paragraph">But to me it doesn&#8217;t compensate all the things that you have to know on web frontend. CSS alone is enough to learn for a lifetime.</p>
+
+
+
+<h2 class="wp-block-heading">Common refrain 3 &#8211; I am a full stack, I can <a href="https://firebase.google.com/">Firebase</a></h2>
+
+
+
+<p class="wp-block-paragraph">I&#8217;m not against Firebase but such tools have limited capabilities. Therefore they are easier by definition. </p>
+
+
+
+<p class="wp-block-paragraph">For example, they contain only NoSQL databases, which are (<em>opinion here</em>) easier only at the surface and  cause you much problems as the project scales.</p>
+
+
+
+<p class="wp-block-paragraph">I wouldn&#8217;t compare it to the capabilities of modern backend. Typical backend dev (=full stack too) is knowledgable in cloud technologies and bare-metal SQL too. NoSQL databases seem like a toy compared to those. It&#8217;s a nice tool for some purposes &#8211; but <strong>not</strong> in general purpose. I wouldn&#8217;t call myself a full stack if NoSQL was the only backend I know.</p>
+
+
+
+<p class="wp-block-paragraph">I believe this extrapolates to the whole Firebase and similar tools.</p>
+
+
+
+<p class="wp-block-paragraph">Besides, how many mobile devs actually can use Firebase extensively? I picture them doing 10 clicks from time to time, to add a NoSQL document if it&#8217;s needed. If there&#8217;s anything more complicated involved &#8211; analysis, performance &#8211; they usually need help.</p>
+
+
+
+<h2 class="wp-block-heading">Common refrain 4 &#8211; There are no full stack web devs, either</h2>
+
+
+
+<p class="wp-block-paragraph"> <em>Touché</em>. This is close to the truth.</p>
+
+
+
+<p class="wp-block-paragraph">Most full stacks web devs I know are essentially backend developers who aren&#8217;t scared of <g class="gr_ gr_4 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="4" data-gr-id="4">frontend</g>. Relatively less often they are:</p>
+
+
+
+<ul class="wp-block-list"><li>former frontend dev knowledgable in backend</li><li>frontend &#8211; backend fair 50-50 </li></ul>
+
+
+
+<p class="wp-block-paragraph">This means that (some) full stacks are masqueraders. They rattle off frontend tasks only to go back to their backends and databases where they feel safe.</p>
+
+
+
+<p class="wp-block-paragraph">As I said &#8211; it&#8217;s only some of them. </p>
+
+
+
+<p class="wp-block-paragraph">Let me put it this way. My definition of a full stack dev is someone who can move the project forward <strong>alone</strong>. It could take them more time, the quality could be worse than with specialists &#8211; but they can do it and want to do it.</p>
+
+
+
+<p class="wp-block-paragraph">In these <g class="gr_ gr_4 gr-alert gr_gramm gr_inline_cards gr_run_anim Punctuation only-ins replaceWithoutSep" id="4" data-gr-id="4">terms</g> I&#8217;m always trying to become a full stack as soon as possible in a new project. Mobile devs &#8211; I don&#8217;t think they try to go out of their mobile cave.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">My opinion</h2>
+
+
+
+<p class="wp-block-paragraph">The lack of full stacks on the mobile has nothing to do with the difficulty of the technologies. Rather it&#8217;s the matter of timing and PR.</p>
+
+
+
+<p class="wp-block-paragraph">Historically, there was no separation between front- and backend. As the technology grew, the two become two monsters but somehow the demand was to know both. Possibly because the technology development was imperceptible month by month, but tremendous&nbsp;over the years.</p>
+
+
+
+<p class="wp-block-paragraph">In the meantime, mobile development popped up. Mobile devs kept being smart enough to insist on the narrow specialization of their job.</p>
+
+
+
+<p class="wp-block-paragraph">And pays tell they might have been right.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<p class="wp-block-paragraph">What is your opinion? I&#8217;m really interested!</p>

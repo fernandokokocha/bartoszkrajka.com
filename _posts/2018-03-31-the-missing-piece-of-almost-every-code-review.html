@@ -1,0 +1,90 @@
+---
+title: The missing piece of (almost) every code review
+date: '2018-03-31 10:32:26 +0000'
+last_modified_at: '2019-03-19 15:06:42 +0000'
+permalink: "/2018/03/31/the-missing-piece-of-almost-every-code-review/"
+wordpress_id: 272
+guid: http://bartoszkrajka.com/?p=272
+categories:
+- Soft skills
+tags:
+- code review
+- communication
+- idea review
+- soft skills
+excerpt: "<p>I might be the only developer in my company enjoying code reviews (from
+  both sides, actually). On reflection, the main reason for that is that they make
+  a great opportunity to learn something new. Which is cool, even if it&#8217;s someone
+  else&#8217;s point of view on programming.</p>"
+render_with_liquid: false
+---
+<p>I might be the only developer in my company enjoying code reviews (from both sides, actually). On reflection, the main reason for that is that they make a great opportunity to learn something new. Which is cool, even if it&#8217;s someone else&#8217;s point of view on programming.</p>
+<p><!--more--></p>
+<p>The years of education, the number of conferences, the whole knowledge, and experience. All this is now concentrating on something very, very concrete &#8211; the feature to implement, the code to write.</p>
+<p>As a reviewer, I don&#8217;t only point mistakes. I like to ask questions about the decision making or simply talk about the code. Perhaps I prefer talking about the code than coding itself, which sometimes scares me.</p>
+<p>Anyway, out of multiple discussions during code reviews, I found out that most of them lack one piece, which is&#8230;</p>
+<h3>Idea review</h3>
+<p>That is, a short discussion with a potential reviewer <strong>after</strong> you have an idea how to implement the thing, but <strong>before</strong> you start writing any code.</p>
+<p>I have read a few guidelines about code reviews (you know, passion&#8230;) and I have never encountered this idea on any. I learned this term in my ex-company, maybe it was even coined there.</p>
+<p><em>Perhaps idea reviews are not considered as a part of the code review, but I think it very much fits it.</em></p>
+<h3>Why review ideas?</h3>
+<p>There&#8217;s the rule saying: the further in the process, the harder and more expensive it is to fix a bug. It&#8217;s praised to catch bugs and mistakes as early as possible:</p>
+<ul>
+<li><strong>when in production</strong> &#8211; that&#8217;s the worst what can happen. Not only the end users could be affected. Also bug fixing would need to take the whole development and deployment loop to be included in next iteration.</li>
+<li><strong>when in &#8220;regular&#8221; code review</strong> &#8211; sounds much better. Not a single line of code has been executed on production so far. You can quickly push the fix.</li>
+<li><strong>when in your own development loop</strong> &#8211; that sounds even better. You can deal with the flaws of the code on your own, never bother other people with reviewing the incorrect implementation.</li>
+<li><strong>then why not push it even further and try to find as much as possible before writing any code?</strong></li>
+</ul>
+<p>When the code is already written, and the effort is already put, it simply cannot be undone. It&#8217;s hard to get back to decision making when the decision is not only made, but also implemented:</p>
+<blockquote>
+<ul>
+<li>I would do this in different way. My solution is slightly more maintainable and elegant.</li>
+<li>Yeah, but you know, my slightly less maintainable and less elegant solution is already written. Yours would take next 4 hours to implement. Let&#8217;s not waste time, please approve.</li>
+</ul>
+</blockquote>
+<p>Sounds familiar?</p>
+<p>The idea review is literally the exemplification of thinking twice before writing any code. This 5 minutes of talking could save you from writing code again in the future.</p>
+<h3>The importance of idea reviews</h3>
+<p>From my experience, people consult the ideas only on very rare occasions, for outstandingly hard or complex tasks. Whilst I would suggest doing it the other way around. Let&#8217;s have a quick idea review on default, and let&#8217;s skip it only if there&#8217;s a good reason for that, for example:</p>
+<ul>
+<li>The idea review would take more time than the task itself.</li>
+<li>The task is too complicated to explain in relatively short time.</li>
+<li>The task regards something already discussed multiple times.</li>
+<li>The task is too straightforward <strong>and you&#8217;re not going to clean up the code.</strong></li>
+</ul>
+<p><strong>Following reasons are not a good enough justification:</strong></p>
+<ul>
+<li>Lack of time &#8211; seriously, we&#8217;re talking lack of 5 minutes.</li>
+<li>You have no idea of how to write it &#8211; in this case, the discussion is even a must</li>
+<li>The task is simple &#8211; see below why.</li>
+</ul>
+<p>The reason why I would like to discuss even the simplest tasks is <strong>the boy scout rule &#8211; <em>Leave your code better than you found it. </em></strong>Ok, the task could be straightforward, but is the way of cleaning the code as straightforward?</p>
+<ul>
+<li>How can we follow up to changing the color of a button? Introduce new CSS class? Extract color variable in SASS? Create a new component (in case of React or similar component-based framework)?</li>
+<li>Are you sure you picked the right choice? Are you sure enough to not even talk about it for 5 minutes to your teammate?</li>
+</ul>
+<hr />
+<p>In short, this is how I imagine idea reviews:</p>
+<h3>Goals</h3>
+<ol>
+<li>To make sure the developer understands the scope</li>
+<li>To make sure the developer didn&#8217;t miss potential solutions</li>
+<li>To make sure the developer picked up the best solutions out of available ones</li>
+<li>To introduce the reviewer to some clever idea, if you&#8217;re going for it</li>
+</ol>
+<h3>Rough sketch</h3>
+<ol>
+<li><strong>It happens before writing a single line of code</strong> &#8211; by definition.</li>
+<li><strong>It&#8217;s short (up to 5 minutes)</strong> &#8211; this is very important and very hard, due to the next point.</li>
+<li><strong>It&#8217;s kept on the high abstraction level</strong> &#8211; save the details for the actual implementation.</li>
+<li><strong>It&#8217;s more like a chat than a monologue</strong> &#8211; a question or unclearness is an opportunity to learn something new. Don&#8217;t hold them back.</li>
+<li><strong>It happens face-to-face </strong>&#8211; written idea reviews miss the point of revealing the thought process.</li>
+<li><strong>It&#8217;s OK if the review only confirms the idea</strong></li>
+</ol>
+<h3>Things to cover</h3>
+<ol>
+<li>Quickly explain the task</li>
+<li>Potential solutions</li>
+<li>Alternative approaches and why they are worse than the one you picked</li>
+</ol>
+<p>From my experience, the most difficult part is to introduce the task to the reviewer and not get into much detail. I would rather end the discussion having some open questions than prolong it. Suppose the idea review to out only the most obvious flaws.</p>

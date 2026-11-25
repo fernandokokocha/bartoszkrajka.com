@@ -1,0 +1,71 @@
+---
+title: Boolean arguments in Ruby vs clean code
+date: '2018-04-26 11:00:27 +0000'
+last_modified_at: '2019-03-19 15:06:30 +0000'
+permalink: "/2018/04/26/boolean-arguments-in-ruby-vs-clean-code/"
+wordpress_id: 314
+guid: http://bartoszkrajka.com/?p=314
+categories:
+- Programming
+tags:
+- clean code
+- ruby
+- uncle bob
+excerpt: "<p>In his &#8220;Clean code&#8221; Uncle Bob univocally condemns boolean
+  arguments.</p>"
+render_with_liquid: false
+---
+<p>In his &#8220;Clean code&#8221; Uncle Bob univocally condemns boolean arguments.</p>
+<p><!--more--></p>
+<blockquote><p>Boolean arguments loudly declare that the function does more than one thing. They are confusing and should be eliminated.</p></blockquote>
+<h3>To some extent, it makes all the sense</h3>
+<p>Take a look at this method:</p>
+<pre class="prettyprint">def articles_base(only_published)
+  return Article.published if only_published
+  Article
+end</pre>
+<p>Easy to read, right? Now try to forget it, and imagine yourself being a client of that method. You can call the method in two possible ways:</p>
+<pre class="prettyprint">articles_base(true)
+articles_base(false)</pre>
+<p>Is everything clear from this perspective?</p>
+<p>For me, it&#8217;s certainly not. A <strong>rather important from clean code perspective</strong> question arise:</p>
+<ul>
+<li>What the heck is the argument?</li>
+</ul>
+<p>A followup question is: how to prevent developers from never confusing <code>true</code> with <code>false</code>?</p>
+<p>Unfortunately, you have to remember the implementation when calling the method. But it&#8217;s not the point of extracting methods! Once extracted, the method should clearly communicate what it does!</p>
+<p>In other words, <code>articles_base</code> is an example of a leaky abstraction.</p>
+<p>Instead, Uncle says, there should be two independent methods, even if they share some functionality. This is how those methods could look like:</p>
+<pre class="prettyprint">def articles_base
+  Article
+end
+
+def published_articles_base
+  Article.published
+end</pre>
+<p>Now when you call it, there is no doubt about the meaning of an argument, because the is no argument at all.</p>
+<p>I agree. Boolean arguments are bad&#8230; in Java.</p>
+<h3>We can do better in Ruby</h3>
+<p>We can leverage <a href="https://robots.thoughtbot.com/ruby-2-keyword-arguments">keyword arguments</a> to dub the arguments. For example, instead of this:</p>
+<pre class="prettyprint">mock_authy(true)
+mock_authy(false)</pre>
+<p>we can do this:</p>
+<pre class="prettyprint">mock_authy(success: true)
+mock_authy(success: false)</pre>
+<p>The upside is obvious &#8211; you know the meaning of that boolean argument.</p>
+<p>But not only that. Aesthetically, and from the clean code standpoint, I probably like that approach over this one:</p>
+<pre class="prettyprint">mock_authy_success
+mock_authy_fail</pre>
+<p>The keyword arguments way indicates that the methods have something in common. In fact, if the difference is minor (unlike the <code>articles_base</code> example above), I would push it aside, to the argument, rather than create a separate method. Another thing to consider &#8211; if the number of arguments ever grew, the caller wouldn&#8217;t have to worry about their order.</p>
+<p>As a Rubyist, clean coder, and &#8220;context is king&#8221; approach fan (that is, everything depends), my thesis is:</p>
+<ul>
+<li>there&#8217;s some space for <code>mock_authy(success: true)</code></li>
+<li>there&#8217;s some space for <code>mock_authy_success</code></li>
+<li>there&#8217;s <strong>no</strong> space for <code>mock_authy(true)</code>. Use keywords argument instead.</li>
+</ul>
+<p>Some understanding why to use which Martin Fowler explained in his <a href="https://martinfowler.com/bliki/FlagArgument.html">FlagArgument post</a>. The last paragraph advocates the idea of boolean arguments in <strong>some </strong>so-called &#8220;boolean setting method&#8221;.</p>
+<h3>Aside</h3>
+<p>Because of duck-typing (meaning no static type checking), <strong>there&#8217;s no concept of boolean argument in Ruby</strong>. There&#8217;s only hope :). No compilator stops you from calling <code>mock_authy(success: User.all)</code> .</p>
+<p>There are <a href="https://www.ironin.it/blog/how-to-deal-with-boolean-parameters-in-ruby.html">ways to deal</a> with this caveat. Mostly, however, a decent test coverage and being clean in the code should suffice.</p>
+<h3>Takeaway</h3>
+<p>As much as I agree with Uncle Bob in many ways, I think he explains the idea of the clean code for Java and similar languages. <strong>Ruby is different. </strong>Some rules don&#8217;t entirely apply to our ecosystem.</p>

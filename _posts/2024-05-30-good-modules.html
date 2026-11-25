@@ -1,0 +1,135 @@
+---
+title: Bad modules, good modules
+date: '2024-05-30 17:01:43 +0000'
+last_modified_at: '2024-05-30 17:03:21 +0000'
+permalink: "/2024/05/30/good-modules/"
+wordpress_id: 1506
+guid: https://bartoszkrajka.com/?p=1506
+categories:
+- Programming
+tags:
+- design
+- modules
+- programming
+excerpt: "<p>Is this a good module or not? My answer: can&#8217;t tell. It depends
+  on how the module interacts with other modules. What would make it a bad module?</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">Is this a good module or not?</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="378" height="476" src="/wp-content/uploads/2024/05/Good-modules.jpg" alt="" class="wp-image-1508" srcset="/wp-content/uploads/2024/05/Good-modules.jpg 378w, /wp-content/uploads/2024/05/Good-modules-238x300.jpg 238w" sizes="auto, (max-width: 378px) 100vw, 378px" /><figcaption class="wp-element-caption">An arrow = a dependency. Is this a good module? </figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">My answer: <strong>can&#8217;t tell</strong>. It depends on how the module interacts with other modules.</p>
+
+
+
+<h2 class="wp-block-heading">What would make it a bad module?</h2>
+
+
+
+<!--more-->
+
+
+
+<h3 class="wp-block-heading">1. Plenty of deps</h3>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="628" height="477" src="/wp-content/uploads/2024/05/Good-modules-1.jpg" alt="" class="wp-image-1509" srcset="/wp-content/uploads/2024/05/Good-modules-1.jpg 628w, /wp-content/uploads/2024/05/Good-modules-1-300x228.jpg 300w" sizes="auto, (max-width: 628px) 100vw, 628px" /><figcaption class="wp-element-caption">It&#8217;s clearly a bad module, the boundary doesn&#8217;t make sense</figcaption></figure>
+</div>
+
+
+<h3 class="wp-block-heading">2. A sibling module</h3>
+
+
+
+<p class="wp-block-paragraph">If there is many deps but from a limited number of modules, that&#8217;s still a bad design but with a clear fix. </p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="628" height="477" src="/wp-content/uploads/2024/05/Good-modules-2.jpg" alt="" class="wp-image-1510" srcset="/wp-content/uploads/2024/05/Good-modules-2.jpg 628w, /wp-content/uploads/2024/05/Good-modules-2-300x228.jpg 300w" sizes="auto, (max-width: 628px) 100vw, 628px" /><figcaption class="wp-element-caption">Module D has an unhealthy interest in Module A.</figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Fix: modules A and D should become one module. Unpack Module D into Module A.</p>
+
+
+
+<p class="wp-block-paragraph">What happens then?</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="628" height="477" src="/wp-content/uploads/2024/05/Good-modules-3.jpg" alt="" class="wp-image-1511" srcset="/wp-content/uploads/2024/05/Good-modules-3.jpg 628w, /wp-content/uploads/2024/05/Good-modules-3-300x228.jpg 300w" sizes="auto, (max-width: 628px) 100vw, 628px" /><figcaption class="wp-element-caption">You should combine A and D. Results in much healthier external relations. Cohesion increased.</figcaption></figure>
+</div>
+
+
+<h3 class="wp-block-heading">3. It&#8217;s the only module</h3>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="378" height="476" src="/wp-content/uploads/2024/05/Good-modules-4.jpg" alt="" class="wp-image-1513" srcset="/wp-content/uploads/2024/05/Good-modules-4.jpg 378w, /wp-content/uploads/2024/05/Good-modules-4-238x300.jpg 238w" sizes="auto, (max-width: 378px) 100vw, 378px" /><figcaption class="wp-element-caption">Only module. Por que?</figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">I will argue that if there is only one module, the modularization is clearly wrong too.</p>
+
+
+
+<p class="wp-block-paragraph">Why? <strong>Modules come with a cost.</strong> When you make a module, it creates a boundary between some regions of the code. This boundary is desired when the system is bigger. But when it&#8217;s not&#8230; Why adding that cost in the first place?</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="343" height="390" src="/wp-content/uploads/2024/05/Good-modules-5.jpg" alt="" class="wp-image-1515" srcset="/wp-content/uploads/2024/05/Good-modules-5.jpg 343w, /wp-content/uploads/2024/05/Good-modules-5-264x300.jpg 264w" sizes="auto, (max-width: 343px) 100vw, 343px" /><figcaption class="wp-element-caption">Leave it like this. Why adding code?</figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Don&#8217;t solve the problem that you don&#8217;t have. Single-module design is a solution without a problem yet.</p>
+
+
+
+<h2 class="wp-block-heading">What would make it a good module?</h2>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full"><img loading="lazy" decoding="async" width="628" height="477" src="/wp-content/uploads/2024/05/Good-modules-4-1.jpg" alt="" class="wp-image-1514" srcset="/wp-content/uploads/2024/05/Good-modules-4-1.jpg 628w, /wp-content/uploads/2024/05/Good-modules-4-1-300x228.jpg 300w" sizes="auto, (max-width: 628px) 100vw, 628px" /><figcaption class="wp-element-caption">Good module!</figcaption></figure>
+</div>
+
+
+<p class="wp-block-paragraph">The relation of the external deps to the internal deps is low.</p>
+
+
+
+<p class="wp-block-paragraph">This graph shows high <a href="https://en.wikipedia.org/wiki/Cohesion_(computer_science)">cohesion</a>. Cohesion is everything when it comes to designing modules.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">BTW. The direction of the arrows doesn&#8217;t make a difference, I added it for the sake of misleading</p>
+</blockquote>
+
+
+
+<h2 class="wp-block-heading">Summary</h2>
+
+
+
+<ul class="wp-block-list">
+<li>You can&#8217;t judge a module by only its internal structure. without seeing what it looks like in relation to other modules</li>
+
+
+
+<li>You have to examine outside interaction</li>
+
+
+
+<li>Modules make sense when there is more than one of them</li>
+
+
+
+<li>Good module has high <a href="https://en.wikipedia.org/wiki/Cohesion_(computer_science)">cohesion </a>&#8211; everything inside is interconnected but everything outside is highly isolated too</li>
+</ul>

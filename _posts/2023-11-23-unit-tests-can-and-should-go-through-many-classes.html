@@ -1,0 +1,327 @@
+---
+title: Unit tests can (and should!) go through many classes
+date: '2023-11-23 07:42:25 +0000'
+last_modified_at: '2023-11-23 07:59:19 +0000'
+permalink: "/2023/11/23/unit-tests-can-and-should-go-through-many-classes/"
+wordpress_id: 1333
+guid: https://bartoszkrajka.com/?p=1333
+categories:
+- Programming
+tags:
+- programming
+- tests
+- unit test
+excerpt: "<p>We often design our code so that one procedure comprises many classes,
+  often grouped by layers. For example, in web dev, that could be controllers, models,
+  repositories, etc: Layers are good. Often at least two layers are desirable for
+  maintainability: domain and low-level. If you&#8217;re like me, you like 2-5 layers
+  but not too many. [&hellip;]</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">We often design our code so that one <em>procedure</em> comprises many classes, often grouped by layers. For example, in web dev, that could be controllers, models, repositories, etc: </p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="551" height="211" src="/wp-content/uploads/2023/11/pic1.drawio-3.png" alt="" class="wp-image-1360" srcset="/wp-content/uploads/2023/11/pic1.drawio-3.png 551w, /wp-content/uploads/2023/11/pic1.drawio-3-300x115.png 300w" sizes="auto, (max-width: 551px) 100vw, 551px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Layers are good. Often at least two layers are desirable for maintainability: domain and low-level. If you&#8217;re like me, you like 2-5 layers but not too many. </p>
+
+
+
+<p class="wp-block-paragraph">Now how do you test such code? It comes naturally to want to test each component separately and mock out the collaborators from other layers. I believe it’s because unit tests are said to be run “in isolation”:</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="541" height="311" src="/wp-content/uploads/2023/11/pic2.drawio-1.png" alt="" class="wp-image-1367" srcset="/wp-content/uploads/2023/11/pic2.drawio-1.png 541w, /wp-content/uploads/2023/11/pic2.drawio-1-300x172.png 300w" sizes="auto, (max-width: 541px) 100vw, 541px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>My advice &#8211; don&#8217;t automatically do this. Aim for this instead:</strong></p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="621" height="241" src="/wp-content/uploads/2023/11/pic3.drawio.png" alt="" class="wp-image-1362" srcset="/wp-content/uploads/2023/11/pic3.drawio.png 621w, /wp-content/uploads/2023/11/pic3.drawio-300x116.png 300w" sizes="auto, (max-width: 621px) 100vw, 621px" /></figure>
+
+
+
+<h1 class="wp-block-heading">Why is it better?</h1>
+
+
+
+<!--more-->
+
+
+
+<h3 class="wp-block-heading">More certainty</h3>
+
+
+
+<p class="wp-block-paragraph">The goal<sup data-fn="7681e338-212c-425b-98cf-f78c660c7a83" class="fn"><a href="#7681e338-212c-425b-98cf-f78c660c7a83" id="7681e338-212c-425b-98cf-f78c660c7a83-link">1</a></sup> of automated tests is to ensure the app works as intended. In your app, the <strong>classes are not run in isolation from each other</strong>. The execution of a procedure goes through all the layers, and so should the tests.</p>
+
+
+
+<p class="wp-block-paragraph">Sheer class tests don&#8217;t make enough of a <a href="https://www.yegor256.com/2022/07/05/safety-net.html">safety net</a> or an oracle. I bet you can remember code having 100% test coverage by singular class tests, yet still failing in production. </p>
+
+
+
+<p class="wp-block-paragraph">While asserting the behavior of a single class <em>can</em> give some certainty, asserting the behavior of the entire execution flow gives much more of it. </p>
+
+
+
+<h3 class="wp-block-heading">Better specification</h3>
+
+
+
+<p class="wp-block-paragraph">One class can be relatively easy to understand, especially if you have small classes. </p>
+
+
+
+<p class="wp-block-paragraph">Testing small methods of small classes often looks ridiculous:</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-js" data-lang="JavaScript"><code>describe(&#39;.toString()&#39;, () =&gt; {
+  it(&#39;formats number&#39;, () =&gt; {
+    expect(toString(5)).toEqual(&#39;5&#39;);
+  })
+})</code></pre></div>
+
+
+
+<p class="wp-block-paragraph">Such tests are better than none but don&#8217;t help too much in understanding the code. We can often do better. </p>
+
+
+
+<p class="wp-block-paragraph">Good spec offers a <em>triangulation</em> &#8211; a different way of looking at code instead of blindly repeating what&#8217;s in the code.</p>
+
+
+
+<p class="wp-block-paragraph">The collaboration of classes is usually harder to comprehend. That&#8217;s when the tests can help too. Expecting a certain behavior from a group of classes in the form of a test can be massively helpful in understanding what&#8217;s going on in the system.</p>
+
+
+
+<h3 class="wp-block-heading">Allows easier refactoring</h3>
+
+
+
+<p class="wp-block-paragraph">Now that&#8217;s a biggie.</p>
+
+
+
+<p class="wp-block-paragraph">You want to test behavior, not implementation. <a href="https://www.youtube.com/watch?v=EZ05e7EMOLM">Ian Cooper explained it best</a>.</p>
+
+
+
+<p class="wp-block-paragraph">You want your tests to treat your SUT as a black box. </p>
+
+
+
+<p class="wp-block-paragraph">If you class-test your system, you do the opposite. <strong>Class tests effectively cement your implementation</strong>. They effectively discourage changes to particular classes, because it takes more hassle. </p>
+
+
+
+<p class="wp-block-paragraph">Think about what happens when you want to bypass <strong>one class</strong> by removing one layer. You not only need to change tests of that class but also mocks of collaborator&#8217;s tests:</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="521" height="311" src="/wp-content/uploads/2023/11/pic4.drawio-2.png" alt="" class="wp-image-1368" srcset="/wp-content/uploads/2023/11/pic4.drawio-2.png 521w, /wp-content/uploads/2023/11/pic4.drawio-2-300x179.png 300w" sizes="auto, (max-width: 521px) 100vw, 521px" /></figure>
+
+
+
+<p class="wp-block-paragraph">If instead, you access your classes by a top-level class, you do not need to change the tests at all:</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="611" height="301" src="/wp-content/uploads/2023/11/pic5.drawio-1.png" alt="" class="wp-image-1366" srcset="/wp-content/uploads/2023/11/pic5.drawio-1.png 611w, /wp-content/uploads/2023/11/pic5.drawio-1-300x148.png 300w" sizes="auto, (max-width: 611px) 100vw, 611px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Imagine how easy it is to change internals in the latter case. You can change your &#8220;black box&#8221; to a different implementation, merge classes, split classes, use 3rd parties, etc. <strong>You can do all that anytime with no changes to the tests</strong>. They constantly serve you as a safety net. How cool is that?</p>
+
+
+
+<p class="wp-block-paragraph">This is the game changer if you play long-term. <strong>Implementation should be subject to frequent change. You want your tests to support you in this</strong>, not push you away! In order to achieve that you should do away testing every single class &#8211; a ball and chain when it comes to refactoring.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h1 class="wp-block-heading">But is it <em>unit</em> test?</h1>
+
+
+
+<p class="wp-block-paragraph">A common reaction is that it&#8217;s not a unit test if you test more than one class. You&#8217;re testing integration.</p>
+
+
+
+<p class="wp-block-paragraph">I strongly disagree. In my opinion, the most common mistake devs make when it comes to testing is <strong>equating unit tests with class tests</strong>.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">unit ≠ class<br>unit test ≠ class test</p>
+</blockquote>
+
+
+
+<h3 class="wp-block-heading">What&#8217;s a unit anyway?</h3>
+
+
+
+<p class="wp-block-paragraph">There is no consensus on what a unit is. The definitions are vague.  More often instead of definitions you can find traits of unit tests. Unit tests should be: </p>
+
+
+
+<ul class="wp-block-list">
+<li>fast</li>
+
+
+
+<li>repeatable</li>
+
+
+
+<li>deterministic</li>
+
+
+
+<li>cheap</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">None of this is violated by testing more classes at once.</p>
+
+
+
+<p class="wp-block-paragraph">There is also one more trait that is more questionable and it&#8217;s <strong>isolation</strong>. As I said in the beginning, unit tests are also said to be <strong>isolated</strong> and this word must carry more confusion.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>I&#8217;d argue the isolation of unit tests means the isolation from other tests</strong>. You should be able to run a particular test case without depending on others. </p>
+
+
+
+<p class="wp-block-paragraph">You are not meant to always isolate all collaborators. </p>
+
+
+
+<p class="wp-block-paragraph">Yes, units should not always go through the entire system. The unit can&#8217;t cross <em>something</em>. But this <em>something</em> is bigger than just a class.</p>
+
+
+
+<h3 class="wp-block-heading">Tests should be useful</h3>
+
+
+
+<p class="wp-block-paragraph">After all, if they are not useful, why use them?</p>
+
+
+
+<p class="wp-block-paragraph">From my experience, the useful definition of unit tests is:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Unit test</strong> &#8211; the most granular test in your system that fits in memory and doesn&#8217;t cross <strong><em>modules</em></strong>. </p>
+
+
+
+<p class="wp-block-paragraph">In contrast &#8211; <strong>integration tests</strong> indicate there are more granular tests below them.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Unit tests should not cross well-defined modules and should not use external 3rd parties like databases and networking.</p>
+
+
+
+<p class="wp-block-paragraph">If such a unit test covers your whole system &#8211; great!</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h1 class="wp-block-heading">Avoid combinatorial explosion</h1>
+
+
+
+<p class="wp-block-paragraph">Okay, so you test as many classes at once as possible. But should you always test all of the layers? Of course not. Your main enemy is the combinatorial explosion of test cases.</p>
+
+
+
+<p class="wp-block-paragraph">Imagine you have a domain that can produce 5 different numbers and another class that can present those numbers in 5 different ways. </p>
+
+
+
+<p class="wp-block-paragraph">Each class separately can be covered by 5 test cases. Testing them both  combined with an equal level of coverage would take 5*5 = 25 test cases:</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="511" height="372" src="/wp-content/uploads/2023/11/pic6.drawio.png" alt="" class="wp-image-1369" srcset="/wp-content/uploads/2023/11/pic6.drawio.png 511w, /wp-content/uploads/2023/11/pic6.drawio-300x218.png 300w" sizes="auto, (max-width: 511px) 100vw, 511px" /></figure>
+
+
+
+<p class="wp-block-paragraph">You may want to:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Focus on writing exhaustive class tests (these will be your unit tests)</li>
+
+
+
+<li>Write <strong>only some</strong> black-box tests as integration tests</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">This is a very good idea. My point is that a combinatorial explosion is hard to notice from a distance. Like every other design concept should not be predicted but dealt with only after it&#8217;s become a real problem.</p>
+
+
+
+<p class="wp-block-paragraph">My rule of thumb is to <strong>start with end-to-end</strong>. And when combinatorial explosion starts to cripple &#8211; only then split the tests into more. </p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h1 class="wp-block-heading">Summary</h1>
+
+
+
+<ul class="wp-block-list">
+<li>Don&#8217;t equate unit tests with class tests. This is lazy.</li>
+
+
+
+<li>You can write unit tests that go through many classes in multiple layers.</li>
+
+
+
+<li>Not only you can do it, but you should. Testing cooperation of many classes is more reliable, makes for better documentation, and most of all &#8211; allows for safe refactoring.</li>
+
+
+
+<li>You should aim to test as many real classes at once as possible while still avoiding the combinatorial explosion of test cases. Start with end-to-end testing of your modules.</li>
+
+
+
+<li>You don&#8217;t have to mock every collaborator of your system under test. Mock on boundaries &#8211; 3rd parties or modules</li>
+</ul>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+<ol class="wp-block-footnotes"><li id="7681e338-212c-425b-98cf-f78c660c7a83"><em>One of</em> the goals. But the most important one <a href="#7681e338-212c-425b-98cf-f78c660c7a83-link" aria-label="Jump to footnote reference 1">↩︎</a></li></ol>

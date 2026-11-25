@@ -1,0 +1,131 @@
+---
+title: Uncle Bartek’s attitude towards code comments (+ examples)
+date: '2018-03-05 07:52:07 +0000'
+last_modified_at: '2019-03-19 15:06:58 +0000'
+permalink: "/2018/03/05/uncle-barteks-attitude-towards-code-comments-examples/"
+wordpress_id: 197
+guid: http://bartoszkrajka.com/?p=197
+categories:
+- Programming
+tags:
+- clean code
+- comments
+- rails
+- redmine
+- ruby
+- uncle bob
+excerpt: "<p>Comments are always failures. What a perfect example of a wise sentence
+  (by Uncle Bob) that feels wrong when taken out of context.</p>"
+render_with_liquid: false
+---
+<p><em>Comments are always failures</em>.</p>
+<p>What a perfect example of a wise sentence (by Uncle Bob) that feels wrong when taken out of context.</p>
+<p><!--more--> (<span id="productTitle" class="a-size-extra-large"></span><em>If you&#8217;re interested, please <a href="http://www.kyleblaney.com/software-blog/2012/6/29/comments-are-a-failure.html">read the bigger context here</a> or address your questions to immortal &#8220;<span id="productTitle" class="a-size-extra-large">Clean Code&#8221;).</span></em></p>
+<p>Let me advocate this idea. It was one of the most seditious thought I took away from the book. And yes, I used to be pretty wrong about it, so this gives me an opportunity to confess.</p>
+<h2>Always failures, huh?</h2>
+<p><em>Comments are always failures</em>.</p>
+<p>What most people hurt in the sentence is the word &#8220;<strong>always</strong>&#8220;.</p>
+<p>What stands out for me in the sentence is the word &#8220;<strong>failure</strong>&#8220;.</p>
+<p>That &#8220;always&#8221; makes it sound like a dogma, sort of discredits the whole sentence. There&#8217;s nearly no place for &#8220;never&#8221; or &#8220;always&#8221; in the real world. I assume it was used for marketing purposes, and I don&#8217;t take it literally.</p>
+<p>The main point, however, is that a comment is a failure. Something wrong. Something that one should not be proud of.</p>
+<p>&#8220;Always failure&#8221; doesn&#8217;t mean &#8220;don&#8217;t ever do that&#8221;. Just treat it as something inconvenient. Last resort kind of feature. The lesser evil.</p>
+<p>One could rephrase the idea as: &#8220;The best code is the one without any comments&#8221;. And &#8211; hey, I&#8217;ve been there. Today I&#8217;m hopefully a little smarter. Closer to the point is &#8220;The best code is the one that <strong>doesn&#8217;t need</strong> any comments&#8221;. That&#8217;s a subtle difference. This point of view makes it much easier to explain to other people the idea of comments as a failure.</p>
+<h2>Why comments are bad</h2>
+<p>Uncle Bob says that &#8220;developers can&#8217;t realistically maintain comments&#8221;. I can dig it. <strong>Comments are non-code</strong>, so maintaining them is a different skill than maintaining the code.</p>
+<p>From my experience, too frequent comments don&#8217;t play their role. They don&#8217;t bring value, they only make noise.</p>
+<p>If there are no better available options, then fine &#8211; let&#8217;s write a comment. <em>Comments are allowed.</em> But let&#8217;s not pretend it&#8217;s as good a solution as their alternatives.</p>
+<p>Put another way, <strong>a comment is a code smell</strong>. There&#8217;s this voice in my head that keeps asking after writing a comment:</p>
+<blockquote><p>Pssst, Bartek, have you just written a comment? Are you sure there is no better way to express yourself? You know, in the code. Code doesn&#8217;t lie. Non-code sometimes does.</p></blockquote>
+<p>And guess what, I usually find a better way. Oftentimes you can literally incorporate words used in a comment to your code.</p>
+<p>Seeing a comment as something bad will force yourself to solve clarity problems in the code if possible. Your code will be telling a story itself, rather than be explained by the prose around it. The idea sounds cool, what about the reality?</p>
+<h2>Alternatives to comments</h2>
+<p>The programming world would be a better place if people, before writing a comment, at least considered the following options:</p>
+<p><em>(examples are taken from <a href="https://github.com/redmine/redmine">the Redmine codebase</a>)</em></p>
+<h4>1. Rename</h4>
+<pre class="prettyprint"># generate a key and set cookie if autologin
+if params[:autologin] &amp;&amp; Setting.autologin?
+  set_autologin_cookie(user)
+end</pre>
+<p>All the information from the comment is literally written in the following code. Except one &#8211; <em>the code generates the key</em>. How about:</p>
+<pre class="prettyprint">if params[:autologin] &amp;&amp; Setting.autologin?
+  generate_key_and_set_cookie(user)
+end</pre>
+<p>or arguably better, but requires slightly deeper refactoring:</p>
+<pre class="prettyprint">if params[:autologin] &amp;&amp; Setting.autologin?
+  set_autologin_cookie(user.generate_autologin_token)
+end</pre>
+<h4>2. Extract a variable / constant</h4>
+<pre class="prettyprint"># reserved words
+validates_exclusion_of :identifier, :in =&gt; %w( new )</pre>
+<p>In this case, the comment usually suggests the name of a new variable/constant:</p>
+<pre class="prettyprint">RESERVED_WORDS = %w( new )
+validates_exclusion_of :identifier, :in =&gt; RESERVED_WORDS</pre>
+<h4>3. Extract a method</h4>
+<pre class="prettyprint"># Remove email address in usernames
+fields = fields.collect {|c| c.gsub(%r{&lt;.+@.+&gt;}, '') }</pre>
+<p>Again, the name is usually on the plate:</p>
+<pre class="prettyprint">fields = remove_emails(fields)
+(...)
+def remove_emails(enumerable)
+  enumerable.collect {|c| c.gsub(%r{&lt;.+@.+&gt;}, '') }
+end</pre>
+<h4>4. Split a line into multiple ones</h4>
+<pre class="prettyprint"># Sends an email to the administrators
+Mailer.account_activation_request(user).deliver</pre>
+<p>How about:</p>
+<pre class="prettyprint">email_to_administrators = Mailer.account_activation_request(user)
+email_to_administrators.deliver</pre>
+<h4>5. &#8220;Turn the tables&#8221;</h4>
+<p>Uncle once again:</p>
+<blockquote><p>So when you find yourself in a position where you need to write a comment, think it through and see whether there isn&#8217;t some way to<strong> turn the tables</strong> and express yourself in code.</p></blockquote>
+<p>This term reminds me that there could be a neat way to express myself in the code <strong>that requires more effort</strong>. Think this comment:</p>
+<pre class="prettyprint"># Overrides Builder::XmlBase#tag! to format timestamps in ISO 8601
+def tag!(sym, *args, &amp;block)</pre>
+<p>The author explains why inheritance is used. If you&#8217;re like me and you watched <a href="https://www.youtube.com/watch?v=OMPfEXIlTVE">Nothing is Something by Sandi Metz</a>, you see that <strong>this usage of inheritance is doubtful</strong>. One could probably use composition over inheritance. Different timestamp format could be expressed explicitly, rather than by overriding a method.</p>
+<h4>6. Use more precise words</h4>
+<pre class="prettyprint"># Creates a new page or updates an existing one
+def update</pre>
+<p>What about:</p>
+<pre class="prettyprint">def upsert</pre>
+<p>One of the reasons why I like code reviews is that you can learn such things from other programmers for free :).</p>
+<h4>7. Write a test case</h4>
+<pre class="prettyprint"># Loads the default data
+# Raises a RecordNotSaved exception if something goes wrong
+def load(lang=nil, options={})</pre>
+<p>At the first glance &#8211; a fair warning. But what if you write a test case to show what exactly &#8220;something&#8221; is?</p>
+<p>Other candidates for being replaced by a test case are comments with example usage of a method:</p>
+<pre class="prettyprint"># Examples:
+#   issue.workflow_rule_by_attribute # =&gt; {'due_date' =&gt; 'required', 'start_date' =&gt; 'readonly'}</pre>
+<h4>8. Leverage convention</h4>
+<pre class="prettyprint"><span class="pl-k">class</span> <span class="pl-en">AccountController<span class="pl-e"> &lt; ApplicationController</span></span>
+(...)
+
+  # Login request and validation
+  def login
+  (...)
+
+  # Log out current user and redirect to welcome page
+  def logout</pre>
+<p>This is an <span class="pl-en">AccountController<span class="pl-e">. What if we leverage the convention and implement login and logout features as a Rails resource, say <em>session</em>? Creating and deleting a session should say it all.</span></span></p>
+<h4>9. Trust your IDE</h4>
+<pre class="prettyprint"># Overrides watcher_user_ids= to make user_ids uniq
+def watcher_user_ids=(user_ids)</pre>
+<p>RubyMine indicates it whenever a method is overridden. I&#8217;m pretty sure other tools can do this too.</p>
+<p>We have 2018. We developed such powerful tools, it would be a shame not to leverage them. Using decent tools and machines saves us from many tedious tasks, why not give them this one job too? Especially if we know for a fact that everyone in the project uses the same IDE.</p>
+<p>To be fair &#8211; this kind of argument doesn&#8217;t work in open source environment like Redmine, where you aim for as many people as possible to work on your code. My point, however, is that such comments bearly give any value to some of the programmers, to the rest they bring questionable value. What comments always do is add noise.</p>
+<h4>10. Give up the comment</h4>
+<pre class="prettyprint"># Find the current user
+User.current = find_current_user</pre>
+<p>Seriously?</p>
+<h2>A good comment</h2>
+<p>On the flip side, I found an example of a good comment, explaining &#8220;why&#8221; something happens. I don&#8217;t think there&#8217;s an alternative to it.</p>
+<pre class="prettyprint"># Redmine uses 1..7 (monday..sunday) in settings and locales
+# JQuery uses 0..6 (sunday..saturday), 7 needs to be changed to 0
+start_of_week = start_of_week.to_i % 7</pre>
+<h2>Wrap up</h2>
+<p>3 rules of how I understand &#8220;Comments are always failures&#8221;:</p>
+<ol>
+<li>If you write a comment explaining &#8220;what&#8221; (what is going on in the code) rather than &#8220;why&#8221;, there&#8217;s a great chance you can achieve the same result with a different approach.</li>
+<li>You can think of your comment as necessary only if you tried every other way of explaining the code and they fail or don&#8217;t suit.</li>
+<li>Comments aren&#8217;t bad per se. What&#8217;s bad is the reason why you need comments in your code.</li>
+</ol>

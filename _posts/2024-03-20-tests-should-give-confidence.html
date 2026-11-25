@@ -1,0 +1,269 @@
+---
+title: Tests should give confidence
+date: '2024-03-20 09:28:00 +0000'
+last_modified_at: '2024-04-29 05:54:31 +0000'
+permalink: "/2024/03/20/tests-should-give-confidence/"
+wordpress_id: 1439
+guid: https://bartoszkrajka.com/?p=1439
+categories:
+- Programming
+tags:
+- confidence
+- programming
+- tests
+excerpt: "<p>This is the most important, yet the most unspoken trait of good tests.
+  Tests should be the oracle. If all tests are green &#8211; the app will work on
+  prod. If at least one test is red &#8211; the app won&#8217;t work. Think Continuous
+  Delivery. Every step in the process has to be automated. When [&hellip;]</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">This is the most important, yet the most unspoken trait of good tests. <strong>Tests should be the oracle.</strong> </p>
+
+
+
+<p class="wp-block-paragraph">If all tests are green &#8211; the app will work on prod. If at least one test is red &#8211; the app won&#8217;t work.</p>
+
+
+
+<p class="wp-block-paragraph">Think Continuous Delivery. Every step in the process has to be automated. When tests are green, there is no room for extra human checks before going prod. The decision (deploy &#8211; no deploy) is handed over to your tests. </p>
+
+
+
+<p class="wp-block-paragraph">Do you trust your tests this much? <em>Is this even possible</em> to be this confident about tests?</p>
+
+
+
+<!--more-->
+
+
+
+<h2 class="wp-block-heading">What test tests?</h2>
+
+
+
+<p class="wp-block-paragraph">We are used to thinking that tests prove the correctness of the code, or more precisely: disprove its falseness.</p>
+
+
+
+<p class="wp-block-paragraph">A natural question that springs to mind is: <strong>what proves the correctness of the tests themselves</strong>?</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;<em>You should write tests for your tests, he he xD</em>&#8221; &#8211; that&#8217;s a common reaction. It fails to amuse me. First of all &#8211; tests for your tests do exist (see <a href="https://stryker-mutator.io/">mutation tests</a>) but I&#8217;m not a fan. </p>
+
+
+
+<p class="wp-block-paragraph">There is a better way to verify your tests. It&#8217;s infallible and very personal to each project.</p>
+
+
+
+<p class="wp-block-paragraph">This way is <strong>the</strong> <strong>reality check</strong>.</p>
+
+
+
+<h2 class="wp-block-heading">Reality check</h2>
+
+
+
+<p class="wp-block-paragraph">Deploy your app to prod and see if it does the job. </p>
+
+
+
+<p class="wp-block-paragraph">Because programming is hard and because you have to keep delivering, inevitably &#8211; there is an incident (think a bug or a crash; the broader the better).</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The incident means a false positive from your tests.</strong> Tests are supposed to catch all the incidents. The oracle has failed.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>In other words, false positives disprove the correctness of the tests.</strong></p>
+
+
+
+<p class="wp-block-paragraph">Your app has many incidents? Your tests are bad.</p>
+
+
+
+<p class="wp-block-paragraph">Your app has no incidents? Your tests are good enough. For now (until the next incident).</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s what I envision when I think of &#8220;<em>tests test your code and code tests your tests</em>&#8220;.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>No-false-</strong>positiveness is king</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>No-false-positiveness </strong>(for the lack of a better word) <strong>is the most important trait of a test suite</strong>.</p>
+
+
+
+<p class="wp-block-paragraph">Yes, tests should be as fast as possible. But if your fast tests lead to false positives &#8211; are they useful? Class tests (often <a href="https://bartoszkrajka.com/2023/11/23/unit-tests-can-and-should-go-through-many-classes/">wrongly called unit tests</a>) tend to be extremely fast but do not catch integration errors. Not a fan.</p>
+
+
+
+<p class="wp-block-paragraph">Yes, code coverage is nice. But 100% coverage doesn&#8217;t guarantee no-false-positiveness. In contrast, code with 20% can give perfect confidence (eg. when a critical path is tested in and out, and the rest of the app never causes a problem).  </p>
+
+
+
+<p class="wp-block-paragraph">Yes, tests should precisely tell you where the problem is. Class tests can do that, but often you sacrifice no-false-positiveness to get there, which isn&#8217;t the best of deals.  </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">You can see a pattern here. I&#8217;m not a fan of class tests. A test suite that only consists of class tests has many traits but <strong>no-false-positiveness</strong> isn&#8217;t one.</p>
+</blockquote>
+
+
+
+<h2 class="wp-block-heading"><strong>No-false-positiveness</strong> builds confidence</h2>
+
+
+
+<p class="wp-block-paragraph">Hopefully, nobody deploys the app knowing it will cause incidents. Rather the incidents are surprising. At least I want to believe so.</p>
+
+
+
+<p class="wp-block-paragraph">If you have a sane sense of confidence, it is proportional to the amount of incidents that have happened recently.</p>
+
+
+
+<p class="wp-block-paragraph">You shouldn&#8217;t feel confident if every deploy leads to many incidents.</p>
+
+
+
+<p class="wp-block-paragraph">On the other hand, if your app has few incidents, your tests are good, even if, for example, they are written in an unorthodox manner.</p>
+
+
+
+<p class="wp-block-paragraph">If there are incidents &#8211; fear not. Fix it and adapt the tests. Mend the oracle. Every fixed incident should increase your confidence. </p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="711" height="202" src="/wp-content/uploads/2024/03/incidents1.drawio-1.png" alt="" class="wp-image-1464" srcset="/wp-content/uploads/2024/03/incidents1.drawio-1.png 711w, /wp-content/uploads/2024/03/incidents1.drawio-1-300x85.png 300w, /wp-content/uploads/2024/03/incidents1.drawio-1-676x192.png 676w" sizes="auto, (max-width: 711px) 100vw, 711px" /></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Funny thing: if you have a strong feedback loop, you can start with any code and tests and you&#8217;ll end up with perfect code and tests. </p>
+
+
+
+<p class="wp-block-paragraph">The opposite is also true. No matter how perfect your product is, poor feedback loop will ruin it.</p>
+</blockquote>
+
+
+
+<h2 class="wp-block-heading">Sounds trivial?</h2>
+
+
+
+<p class="wp-block-paragraph">I may sound too trivial. Inspect and adapt, right?</p>
+
+
+
+<p class="wp-block-paragraph">But there is a reason why I write this article. This is already too difficult to do for many devs.</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve seen many examples of people trying to negotiate with reality. People writing &#8220;perfect test suite&#8221; but resulting in more and more incidents, yet refusing to abandon their beliefs.</p>
+
+
+
+<p class="wp-block-paragraph">Picture this &#8211; <strong>the tests has 100% code coverage. Plenty of class tests. 100% pass. App doesn&#8217;t work.</strong></p>
+
+
+
+<p class="wp-block-paragraph">Are these good tests?</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve met many devs who say yes. How would you explain the goal of your test suite if you answered &#8220;yes&#8221;?</p>
+
+
+
+<p class="wp-block-paragraph">Don&#8217;t want to be right. Let your prod tell you the truth, that&#8217;s all you need.</p>
+
+
+
+<h2 class="wp-block-heading">100% confidence?</h2>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t think 100% confidence is achievable. The reason: you can&#8217;t just freeze your app, find out all the incidents, and fix them all.</p>
+
+
+
+<p class="wp-block-paragraph">Because you have to deliver new features. Also, the environment (libraries, cloud) evolves. It obscures the whole learning process.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="761" height="321" src="/wp-content/uploads/2024/03/incidents2.drawio.png" alt="" class="wp-image-1465" srcset="/wp-content/uploads/2024/03/incidents2.drawio.png 761w, /wp-content/uploads/2024/03/incidents2.drawio-300x127.png 300w, /wp-content/uploads/2024/03/incidents2.drawio-676x285.png 676w" sizes="auto, (max-width: 761px) 100vw, 761px" /></figure>
+
+
+
+<p class="wp-block-paragraph">You&#8217;ll never reach 100%, even if there wasn&#8217;t an incident for a long time. There are too many cases to cover and product.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s a process. and you should accept this. Work iteratively. Don&#8217;t be 100% confident but try to reach it.</p>
+
+
+
+<h2 class="wp-block-heading">It&#8217;s no-false-positiveness first, not tests</h2>
+
+
+
+<p class="wp-block-paragraph">I would not care about tests if I ever saw a better way to ensure no-false-positiveness.</p>
+
+
+
+<p class="wp-block-paragraph">Tests are automatic and deterministic way to:</p>
+
+
+
+<ul class="wp-block-list">
+<li>prove the correctness of the new code</li>
+
+
+
+<li>prove no regression</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">That is a huge confidence boost when it comes to predicting no incident. The day I find a tool that gives me all that confidence is the day I quit bitching about writing good tests.</p>
+
+
+
+<h2 class="wp-block-heading">Summary</h2>
+
+
+
+<ul class="wp-block-list">
+<li>I want to write tests so that they produce no false positives. I aim for the infallible oracle.</li>
+
+
+
+<li>This is the only measure of good tests.</li>
+
+
+
+<li>You should build your confidence on the reality check of the app. Otherwise, you&#8217;re being unrealistic.</li>
+
+
+
+<li>Programming is hard, you won&#8217;t get 100% confidence. Reality will try to ruin it for you. But keep trying.</li>
+
+
+
+<li>Count false positives and reduce to zero. That&#8217;s all it takes</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><a href="https://bartoszkrajka.com/2024/04/29/how-to-write-tests/">In the next article </a>I shared concrete ideas on how to write tests that give more confidence.</p>

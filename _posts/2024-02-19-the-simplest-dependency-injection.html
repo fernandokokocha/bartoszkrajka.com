@@ -1,0 +1,328 @@
+---
+title: The simplest dependency injection
+date: '2024-02-19 08:49:47 +0000'
+last_modified_at: '2024-02-19 08:49:47 +0000'
+permalink: "/2024/02/19/the-simplest-dependency-injection/"
+wordpress_id: 1384
+guid: https://bartoszkrajka.com/?p=1384
+categories:
+- Programming
+tags:
+- dependency injection
+- programming
+- tests
+- typescript
+excerpt: "<p>Consider a method that calculates some ETA: Notice how add3WorkingDays
+  depends on the time when it&#8217;s called (result is initially now). Because of
+  that, you&#8217;d have trouble writing reliable unit tests for this. My recommendation:
+  change the implicit dependency of now to explicit one and inject it: It takes only
+  so much to implement dependency [&hellip;]</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">Consider a method that calculates some ETA: </p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>class Calendar {
+  add3WorkingDays(): Date {
+    const result = new Date();
+    let daysAdded = 0;
+    while (daysAdded &lt; 3) {
+      result.setDate(result.getDate() + 1);
+      if (this.isWorkingDay(result)) {
+        daysAdded++;
+      }
+    }
+    return result;
+  }
+
+  isWorkingDay(date: Date): boolean {
+    const day = date.getDay();
+    return day !== 0 && day !== 6;
+  }
+}</code></pre></div>
+
+
+
+<p class="wp-block-paragraph">Notice how <code>add3WorkingDays</code> depends on the time when it&#8217;s called (<code>result</code> is initially now). Because of that, you&#8217;d have trouble writing reliable unit tests for this. </p>
+
+
+
+<p class="wp-block-paragraph">My recommendation: <strong>change the implicit dependency of <code>now</code> to explicit one and inject it</strong>:</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>  add3WorkingDays(date: Date): Date {
+    const result = new Date(date);
+    // no changes from here</code></pre></div>
+
+
+
+<p class="wp-block-paragraph">It takes only so much to implement <a href="https://en.wikipedia.org/wiki/Dependency_injection">dependency injection</a>, the most overcomplicated technique in the history of programming. You don&#8217;t need frameworks, containers, service locators, interfaces, or decorators. You only need to know how to parameterize a method.</p>
+
+
+
+<p class="wp-block-paragraph">Oh, by the way, we changed the interface of the method too. We have to change all the callers:  <code>calendar.add3WorkingDays()</code> -&gt; <code>calendar.add3WorkingDays(new Date())</code></p>
+
+
+
+<p class="wp-block-paragraph">Does this mean you don&#8217;t want to introduce dependency injection later in the project, to avoid risky refactors? No. You can still have DI without changing the interface <strong>using the default parameter</strong>:</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>  add3WorkingDays(date: Date = new Date())</code></pre></div>
+
+
+
+<!--more-->
+
+
+
+<p class="wp-block-paragraph">This way all the callers of <code>add3WorkingDays</code> can stay unchanged and, at the same time, all your unit tests can use the parameter to test the method properly.</p>
+
+
+
+<h2 class="wp-block-heading">Other useful examples</h2>
+
+
+
+<h3 class="wp-block-heading">1. Validation rules</h3>
+
+
+
+<p class="wp-block-paragraph">When the list of rules is long and much easier to comprehend in isolation, you can inject a 1-item array in tests. Don&#8217;t forget to use types, so that your tests are reliable.</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>const DEFAULT_RULES: Rule[] = [
+  {
+    errorMessage: &#39;Password must be at least 10 characters long&#39;,
+    predicate: (password: string) =&gt; password.length &gt;= 10,
+  },
+  {
+    errorMessage: &#39;Password must contain at least one number&#39;,
+    predicate: (password: string) =&gt; /[0-9]/.test(password),
+  },
+  {
+    errorMessage: &#39;Password must contain at least one special character&#39;,
+    predicate: (password: string) =&gt; /[!@#$%^&*()_+{}\[\]:;&lt;&gt;,.?~\\]/.test(password),
+  },
+  {
+    errorMessage: &#39;Password must contain at least one lowercase letter&#39;,
+    predicate: (password: string) =&gt; /[a-z]/.test(password),
+  },
+  {
+    errorMessage: &#39;Password must contain at least one uppercase letter&#39;,
+    predicate: (password: string) =&gt; /[A-Z]/.test(password),
+  }
+]
+
+class PasswordValidator {
+  constructor(readonly rules: Rule[] = DEFAULT_RULES) { }
+
+  validate(password: string): ValidationResult {
+    const errors = this.rules.reduce((errors: string[], rule: Rule) =&gt; {
+      if (!rule.predicate(password)) {
+        errors.push(rule.errorMessage);
+      }
+      return errors;
+    }, []);
+
+    return {
+      success: errors.length === 0,
+      errorMessages: errors,
+    };
+  }
+}
+
+// in production
+new PasswordValidator();
+
+// when you test a single rule
+new PasswordValidator([{
+  errorMessage: &#39;Password must contain at least one special character&#39;,
+  predicate: (password: string) =&gt; /[!@#$%^&*()_+{}\[\]:;&lt;&gt;,.?~\\]/.test(password),
+}])
+
+// when you test what happes when your predicate fails
+new PasswordValidator([{
+  errorMessage: &#39;Error message that always shows&#39;,
+  predicate: () =&gt; false
+}])</code></pre></div>
+
+
+
+<h3 class="wp-block-heading">2. Random number generator</h3>
+
+
+
+<p class="wp-block-paragraph">Make <code>Math.random</code> an explicit dependency.</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>class Random {
+  constructor(readonly getNumber: () =&gt; number = Math.random) { }
+
+  getRandomInt(min: number, max: number): number {
+    return Math.floor(this.getNumber() * (max - min)) + 1;
+  }
+}
+
+console.log(new Random(() =&gt; 1.0).getRandomInt(1, 10)); // prints &quot;10&quot;
+console.log(new Random(() =&gt; 0.5).getRandomInt(1, 10)); // prints &quot;5&quot;
+console.log(new Random(() =&gt; 0.0).getRandomInt(1, 10)); // prints &quot;1&quot;</code></pre></div>
+
+
+
+<h3 class="wp-block-heading">3. Logger</h3>
+
+
+
+<p class="wp-block-paragraph">Instead of using <code>console.log</code> you can hide the concrete implementation of it behind an interface. This way it&#8217;s easily replaceable eg. in tests when you don&#8217;t want to pollute your console. Note how the interface is a useful feature here.</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>interface Print {
+  log(...data: any[]): void;
+}
+
+class Logger {
+  constructor(readonly print: Print = console) { }
+
+  log(message: string): void {
+    this.print.log(message);
+  }
+}
+
+class NoopPrint implements Print {
+  log(): void {
+    // noop
+  }
+}
+
+new Logger().log(&#39;Hello&#39;); // prints &quot;Hello&quot;
+new Logger(new NoopPrint()).log(&#39;Hello&#39;); // prints nothing</code></pre></div>
+
+
+
+<h3 class="wp-block-heading">4. Config / <code>process.env</code></h3>
+
+
+
+<p class="wp-block-paragraph">Once again, make it an explicit dependency.</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>class Config {
+  constructor(readonly env: NodeJS.Dict&lt;string&gt; = process.env) { }
+
+  get(key: string): string | undefined {
+    return this.env[key];
+  }
+}
+
+const stubConfig = { &#39;NODE_ENV&#39;: &#39;not real env&#39; }
+
+console.log(new Config().get(&#39;NODE_ENV&#39;)); // prints your NODE_ENV
+console.log(new Config(stubConfig).get(&#39;NODE_ENV&#39;)); // prints &quot;not real env&quot;</code></pre></div>
+
+
+
+<h3 class="wp-block-heading">5. Web MVC-ish</h3>
+
+
+
+<p class="wp-block-paragraph">Typically, in a web framework, you have layers of classes (like services or repositories). If you follow that structure without giving it too much thinking your integration tests require a real database connection.</p>
+
+
+
+<p class="wp-block-paragraph">Here is how to do this with simple dependency injection:</p>
+
+
+
+<div class="hcb_wrap"><pre class="prism line-numbers lang-ts" data-lang="TypeScript"><code>class User {
+  id: string;
+  name: string;
+}
+
+const nullUser = new User();
+
+interface UserRepository {
+  get: (id: string) =&gt; User;
+}
+
+class SQLUserRepository implements UserRepository {
+  get(id: string) {
+    // SQL queries and whatnot; for now, just return a new user
+    return new User();
+  }
+}
+
+class InMemoryUserRepository implements UserRepository {
+  constructor(readonly records: User[] = []) {
+  }
+
+  get(id: string) {
+    return this.records.find((record) =&gt; record.id === id) ?? nullUser;
+  }
+}
+
+class UserService {
+  constructor(private userRepository: UserRepository = new SQLUserRepository()) { }
+
+  authUser(id: string): boolean {
+    const user = this.userRepository.get(id);
+    if (user === nullUser) {
+      return false;
+    }
+    return true;
+  }
+}
+
+// in production
+new UserService()
+
+// in tests - initialize with empty database
+new UserService(new InMemoryUserRepository())
+
+// in tests - initialize with non-empty database
+new UserService(new InMemoryUserRepository([{ id: &#39;1&#39;, name: &#39;John Doe&#39; }]))</code></pre></div>
+
+
+
+<p class="wp-block-paragraph">Note how there are two instances of dependency injection here. You can inject a <code>UserRepositry</code> (you don&#8217;t have to, but you want it in your tests). And you can inject initial values to <code>InMemoryUserRepository</code> (again, you don&#8217;t have to).</p>
+
+
+
+<h2 class="wp-block-heading">Dependency injection for testability</h2>
+
+
+
+<p class="wp-block-paragraph">Think of your code as potentially called by different types of callers. These different callers may need to inject dependencies according to their needs. One of the callers is always tests &#8211; think of what to inject to make your code testable. </p>
+
+
+
+<h2 class="wp-block-heading">Takeaways</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Dependency injection is not a pattern, should be written all lowercase. Don&#8217;t be fooled by people who say that you need DI containers/service locators/frameworks to implement dependency injection.</li>
+
+
+
+<li>You can have dependency injection in a very simple way &#8211; add another parameter to your constructor, function, or method.</li>
+
+
+
+<li>The hard part is: some dependencies are implicit; first you have to recognize that and make them explicit, after that dependency injection should be straightforward.</li>
+
+
+
+<li>You can leverage the default parameter to introduce dependency injection without changing the callers&#8217; code.</li>
+
+
+
+<li>Always inject dependencies that are inconvenient for tests</li>
+</ul>

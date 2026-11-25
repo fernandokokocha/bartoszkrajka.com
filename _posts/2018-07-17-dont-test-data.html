@@ -1,0 +1,45 @@
+---
+title: Don’t Test Data
+date: '2018-07-17 05:04:09 +0000'
+last_modified_at: '2019-03-19 15:06:03 +0000'
+permalink: "/2018/07/17/dont-test-data/"
+wordpress_id: 372
+guid: http://bartoszkrajka.com/?p=372
+categories:
+- Programming
+tags:
+- clean code
+- testing
+excerpt: "<p>As you could read in my initial &#8220;Don&#8217;t Test&#8230;&#8221;
+  post, I&#8217;m against too many test cases. Here&#8217;s another thing you shouldn&#8217;t
+  be testing.</p>"
+render_with_liquid: false
+---
+<p>As you could read in <a href="/2018/06/29/dont-test-implementation/">my initial &#8220;Don&#8217;t Test&#8230;&#8221; post</a>, I&#8217;m against too many test cases. Here&#8217;s another thing you shouldn&#8217;t be testing.</p>
+<p><!--more--></p>
+<p>There&#8217;s this pattern in Ruby of extracting a value into a method:</p>
+<pre class="prettyprint">mail(from: from_email, (...) )
+
+def from_email
+  "no-reply@bartek.com"
+end</pre>
+<p>The method is degenerated to only provide some data. This level of granulation could be very useful in some cases. What I wanted to talk about is the temptation of unit test those methods:</p>
+<pre class="prettyprint">expect(from_mail).to equal("no-reply@bartek.com")</pre>
+<p>Just don&#8217;t. It&#8217;s way too defensive an approach in my opinion. What&#8217;s the value of that test? Essentially, it&#8217;s a typo check. This approach deserves a huge &#8220;meh&#8221; from me.</p>
+<p>In my eyes it&#8217;s very close to this:</p>
+<pre class="prettyprint">expect("no-reply@bartek.com").to equal("no-reply@bartek.com")</pre>
+<p>Mostly those methods are private. As I stated in my previous post, you shouldn&#8217;t do that anyway.</p>
+<p>I agree it could be useful to make sure that nobody pushed a typo, but not in unit test. This is not what unit tests are for. You can still catch the typo:</p>
+<ul>
+<li>in integration tests:</li>
+</ul>
+<pre class="prettyprint">some_service.call(user) 
+
+expect(mail_adapter).to have_received(:deliver).with(from: "no-reply@bartek.com", (...)</pre>
+<p>Note that in this context the email address is not data anymore &#8211; it&#8217;s a part of the output.</p>
+<ul>
+<li>in code review</li>
+</ul>
+<p>This topic touches the test coverage problem too. You could unit test that method but it wouldn&#8217;t bring any true value unless it&#8217;s used properly in further context.</p>
+<p>There are other sheer data providers, think config files. Those shouldn&#8217;t be tested as well, actually, how do you even imagine it? You made the data configurable for a purpose &#8211; it&#8217;s supposed to be easily changed. There&#8217;s no need to change it in such a dummy unit test code too.</p>
+<p>There&#8217;s very little that you could easily read from the production code. Data (unprocessed!) are one of those things. This is one of those rare cases when a test would probably be more time costly than manual look up.</p>

@@ -1,0 +1,131 @@
+---
+title: 5 Things I Used To Get Wrong About TDD
+date: '2018-10-19 04:13:41 +0000'
+last_modified_at: '2019-03-19 15:05:39 +0000'
+permalink: "/2018/10/19/5-things-i-used-to-get-wrong-about-tdd/"
+wordpress_id: 511
+guid: http://bartoszkrajka.com/?p=511
+categories:
+- Programming
+tags:
+- personal
+- tdd
+- testing
+excerpt: "<p>Recently my team and I had a discussion panel about TDD. That made me
+  reconsider a few things I was certain about. Here&#8217;s a little confession that
+  summarizes the whole thing &#8211; 5 things that I no longer consider true about
+  TDD:</p>"
+render_with_liquid: false
+---
+<p>Recently my team and I had a discussion panel about TDD. That made me reconsider a few things I was certain about. Here&#8217;s a little confession that summarizes the whole thing &#8211; <strong>5 things that I no longer consider true about TDD:</strong></p>
+<p><!--more--></p>
+<h3>1. You have to take small steps</h3>
+<p>Before I had been under impression that TDD cycle (red -&gt; green -&gt; refactor) needs to last 10 minutes at most. Otherwise, it&#8217;s not TDD. It may be something close, but nope. Sounds hard? Keep practicing, you&#8217;ll eventually get there.</p>
+<p>Here is why I got that belief: I had seen a screencast (Bowling Kata) of Uncle Bob where he did that (I can&#8217;t find now). Every step took him less than 5 minutes. And that was including explanation, so it&#8217;s easily improvable in work. And that was TDD to me the whole time.</p>
+<p>And yes, I managed to work this way a few times, but usually, I wasn&#8217;t even close. Writing tests in legacy environments was too hard to make it quick.</p>
+<p>Then I read <a href="https://www.eecs.yorku.ca/course_archive/2003-04/W/3311/sectionM/case_studies/money/KentBeck_TDD_byexample.pdf">TDD by Example</a> by Kent Beck (the book will be cited a few times in this post), where he highlighted multiple times &#8211; <strong>it doesn&#8217;t have to be that way</strong>.</p>
+<p>Best quote I can find (emphasis mine):</p>
+<blockquote><p><span class="TextRun SCXO40003044" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXO40003044">TDD is not about taking teensy tiny steps, it’s about <strong>being able</strong> to take teensy tiny steps.</span></span></p></blockquote>
+<p>There&#8217;s even a whole chapter called &#8220;Can you drive development with application-level tests?&#8221;. The short answer is &#8211; yes.</p>
+<p>After consideration, that makes sense to me. Consider the sole <em>name</em> of TDD. Do you have to make your test small, to ensure that your app is <strong>driven by tests</strong>?</p>
+<p>Another story is that people tend to take small steps. Beck again:</p>
+<blockquote><p><span class="TextRun SCXO106476218" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXO106476218">Programmers practicing TDD consistently report that they take smaller and smaller steps over time.</span></span></p></blockquote>
+<p>However, let&#8217;s be polite and not revoke people the rights to work in TDD in bigger steps.</p>
+<h3>2. One can tell if steps are small enough</h3>
+<p>The previous point already debunked this claim of mine.</p>
+<p>But let&#8217;s imagine that TDD means small steps by definition. Beck provokes this kind if thinking by describing the rhythm of TDD (emphasis mine):</p>
+<blockquote>
+<ol style="font-weight: 400;">
+<li style="list-style-type: none;">
+<ol style="font-weight: 400;">
+<li data-aria-posinset="1" data-aria-level="3"><strong>Quickly</strong> add a test</li>
+</ol>
+</li>
+</ol>
+<ol style="font-weight: 400;">
+<li style="list-style-type: none;">
+<ol style="font-weight: 400;">
+<li data-aria-posinset="2" data-aria-level="3">Run all tests and see the new one fail</li>
+</ol>
+</li>
+</ol>
+<ol style="font-weight: 400;">
+<li style="list-style-type: none;">
+<ol style="font-weight: 400;">
+<li data-aria-posinset="3" data-aria-level="3">Make a <strong>little</strong> change</li>
+</ol>
+</li>
+</ol>
+<ol style="font-weight: 400;">
+<li style="list-style-type: none;">
+<ol style="font-weight: 400;">
+<li data-aria-posinset="4" data-aria-level="3">Run all tests and see them all succeed</li>
+</ol>
+</li>
+</ol>
+<ol style="font-weight: 400;">
+<li data-aria-posinset="5" data-aria-level="3">Refactor to remove duplication</li>
+</ol>
+</blockquote>
+<p>&#8220;Quickly&#8221; and &#8220;little&#8221; are not technical terms. This definition doesn&#8217;t provide any number to discuss with. That&#8217;s fair. It all depends on application, problem, your experience, and other circumstances.</p>
+<p>How would you rephrase &#8220;small steps&#8221; in more precise words? Our attempts were far from perfect:</p>
+<ul>
+<li>it&#8217;s not TDD if you write fewer than one test a day</li>
+<li>it could be TDD if you make smaller steps than you&#8217;d do without it</li>
+</ul>
+<p>Personally, I can &#8220;feel&#8221; whether or not one makes small steps, but this isn&#8217;t a measure that you can put a ruler on. A &#8220;small&#8221; step for one could be a rather &#8220;big&#8221; step for another.</p>
+<p>Then maybe we should completely drop the notion of &#8220;small&#8221; steps from TDD definition? What would change if we called it &#8220;fluent&#8221; or &#8220;pretty&#8221; steps?</p>
+<h3>3. TDD has a clear definition</h3>
+<p>The definition that starts the book says:</p>
+<blockquote><p>Test-Driven Development:</p>
+<ul>
+<li>Don’t write a line of new code unless you first have a failing automated test.</li>
+<li>Eliminate duplication</li>
+</ul>
+</blockquote>
+<p>&#8230;and then in the book, Kent consciously goes against it a few times, which clearly means it&#8217;s more like a signpost.</p>
+<p>Again, I&#8217;ve always thought that&#8217;s a fair approach. Ignoring (temporarily!) the main workflow instead of religious sticking to it is healthy. But this leads to unclear separation of what&#8217;s TDD and what&#8217;s not.</p>
+<p>In the team, we agreed on the definition:</p>
+<ul>
+<li>TDD is when you work in TDD cycle (red -&gt; green -&gt; refactor -&gt; repeat).</li>
+</ul>
+<p><em>(Note that we dropped the notion of small steps)</em></p>
+<p>But to be honest, I don&#8217;t like this definition. There are times when working in the TDD cycle is not TDD. Also, there are cases when your app is driven by tests, even if you don&#8217;t work in the TDD cycle.</p>
+<p><strong>TDD must be more like a submission to automated tests, than a few words of definition.</strong></p>
+<p>The bottom line is that TDD is more like an opinion. Strange thing is that despite that, we keep talking about it, and even require TDD in job offers.</p>
+<h3>4. You have to start from hardcoding output</h3>
+<p>This is how I used to imagine the implementation of addition in TDD:</p>
+<blockquote><p>1. start implementation with null example:</p>
+<p><code>expect(sum()).to throw_error</code></p>
+<p>2. test a basic case:</p>
+<p><code>expect(sum(1, 1)).to eq(2)</code></p>
+<p>3. resolve this case with a hardcoded answer:</p>
+<p><code>return 2</code></p>
+<p>4. when there&#8217;s a reason, write another test to triangulate:</p>
+<p><code>expect(sum(2, 2)).to eq(4)</code></p>
+<p><strong>5. only now you&#8217;re allowed to write the real implementation</strong></p></blockquote>
+<p>Quite a few steps to implement sum, right? But that&#8217;s how I imagined it. <em>Dura lex, sed lex.</em></p>
+<p>Kent dispelled this impression. He provided 4 strategies of how to make a test pass:</p>
+<ul>
+<li>Hardcoded answer (&#8220;Fake it till you make it&#8221;)</li>
+<li>Obvious implementation</li>
+<li>Triangulation</li>
+<li>One to many (when dealing with collections)</li>
+</ul>
+<p>With a comment:</p>
+<blockquote><p> <span class="TextRun SCXO235486856" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXO235486856">I only use triangulation when I’m really, really unsure about the correct abstraction for the calculation. Otherwise I rely on either Obvious Implementation or Fake It.</span></span></p></blockquote>
+<p>Less restricting and more human-friendly. Agreed.</p>
+<p>The long and attentive path I used to believe in is fine for <strong>complex</strong> problems, but sometimes (most of the times?) we already know the answer. We know the implementation of sum.</p>
+<h3>5. TDD makes your design better</h3>
+<p>Again that was the impression I got from Uncle Bob. On the screencast I mentioned before, he was intentionally making the smallest decision to move to &#8220;green&#8221; phase. He even coined <a href="https://en.wikipedia.org/wiki/Transformation_Priority_Premise">the premise</a> which really fell into my memory.</p>
+<p>The final solution was quite impressive. In my eyes, it looked like only the fact of using TDD brought him to his solution. But it didn&#8217;t.</p>
+<p><strong>TDD doesn&#8217;t make decisions for you</strong>. It only gives you the opportunity to better understand the problem. <em>(Don&#8217;t get misled by the word &#8220;only&#8221;, it&#8217;s a very powerful benefit.). </em><strong>You&#8217;re still in charge of shaping the code. </strong></p>
+<p>Nobody ever said that without TDD you always write worse code. I can easily imagine NOT using TDD and achieve the same results (for example, once you&#8217;ve done a code Kata, you could likely recreate the code without a single test).</p>
+<p>That was one of the main points of DHH in <a href="https://martinfowler.com/articles/is-tdd-dead/">Is TDD Dead?</a> conversation. TDD is only a tool and you&#8217;re still responsible for the outcoming code.</p>
+<hr />
+<p>Resources:</p>
+<ul>
+<li><a href="https://www.eecs.yorku.ca/course_archive/2003-04/W/3311/sectionM/case_studies/money/KentBeck_TDD_byexample.pdf">TDD by Example</a> &#8211; the book mentioned multiple times in the post</li>
+<li><a href="https://www.reddit.com/r/programming/comments/9fvhry/ian_cooper_tdd_where_did_it_all_go_wrong/">TDD, where did it all go wrong?</a> &#8211; a cool talk about traps of TDD</li>
+<li><a href="https://martinfowler.com/articles/is-tdd-dead/">Is TDD dead?</a> &#8211; an immortal discussion between DHH, Martin Fowler and Kent Beck</li>
+</ul>

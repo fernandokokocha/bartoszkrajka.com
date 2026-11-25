@@ -1,0 +1,220 @@
+---
+title: 7 reasons why I’m skeptical about TypeScript
+date: '2020-08-06 15:36:33 +0000'
+last_modified_at: '2020-08-06 15:37:05 +0000'
+permalink: "/2020/08/06/7-reasons-why-im-skeptical-about-typescript/"
+wordpress_id: 936
+guid: https://bartoszkrajka.com/?p=936
+categories:
+- Programming
+tags:
+- javascript
+- typescript
+excerpt: "<p>TypeScript? More like HypeScript to me. This is not to say that I don&#8217;t
+  want to use TypeScript. Please keep in mind that I&#8217;m only highlighting a bunch
+  of serious disadvantages in my eyes. Without further ado&#8230;</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">TypeScript? More like HypeScript to me.</p>
+
+
+
+<p class="wp-block-paragraph">This is not to say that I don&#8217;t want to use TypeScript. Please keep in mind that I&#8217;m only highlighting a bunch of serious disadvantages in my eyes.</p>
+
+
+
+<p class="wp-block-paragraph">Without further ado&#8230;</p>
+
+
+
+<!--more-->
+
+
+
+<h2 class="wp-block-heading">1. &#8220;Gradual adoption&#8221; is a lie</h2>
+
+
+
+<p class="wp-block-paragraph">One of the selling points of TypeScript was gradual adoption. Instead of &#8220;all or nothing&#8221; you can adapt TypeScript step by step, for example, one file or one directory at a time. <strong>I&#8217;ve always thought that kind of adoption to be superior.</strong></p>
+
+
+
+<p class="wp-block-paragraph">Yet in reality&#8230; I have never seen a project where this was the case. I have never seen a developer who ever considered that. TypeScript as such seems too greedy for such gradual adoption &#8211; config is much more complex&#8230; <strong>Writing vanilla JS + a bit of TS doesn&#8217;t seem to be an option.</strong></p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>Sidenote: the same happened to React. It used to be a tool designed to be adopted gradually. Fast forward 5 years, it&#8217;s the whole ecosystem. Adding React to a few DOM leafs is no longer an option. Go to any React developer and ask if they ever considered gradual adoption. Nowadays you have to write React applications, including things like routing, that doesn&#8217;t suit there.</p></blockquote>
+
+
+
+<h2 class="wp-block-heading">2. Makes devs lazy in terms of testing</h2>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>So yeah, we have TypeScript. We don&#8217;t have to test if the type returned is correct, TS does it for us. So what else to test? </p><p>&#8230;</p><p>&#8230;</p><p>I don&#8217;t know. Do we have to test anything else?</p></blockquote>
+
+
+
+<p class="wp-block-paragraph">Yes, you have to. Let me tell you that &#8211; type-checking tests are stupid. With a good test base can be entirely avoided, regardless if you have types or not. Well written tests test behavior, not implementation.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Using TypeScript doesn&#8217;t mean you can write fewer tests.</strong></p>
+
+
+
+<p class="wp-block-paragraph">Of course, tests and type checking are not strictly equivalent.  But in practice, I feel people are too reliant on type-checking, and therefore too relaxed in other types of checks.  </p>
+
+
+
+<h2 class="wp-block-heading">3. Inconsistent syntax</h2>
+
+
+
+<p class="wp-block-paragraph">You define type as a regular JS object (you can omit commas, though):</p>
+
+
+
+<pre class="wp-block-code"><code>type DBRecord = {
+  user_id: string,
+  username: string,
+  gender: string,
+  year_of_birth: number,
+  phone_number: string
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph">Cool, very handy to remember!</p>
+
+
+
+<p class="wp-block-paragraph">On the other hand, the interface definition is missing the equal sign:</p>
+
+
+
+<pre class="wp-block-code"><code>interface Comment {
+  id: number,
+  score: number,
+  content: string,
+  createdAt: string,
+  createdBy: string,
+  cardId: number
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph">Why? Because it would make too much sense, I guess.</p>
+
+
+
+<p class="wp-block-paragraph">(again, commas are optional)</p>
+
+
+
+<p class="wp-block-paragraph">Enums, however, are just like interface, except their values are after the equal sign (instead of colon):</p>
+
+
+
+<pre class="wp-block-code"><code>enum VotedStatus {
+  NoVote = 'no-vote',
+  Upvote = 'up-vote',
+  Downvote = 'down-vote'
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph">And forget about omitting commas 😂.</p>
+
+
+
+<h2 class="wp-block-heading">4. Lack of conventions</h2>
+
+
+
+<p class="wp-block-paragraph">Look at the <a href="https://www.typescriptlang.org/docs/handbook/compiler-options.html">TypeScript options</a>. Two configurations stand out to me:</p>
+
+
+
+<ul class="wp-block-list"><li>noImplicitAny</li><li>strictNullChecks</li></ul>
+
+
+
+<p class="wp-block-paragraph">Depending on which option you choose, TS is a completely different tool in terms of developer friendliness. Why it matters?</p>
+
+
+
+<p class="wp-block-paragraph">Configurability like that means that TypeScript can be in fact many different tools. It is possible that, when talking about &#8220;TypeScript&#8221;, we are talking about entirely different things! One can boast TyeScript in one configuration, the other can complain about TypeScript in other configuration. They can agree to each other, even though it looks like they have very opposite opinions on the same subject.</p>
+
+
+
+<p class="wp-block-paragraph">This has to lead to misunderstandings. </p>
+
+
+
+<p class="wp-block-paragraph">The solution is conventions, however, <strong>in my experience, there are no good conventions in teams. </strong></p>
+
+
+
+<p class="wp-block-paragraph">This may be related to a fact that TS is relatively fresh technology, and good conventions come with maturity. TypeScript, therefore, is not yet mature enough to me for wide adoption.</p>
+
+
+
+<h2 class="wp-block-heading">5. Silly error messages</h2>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" src="/wp-content/uploads/2020/07/Screenshot-2020-07-22-at-18.31.11-1024x752.png" alt="" class="wp-image-941"/><figcaption><a href="https://gist.github.com/ffxsam/966b71ea3c03ea95ee66c273895ac260">source</a></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Cool, TypeScript, thanks a lot!</p>
+
+
+
+<h2 class="wp-block-heading">6. Discourages from refactoring</h2>
+
+
+
+<p class="wp-block-paragraph">The amount of code (types, interfaces, new files, and imports) you have to be writing is huge. This concretes the implementation and effectively discourages from refactoring.</p>
+
+
+
+<p class="wp-block-paragraph">If I&#8217;m about to introduce a new idea that I&#8217;m not even sure if it works &#8211; then I need to write interface, type, and whatnot. I&#8217;m more likely to just say &#8220;f**k it&#8221; and the project has just missed a great opportunity to increase its quality.</p>
+
+
+
+<h2 class="wp-block-heading">7. It&#8217;s too costly</h2>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve always judged technologies in terms of the balance of profits and losses. Of course, each technology has its benefits, but also comes with the cost. Does the cost outweigh the benefits? Will the technology be &#8220;net positive&#8221; in my projects?</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;m not saying TS doesn&#8217;t give you benefits. I understand and appreciate it. However, I&#8217;m saying that it&#8217;s not worth it.</p>
+
+
+
+<p class="wp-block-paragraph">In the previous chapter, I wrote that TS makes you write much more code. But it&#8217;s not only that. Because some things are given name, you&#8217;re having additional headaches about naming convention. </p>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;re like me, you like simple rules and consistency. Introducing TypeScript makes you think about dozens of new names.</p>
+
+
+
+<p class="wp-block-paragraph">Again the &#8220;gradual adoption myth&#8221; comes into play. If it was just in files that I want it to be, I could live with that. But given apparently your entire project has to have TypeScript, I&#8217;d say it&#8217;s too much of a cost.</p>
+
+
+
+<h2 class="wp-block-heading">Summary</h2>
+
+
+
+<p class="wp-block-paragraph">If you want your tool used widely, make them easy to use. &#8220;Easy to use&#8221; means to me little code &amp; consistent (predictable) API. TypeScript has neither 😔.</p>
+
+
+
+<p class="wp-block-paragraph">Perhaps some of the downsides I noted aren&#8217;t TypeScript&#8217;s fault per se, but rather how people turned out to use this tool. Doesn&#8217;t matter to me. As I tried to highlight in the latest point &#8211; technology should be judged with its costs, and people&#8217;s understanding is one of them.</p>

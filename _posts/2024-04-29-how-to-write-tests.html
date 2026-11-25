@@ -1,0 +1,578 @@
+---
+title: How to write tests
+date: '2024-04-29 05:52:44 +0000'
+last_modified_at: '2024-04-29 05:53:11 +0000'
+permalink: "/2024/04/29/how-to-write-tests/"
+wordpress_id: 1472
+guid: https://bartoszkrajka.com/?p=1472
+categories:
+- Programming
+tags:
+- tests
+excerpt: "<p>First &#8211; realize what constitutes good tests. The answer: little
+  (ideally: zero) false positives. Feel free to read my previous article that elaborates
+  on this topic. But how exactly? Here is my answer:</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">First &#8211; realize what constitutes good tests. </p>
+
+
+
+<p class="wp-block-paragraph">The answer: little (ideally: zero) false positives. Feel free to read <a href="https://bartoszkrajka.com/2024/03/20/tests-should-give-confidence/">my previous article</a> that elaborates on this topic.</p>
+
+
+
+<p class="wp-block-paragraph">But how exactly? Here is my answer:</p>
+
+
+
+<!--more-->
+
+
+
+<h2 class="wp-block-heading">1. Avoid false positives</h2>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s tautological, but has to be said.</p>
+
+
+
+<p class="wp-block-paragraph">Anything that can lead to false positives has to be reduced to a minimum. It&#8217;s enough justification to any further action. Once you internalize it you might produce the rest of the article on your own. </p>
+
+
+
+<p class="wp-block-paragraph">The counter-example is a beautiful <strong>test coverage of 100%, all tests pass, while the app does not</strong> <strong>work</strong>.</p>
+
+
+
+<p class="wp-block-paragraph">Your goal is the oracle that you can trust. Confront your tests with reality and correct them if they produce false positives.</p>
+
+
+
+<h2 class="wp-block-heading">2. Avoid false negatives</h2>
+
+
+
+<p class="wp-block-paragraph">Although they aren&#8217;t as bad as false positives, you should avoid false negatives too. The oracle shouldn&#8217;t be wrong one way or another.</p>
+
+
+
+<p class="wp-block-paragraph">A false negative slows you down but doesn&#8217;t directly hurt your customers. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">The cutest example of false negatives from my personal career was when the tests didn&#8217;t pass&#8230; on Mondays. Every other workday they worked fine and made a perfect oracle but Mondays &#8211; nah man, it&#8217;s all red.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Though you should have a strong preference. False negatives are bad but false positives are your Nemesis.  </p>
+
+
+
+<h2 class="wp-block-heading">3. Test user journey</h2>
+
+
+
+<p class="wp-block-paragraph">This is the cornerstone argument against class tests.</p>
+
+
+
+<p class="wp-block-paragraph">Users don&#8217;t run your classes in isolation.</p>
+
+
+
+<p class="wp-block-paragraph">Users use the app as a subsequent chain of input and output.</p>
+
+
+
+<p class="wp-block-paragraph">Tests that give confidence should mimic this behavior as closely as possible. </p>
+
+
+
+<p class="wp-block-paragraph">Think web app. Users don&#8217;t care if a controller works fine. It only matters if a request is processed as expected.</p>
+
+
+
+<h3 class="wp-block-heading">3a. Class != unit</h3>
+
+
+
+<p class="wp-block-paragraph">Unit tests are OK but don&#8217;t equate &#8220;unit&#8221; with &#8220;class&#8221; or &#8220;method&#8221;. </p>
+
+
+
+<p class="wp-block-paragraph">A unit generally goes beyond one class. </p>
+
+
+
+<p class="wp-block-paragraph">Read <a href="https://bartoszkrajka.com/2023/11/23/unit-tests-can-and-should-go-through-many-classes/">this article</a> that explains it more.</p>
+
+
+
+<h3 class="wp-block-heading">3b. End-to-end is king</h3>
+
+
+
+<p class="wp-block-paragraph">You should aim for end-to-end tests first and only go lower if you have a good reason (combinatorial explosion, expensiveness).</p>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t hate fast and easy tests like class tests. However, they don&#8217;t give enough confidence.</p>
+
+
+
+<h3 class="wp-block-heading">3c. Blackbox setup</h3>
+
+
+
+<p class="wp-block-paragraph">Don&#8217;t set up the state. Set up the SUT the same as your user would. </p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bad</strong>: <code>GIVEN user is created in the database...</code></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Better</strong>: <code>GIVEN user made a correct register request...</code></p>
+
+
+
+<h2 class="wp-block-heading">4. Test on production-like env</h2>
+
+
+
+<p class="wp-block-paragraph">Notice how this subtly means you should test on something that resembles &#8220;environment&#8221;. You will need that end-to-end tests, period.</p>
+
+
+
+<h3 class="wp-block-heading">4a. Production-like data</h3>
+
+
+
+<p class="wp-block-paragraph">Use as real data as possible on dev envs. Incorrect data used on devs are the source of incidents.</p>
+
+
+
+<p class="wp-block-paragraph">Trick &#8211; copy data from production to dev daily. You can anonymize them, if that makes problem.</p>
+
+
+
+<h3 class="wp-block-heading">4b. Ensure specific versions of the packages</h3>
+
+
+
+<p class="wp-block-paragraph">In the tests, use the exact packages that your production app will.</p>
+
+
+
+<p class="wp-block-paragraph">Use <code>npm ci</code> instead of <code>npm i</code> and make sure your <code>package.json</code> is not too permissive.</p>
+
+
+
+<h2 class="wp-block-heading">5. Avoid test doubles</h2>
+
+
+
+<p class="wp-block-paragraph">Users don&#8217;t use doubles in their journey.</p>
+
+
+
+<p class="wp-block-paragraph">Whenever you use a double in your test, <strong>you set up a fake stage</strong>. This risks a false positive &#8211; when your double fulfills the expectations but real dependency does not.</p>
+
+
+
+<p class="wp-block-paragraph">If you can avoid test doubles in your tests &#8211; that&#8217;s a huge step towards the oracle.</p>
+
+
+
+<p class="wp-block-paragraph">This isn&#8217;t to say that you shouldn&#8217;t ever use doubles. Rather, <strong>don&#8217;t overuse them</strong>. If you don&#8217;t see a good reason why to use one &#8211; don&#8217;t.</p>
+
+
+
+<h2 class="wp-block-heading">6. Use doubles properly</h2>
+
+
+
+<p class="wp-block-paragraph">You will still need <em>some</em> doubles, that&#8217;s for sure. The way you write your doubles makes a big difference. 4 subsequent rules are explaining what makes good doubles.</p>
+
+
+
+<h3 class="wp-block-heading">6a. Doubles only on boundaries</h3>
+
+
+
+<p class="wp-block-paragraph">There are places for test doubles that makes perfect sense. It&#8217;s system boundaries (database, network, file system). The reasons are well-known &#8211; predictability and speed.</p>
+
+
+
+<p class="wp-block-paragraph">Using doubles on the boundaries between modules &#8211; it&#8217;s questionable. A big yes, if modules are cohesive and independent. No, if modules intercommunicate back and forth.</p>
+
+
+
+<p class="wp-block-paragraph">In other words, if you really have modules, use doubles; if your modules are only a facade &#8211; don&#8217;t bother.</p>
+
+
+
+<h3 class="wp-block-heading">6b. Thin doubles </h3>
+
+
+
+<p class="wp-block-paragraph">When you use doubles, make them as thin as possible. </p>
+
+
+
+<p class="wp-block-paragraph">Remember that you&#8217;re replacing real code. You better make sure that you&#8217;re replacing as little as possible.</p>
+
+
+
+<p class="wp-block-paragraph">In other words, stick to <a href="http://xunitpatterns.com/Humble%20Object.html">Humble Object</a> pattern.</p>
+
+
+
+<p class="wp-block-paragraph">An antipattern would be a rich repository. When you&#8217;re using complex SQL in a layer that will be replaced by doubles &#8211; such doubles need to be complex. This again risks false positives.</p>
+
+
+
+<h3 class="wp-block-heading">6c. Contract tests</h3>
+
+
+
+<p class="wp-block-paragraph">How do you test doubles?</p>
+
+
+
+<p class="wp-block-paragraph">If you use thin doubles and only in the right places, chances are you don&#8217;t need to test doubles. </p>
+
+
+
+<p class="wp-block-paragraph">But, doubles always add risk. If you want to increase your confidence about your doubles, use <a href="https://martinfowler.com/bliki/ContractTest.html">contract tests</a>. </p>
+
+
+
+<h3 class="wp-block-heading">6d. Prefer fakes over mocks</h3>
+
+
+
+<p class="wp-block-paragraph"><a href="https://bartoszkrajka.com/2018/06/29/dont-test-implementation/">Mocks test implementation</a>. Fakes patch the gap so that you can test the behavior.</p>
+
+
+
+<p class="wp-block-paragraph">There is this old discussion about <a href="https://team-agile.com/2021/02/06/chicago-and-london-style-tdd/">London vs Chicago</a>. When it comes to confidence and no-false-positiveness, Chicago wins hands down.</p>
+
+
+
+<h2 class="wp-block-heading">7. Test as little as possible (given enough confidence)</h2>
+
+
+
+<p class="wp-block-paragraph">You don&#8217;t want to over-test your app. You want some time for writing features. Write only as many tests as it takes to give you confidence. </p>
+
+
+
+<p class="wp-block-paragraph">Don&#8217;t cheat! Don&#8217;t feel confident if reality shows you otherwise.</p>
+
+
+
+<h3 class="wp-block-heading">7a. Don&#8217;t test framework</h3>
+
+
+
+<p class="wp-block-paragraph">Start your tests <em>after</em> the framework gives you freedom.</p>
+
+
+
+<p class="wp-block-paragraph">You can assume the framework you use works fine (and other 3rd parties). If it doesn&#8217;t and has some bugs &#8211; fix them in the framework, rather in your app.</p>
+
+
+
+<p class="wp-block-paragraph">Exception &#8211; end-to-end. If you can afford it, treat your framework as one of the layers in your end-to-end tests.</p>
+
+
+
+<h3 class="wp-block-heading">7b. <a href="https://bartoszkrajka.com/2018/07/17/dont-test-data/">Don&#8217;t test data</a></h3>
+
+
+
+<h3 class="wp-block-heading">7c. <a href="https://bartoszkrajka.com/2018/06/29/dont-test-implementation/">Don&#8217;t test implementation</a></h3>
+
+
+
+<h2 class="wp-block-heading">8. 1 &gt; 0</h2>
+
+
+
+<p class="wp-block-paragraph">In the spirit of tule 6, start with one and see what happens. Often a single test is enough as an incidents catcher.</p>
+
+
+
+<p class="wp-block-paragraph">One end-to-end test can catch typos or orchestration incidents.</p>
+
+
+
+<p class="wp-block-paragraph">This is especially useful when you have a test suite full of class tests and never or rarely test the integration. Start with one end-to-end test. It&#8217;s often enough.</p>
+
+
+
+<h3 class="wp-block-heading">8a. Boot up the app</h3>
+
+
+
+<p class="wp-block-paragraph">This is an especially useful type of &#8220;single test&#8221;. </p>
+
+
+
+<p class="wp-block-paragraph">Make sure your app boots up &#8211; do your <code>docker up</code> on the CI.</p>
+
+
+
+<h3 class="wp-block-heading">8b. New bug = new test</h3>
+
+
+
+<p class="wp-block-paragraph">If you want your incident to never happen again, write a test case that covers it.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s a super simple yet super useful technique of how to increase confidence over time.</p>
+
+
+
+<h2 class="wp-block-heading">9. Assert important things</h2>
+
+
+
+<p class="wp-block-paragraph">You are responsible for recognizing what&#8217;s important in your app.</p>
+
+
+
+<p class="wp-block-paragraph">If your logs are important &#8211; assert it!</p>
+
+
+
+<p class="wp-block-paragraph">If your data is important and/or often overlooked &#8211; assert it! (<em>this is obviously at odds with paragraph 7b but that&#8217;s the whole point of this bullet</em>).</p>
+
+
+
+<h3 class="wp-block-heading">9a. Automate what you verify anyway</h3>
+
+
+
+<p class="wp-block-paragraph">You&#8217;re often testing your app manually. Try to find a way to automate it. If you verify it, it must be important.</p>
+
+
+
+<p class="wp-block-paragraph">Examples:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Chances are you test your web app in the browser. Cypress automates user journeys in the browser, that&#8217;s a good way to start automating! (remember paragraph 3?)</li>
+
+
+
+<li>Chances are you&#8217;re testing via Swagger &#8211; there is nothing simpler than automating it.</li>
+
+
+
+<li>If you&#8217;re constantly <code>console.log</code> intermediate results, maybe write a test and assert their correctness.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">10. Think broad</h2>
+
+
+
+<p class="wp-block-paragraph">Remember &#8211; a false positive is when the app is facing an &#8220;incident&#8221; but your test had not caught it beforehand.</p>
+
+
+
+<p class="wp-block-paragraph">Think of an &#8220;incident&#8221; in broad terms:</p>
+
+
+
+<ul class="wp-block-list">
+<li>bug</li>
+
+
+
+<li>missed requirement</li>
+
+
+
+<li>not enough specification</li>
+
+
+
+<li>infrastructure failure</li>
+
+
+
+<li>the app fails to boot up</li>
+
+
+
+<li>anything that makes your app not work correctly on prod</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Try and catch all of them in your test.</p>
+
+
+
+<h3 class="wp-block-heading">10a. Think outside the box</h3>
+
+
+
+<p class="wp-block-paragraph">Remember, your goal is to avoid false positives. Your non-goal is to do what others do and write what others write.</p>
+
+
+
+<p class="wp-block-paragraph">Examples:</p>
+
+
+
+<ul class="wp-block-list">
+<li>start where you are, add tests progressively (see rule new bug = new test)</li>
+
+
+
+<li>delete the existing test base if it produces lots of false positives</li>
+
+
+
+<li>write exploratory tests for that nasty API that changes too frequently</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">10b. Don&#8217;t make excuses</h3>
+
+
+
+<p class="wp-block-paragraph">There are many reasons why tests don&#8217;t catch incidents:</p>
+
+
+
+<ul class="wp-block-list">
+<li>tests are poorly written</li>
+
+
+
+<li>there aren&#8217;t enough of them</li>
+
+
+
+<li>test environments were different</li>
+
+
+
+<li>test data was different</li>
+
+
+
+<li>error in a third-party</li>
+
+
+
+<li>the incident couldn&#8217;t be caught by test. </li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><strong>Only the last one is a fair reason. </strong>Don&#8217;t overuse it. If something really can&#8217;t be tested automatically &#8211; always test it manually.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Don&#8217;t use other reasons as an excuse. </strong>Don&#8217;t take defensive approaches &#8220;<em>oh, it&#8217;s not my job to integrate platforms; mine works as expected</em>&#8220;. It&#8217;s your job and <a href="https://blog.codinghorror.com/the-first-rule-of-programming-its-always-your-fault/">it&#8217;s your fault</a> if something goes wrong.</p>
+
+
+
+<h2 class="wp-block-heading">11. Right-shift your reality check</h2>
+
+
+
+<p class="wp-block-paragraph">In security, there is the notion of <a href="https://www.perforce.com/blog/sca/what-is-shift-left-security#:~:text=In%20software%20development,%20shift%20left,before%20the%20software%20is%20released.">left-shift security</a> &#8211; to catch errors as early in the process as possible.</p>
+
+
+
+<p class="wp-block-paragraph">In terms of confidence, you should think the opposite. The later in the process, the more valuable reality check it makes.</p>
+
+
+
+<h3 class="wp-block-heading">11a. End user first</h3>
+
+
+
+<p class="wp-block-paragraph">Your goal is confidence in the app in the market. </p>
+
+
+
+<p class="wp-block-paragraph">Prefer validation from: (the higher the better)</p>
+
+
+
+<ol class="wp-block-list">
+<li>market</li>
+
+
+
+<li>end user</li>
+
+
+
+<li>stakeholders</li>
+
+
+
+<li>PO</li>
+
+
+
+<li>QA</li>
+
+
+
+<li>development</li>
+</ol>
+
+
+
+<h3 class="wp-block-heading">11b. Early integration</h3>
+
+
+
+<p class="wp-block-paragraph">If you develop only one platform (eg. a backend server without control on frontends), aim for as early integration as possible.</p>
+
+
+
+<p class="wp-block-paragraph">There is no way integration goes smoothly and without incidents. Catch them as soon as possible.</p>
+
+
+
+<h3 class="wp-block-heading">11c. Don&#8217;t trust tests on dev</h3>
+
+
+
+<p class="wp-block-paragraph">Confidence in the early stages (eg. after QA) means nothing if leads to incidents in later stages (eg. on prod). </p>
+
+
+
+<p class="wp-block-paragraph">If you are confident in the lower stages, don&#8217;t take for granted that higher ones will go equally well.</p>
+
+
+
+<h2 class="wp-block-heading">12. Know your limits</h2>
+
+
+
+<p class="wp-block-paragraph">You can&#8217;t tests everything automatically. Aesthetics, UX &#8211; these things can&#8217;t be enclosed in frames of automated tests.</p>
+
+
+
+<p class="wp-block-paragraph">Minimize the scope of your manual tests but execute them. And execute them honestly.</p>

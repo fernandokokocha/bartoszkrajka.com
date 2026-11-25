@@ -1,0 +1,147 @@
+---
+title: YAGNI vs good design
+date: '2019-08-19 05:18:46 +0000'
+last_modified_at: '2019-08-19 06:17:12 +0000'
+permalink: "/2019/08/19/yagni-vs-good-design/"
+wordpress_id: 869
+guid: https://bartoszkrajka.com/?p=869
+categories:
+- Programming
+tags:
+- Agile
+- design
+- Simple design
+- YAGNI
+excerpt: "<p>In one of my previous posts &#8211; YAGNI is king &#8211; I advocated
+  the idea of not anticipating future when it comes to developing features. I got
+  some feedback that I want to discuss: YAGNI applies to features, not design. When
+  designing software, you have to anticipate the future. Therefore, sometimes you
+  have to give [&hellip;]</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">In one of my previous posts &#8211; <a href="https://bartoszkrajka.com/2018/09/03/yagni-is-king/">YAGNI is king</a> &#8211; I advocated the idea of not anticipating future when it comes to developing features.</p>
+
+
+
+<p class="wp-block-paragraph">I got some feedback that I want to discuss: <strong>YAGNI applies to features, not design. </strong>When designing software, you have to anticipate the future. Therefore, sometimes you have to give up on YAGNI if you want a good design.</p>
+
+
+
+<p class="wp-block-paragraph">In other words: <strong>on a pull request, when you see an extra piece of code, don&#8217;t automatically assume it violates YAGNI. Maybe it&#8217;s for design purposes.</strong></p>
+
+
+
+<p class="wp-block-paragraph">I take the point, but also have to add something on my defense. </p>
+
+
+
+<!--more-->
+
+
+
+<p class="wp-block-paragraph">I understand that good design requires some degree of anticipation. </p>
+
+
+
+<p class="wp-block-paragraph">However, my concern has always been that developers overvalue this design phase and how much we can predict. There are two points I want to add to support my feeling:</p>
+
+
+
+<ol class="wp-block-list"><li>Simple Design undermines &#8220;just-in-case design&#8221;</li><li>There isn&#8217;t a clear boundary between a feature and a design</li></ol>
+
+
+
+<h2 class="wp-block-heading">Simple Design undermines &#8220;just-in-case design&#8221;</h2>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s the notion of <a href="https://www.agilealliance.org/glossary/simple-design">Simple Design</a> from Agile. I think Simple Design and YAGNI go together. </p>
+
+
+
+<p class="wp-block-paragraph">The main point of Simple Design is that design is an ongoing process. Code simplicity indicates whether or not the design is good or bad. It&#8217;s because with simple code comes simple design, and both encourage developers to upgrade the design when needed.</p>
+
+
+
+<p class="wp-block-paragraph">Historically, there was <a href="https://en.wikipedia.org/wiki/Big_Design_Up_Front">a long design phase</a> before starting developing. Nowadays, with agile, we don&#8217;t want that. OK, there is space for some up-front designing phase at the beginning of development. But first, it should be relatively quick, and second, after that, developers should correct design on a regular basis. </p>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s no space for:</p>
+
+
+
+<ul class="wp-block-list"><li>a big up-front designing phase that produces the perfect design that everybody expects to never change. There are simply too many unknowns at the beginning. It pretty much feels like &#8220;designing just in case&#8221;.</li><li>not correcting the design as a constant process. Software design should evolve just like the software itself evolves. Developers who shirk upgrading design have no control over the codebase and/or don&#8217;t want to take responsibility for changes.</li></ul>
+
+
+
+<p class="wp-block-paragraph">To me, Simple Design pretty much undermines the idea of &#8220;just-in-case designing&#8221;.</p>
+
+
+
+<h2 class="wp-block-heading">What&#8217;s a feature and what&#8217;s a design?</h2>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t think there&#8217;s a clear answer to that question.</p>
+
+
+
+<p class="wp-block-paragraph">I only have a feeling that &#8220;the design&#8221; (or &#8220;architecture&#8221;) means something higher-level in comparison to&#8221;the feature&#8221;. Maybe &#8220;the design&#8221; is a bunch of design patterns in your Rails app (say, MVC with Service Objects using Strategy). The design, as such, doesn&#8217;t give the user any feature. It <em>only</em> allows for easier adding features like making orders, reading orders, changing address, etc.</p>
+
+
+
+<p class="wp-block-paragraph">But if you draw a class diagram, it there some kind of boundary that says &#8220;above me it&#8217;s design, below me it&#8217;s feature&#8221;?</p>
+
+
+
+<p class="wp-block-paragraph">There are multiple ways to write Service Objects in Rails. Designing your Service Objects feels to me like the design too.</p>
+
+
+
+<p class="wp-block-paragraph">Service Objects calls some adapters, procedures, and whatnot. Are those the part of the design too? I would say so. </p>
+
+
+
+<p class="wp-block-paragraph">The way you write your classes and methods is the design too. It&#8217;s important how they communicate, how easily they allow for adding features etc. The way how it&#8217;s written has little to do with the feature. More likely, it&#8217;s how we want to shape it for future maintainers. It applies to every class and every method.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>My point is that design covers all the code from top to bottom.</strong></p>
+
+
+
+<p class="wp-block-paragraph">This about this way. If you follow clean code principles, TDD, &#8220;make it work &#8211; make it well &#8211; make it fast&#8221;, or similar, you probably first write simple code that does the job and later clean it up. In these patterns cleanup code is an inherent part of the implementation.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Cleaning up&#8221; phase has no limits when it comes to code hierarchy. If you find out that after writing your feature your app no longer fits Service Objects pattern, you should change it.</p>
+
+
+
+<p class="wp-block-paragraph">Writing features requires changing design and design goes all the way bottom. The design should support adding features. The design shouldn&#8217;t be your &#8220;ball and chain&#8221;.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>At the end of the day, both design and features come down to the code.</strong> I don&#8217;t see the point of saying &#8220;<em>Hey, I&#8217;ve written tons of unnecessary code because you know, design</em>&#8220;. This is still speculation. This will make your life harder more often than not.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<p class="wp-block-paragraph">The bottom line is:</p>
+
+
+
+<ul class="wp-block-list"><li>it could be hard to tell feature from design</li><li>even if we&#8217;re talking design, YAGNI should be obeyed &#8211; see Simple Desing</li></ul>
+
+
+
+<p class="wp-block-paragraph">To embed my words in somebody else&#8217;s opinion, I&#8217;ll leave you with the conclusion of <a href="https://martinfowler.com/bliki/Yagni.html">Martin Fowler&#8217;s post</a> about YAGNI:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>Having said all this, there are times when applying yagni does cause a problem, and you are faced with an expensive change when an earlier change would have been much cheaper. The tricky thing here is that these cases are hard to spot in advance, and much easier to remember than the cases where yagni saved effort [4]. My sense is that yagni-failures are relatively rare and their costs are easily outweighed by when yagni succeeds.</p></blockquote>

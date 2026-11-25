@@ -1,0 +1,154 @@
+---
+title: Let’s Make a Project – part 1, basics
+date: '2022-06-22 12:17:28 +0000'
+last_modified_at: '2022-06-22 12:17:28 +0000'
+permalink: "/2022/06/22/lets-make-a-project-part-1-basics/"
+wordpress_id: 1114
+guid: https://bartoszkrajka.com/?p=1114
+categories:
+- Programming
+tags:
+- lets make a project
+- programming
+- ruby
+excerpt: "<p>I present you my new project &#8211; (American) Football Manager, which
+  will be a Ruby application allowing you to become a manager of american football
+  team. As a die-hard Panthers fan, I want to explore this world and dust off my Ruby
+  development skill. I also want to share the progress on the blog. Starting [&hellip;]</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">I present you my new project &#8211; <a href="https://github.com/fernandokokocha/football-manager">(American) Football Manager</a>, which will be a Ruby application allowing you to become a manager of american football team. As a <a href="https://bartoszkrajka.com/2018/10/11/why-i-like-american-football/">die-hard Panthers fan</a>, I want to explore this world and dust off my Ruby development skill. I also want to share the progress on the blog.</p>
+
+
+
+<p class="wp-block-paragraph">Starting from complete zero, what needed to be done?</p>
+
+
+
+<!--more-->
+
+
+
+<h2 class="wp-block-heading">I like it primitive</h2>
+
+
+
+<p class="wp-block-paragraph">In the long term, I would probably want this to be a Rails (Hanami?) app, but I like to start simple. I decide to start without any web framework, instead I created vanilla Ruby project. Until something substantial is developed in pure Ruby, I restrain from making is complicated. </p>
+
+
+
+<p class="wp-block-paragraph">As I said, I want it to be simple, primitive is more than fine for me. This is reflected in upcoming decisions.</p>
+
+
+
+<h2 class="wp-block-heading">rvm &amp; ruby</h2>
+
+
+
+<p class="wp-block-paragraph">As a <a href="https://rvm.io/">rvm</a> fan (more than Docker, probably), I installed with it on my machine newest stable Ruby version 3.1.2.</p>
+
+
+
+<p class="wp-block-paragraph">This is interesting from a perspective. Apparently, on Mac M1 chip, rubies below version 3 fail to build. This is one of the reasons why new project instead of developing exising ones.</p>
+
+
+
+<h2 class="wp-block-heading">rspec &amp; TDD</h2>
+
+
+
+<p class="wp-block-paragraph">This is a must in each of my side projects. I refure to work without tests. I picked up rspec, my favorite TDD/BDD framework. I ran <code>rspec --init</code>.</p>
+
+
+
+<p class="wp-block-paragraph"> I also plan to go full ham on TDD. This is how my &#8220;hello world&#8221; looks like:</p>
+
+
+
+<pre class="wp-block-code"><code>require "football-manager"
+
+RSpec.describe Generator do
+  describe "#generate" do
+    it "generates kickoff stub" do
+      team_1 = Team.new
+      team_2 = Team.new
+      generator = Generator.new
+      match = generator.generate(team_1, team_2)
+      expect(match).to eq(Kickoff.new)
+    end
+  end
+end</code></pre>
+
+
+
+<p class="wp-block-paragraph">Very primitive, which makes be delighted. But first of all, it&#8217;s a test. And it&#8217;s from the very core of the upcoming application &#8211; generating games between two teams.</p>
+
+
+
+<h2 class="wp-block-heading">README</h2>
+
+
+
+<p class="wp-block-paragraph">Immediately after publishing even so primitive code, I must publish even the simplest README. It must contain Ruby version I work on, plus every information that is required for development. For now it&#8217;s only one &#8211; how to run tests 😉,</p>
+
+
+
+<p class="wp-block-paragraph">These are very simple yet very important and very volatile information. I can&#8217;t stress enough how much I value devs who remember to put on README from the very beginning.</p>
+
+
+
+<pre class="wp-block-code"><code># (American) Football Manager
+
+## Versions
+
+ruby 3.1.2
+
+## Run tests
+
+`bundle exec rspec .`
+</code></pre>
+
+
+
+<h2 class="wp-block-heading">file structure </h2>
+
+
+
+<p class="wp-block-paragraph">In future, this project will become a gem. I don&#8217;t want a gemspec just yet &#8211; laser focus on the code. With that in mind, file structure is the one recommended by <a href="https://guides.rubygems.org/make-your-own-gem/">Gemspec</a>:</p>
+
+
+
+<pre class="wp-block-code"><code>.
+├── Gemfile
+├── Gemfile.lock
+├── README.md
+├── lib
+│   ├── football-manager
+│   │   ├── generator.rb
+│   │   ├── kickoff.rb
+│   │   └── team.rb
+│   └── football-manager.rb
+└── spec
+    ├── generator_spec.rb
+    └── spec_helper.rb</code></pre>
+
+
+
+<h2 class="wp-block-heading">formatter</h2>
+
+
+
+<p class="wp-block-paragraph">Last thing to set up is code formatter. I like my code cleaned up, but yet again &#8211; I don&#8217;t want to make the setup &amp; process complicated from the beginning.</p>
+
+
+
+<p class="wp-block-paragraph">What I went for is Ruby formatter plugin in my code editor VS Code. CMD + Shift + F and all the issues are fixed 😉.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">Stay tuned!</p>

@@ -1,0 +1,244 @@
+---
+title: 6 lessons from the first project in Unity
+date: '2022-12-17 11:15:43 +0000'
+last_modified_at: '2022-12-17 11:33:24 +0000'
+permalink: "/2022/12/17/6-lessons-from-the-first-project-in-unity/"
+wordpress_id: 1167
+guid: https://bartoszkrajka.com/?p=1167
+categories:
+- Programming
+tags:
+- ecs
+- extenject
+- game dev
+- mac
+- programming
+- unity
+excerpt: "<p>Starting Puzzle Balls I didn&#8217;t have the slightest idea what Unity
+  is. &#8220;Game engine&#8221; didn&#8217;t really say anything to me. What have
+  I learned doing my first project in Unity?</p>"
+render_with_liquid: false
+image: "/wp-content/uploads/2022/12/tlo.jpg"
+---
+
+<p class="wp-block-paragraph">Starting <a href="https://bartoszkrajka.com/2022/12/09/%f0%9f%8e%89-puzzle-balls-release-%f0%9f%8e%89/">Puzzle Balls</a> I didn&#8217;t have the slightest idea what Unity is. &#8220;Game engine&#8221; didn&#8217;t really say anything to me.</p>
+
+
+
+<p class="wp-block-paragraph">What have I learned doing my first project in Unity?</p>
+
+
+
+<!--more-->
+
+
+
+<h2 class="wp-block-heading">1. <strong>Quick feedback is everything</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Turned out, Unity gives you plenty of features, regarding code and non-code, all optimized for seeing your progress quickly. </p>
+
+
+
+<p class="wp-block-paragraph">Click-click and there&#8217;s a sphere on the screen. </p>
+
+
+
+<p class="wp-block-paragraph">Click-click and it has physics. </p>
+
+
+
+<p class="wp-block-paragraph">Click-click and it has velocity.</p>
+
+
+
+<p class="wp-block-paragraph">Type-type some C# code and the sphere starts with no velocity, but starts moving when the spacer bar hit!</p>
+
+
+
+<p class="wp-block-paragraph">Seeing <em>some</em> objects moving on the screen from day 1 was a driving force for this project. And <strong>that was a game-changer compared to my previous project.</strong></p>
+
+
+
+<p class="wp-block-paragraph">That was much different from (American) Football Manager, written in TDD in pure Ruby. After 3 months or so all I could produce was a text file. And any types of graphics were outside any foreseeable future.</p>
+
+
+
+<h2 class="wp-block-heading">2. Specificity of <strong><a href="https://en.wikipedia.org/wiki/Entity_component_system">ECS</a></strong> pattern</h2>
+
+
+
+<p class="wp-block-paragraph">Unity is built around <a href="https://en.wikipedia.org/wiki/Entity_component_system">ECS</a> pattern. </p>
+
+
+
+<p class="wp-block-paragraph">I highly recommend reading up about this before starting with Unity. I only learned this term like 2 months after the project started. <strong>If I had learned it earlier, the learning curve would have been more favorable for me</strong>. </p>
+
+
+
+<p class="wp-block-paragraph">In short, Unity allows you to spawn objects left and right, provided you don&#8217;t go much into detail about what is happening and when. </p>
+
+
+
+<p class="wp-block-paragraph">This results in chaotic execution flow, making all the code harder to reason about. Also, there&#8217;s just no clear entry point to the code execution. This is much different from what I experienced as a full-stack web developer, where the flow is pretty much straightforward.</p>
+
+
+
+<p class="wp-block-paragraph">Anyway, after some initial confusion, it works like a charm, especially first days. But it has its cost&#8230;</p>
+
+
+
+<h2 class="wp-block-heading">3. <strong>Unity gives but also takes</strong> <strong>something away &#8211; control</strong></h2>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s a fair trade. </p>
+
+
+
+<p class="wp-block-paragraph">But as time goes on, you may want to have more influence on Unity entities, for various reasons:</p>
+
+
+
+<ol class="wp-block-list">
+<li>You want to understand the flow. Quick prototyping is great in ECS, but sooner than later a decent developer should start wondering about the internals.</li>
+
+
+
+<li>You want to write some unit tests. If you are like me, you have a strong commitment to automated tests and a test-first approach. You want to create loosely coupled objects in isolation, which in Unity isn&#8217;t the case out of the box.</li>
+
+
+
+<li>Improving code design and architecture. You want your code pieces to communicate. Normally in Unity, this is another &#8220;click-click&#8221; procedure. Literally, you drag-and-drop one script into another and make a dependency. Great in the beginning, pain in maintenance.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Those should be very important concerns for every developer. Those were very important concerns for me.</p>
+
+
+
+<p class="wp-block-paragraph">So, what if the time comes? How do you untangle the Unity lifecycle, how do you decouple components? <strong>Turns out you can&#8217;t (<em>with Unity alone</em>)</strong>. Unity takes the control away from you and doesn&#8217;t expose much.</p>
+
+
+
+<blockquote class="wp-block-quote is-style-default is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Kinda like React components in the pre-hooks era. They live in the runtime on their own. Only React gives you all the lifecycle methods you can imagine. Unity does not&#8230;</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">Fortunately, there are external tools for that job!</p>
+
+
+
+<h2 class="wp-block-heading">4. <a href="https://github.com/Mathijs-Bakker/Extenject">Extenject</a> is your best friend</h2>
+
+
+
+<p class="wp-block-paragraph">It is a <a href="https://en.wikipedia.org/wiki/Dependency_injection">Dependency Injection</a> tool, and it&#8217;s done specifically for Unity. </p>
+
+
+
+<p class="wp-block-paragraph">Although DI is its selling point, it can do much more than that.  <strong>In practice, Extenject addresses all the concerns mentioned above: </strong></p>
+
+
+
+<ul class="wp-block-list">
+<li>It brings out the execution flow so that you have more vision and control over it.</li>
+
+
+
+<li>It makes unit tests of Unity entities much simpler.</li>
+
+
+
+<li>It makes the code design clearer, yet still integrated with Unity.</li>
+</ul>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Extenject is a maintained version of it&#8217;s predecessor, <a href="https://github.com/modesttree/Zenject">Zenject</a>. In Unity Asset Store there is no Zenject, only Extenject. Anyway, any learning resource for Zenject (which are plenty) applies to both.</p>
+</blockquote>
+
+
+
+<h2 class="wp-block-heading">5. <strong>Unity is mostly used by non-programmers</strong></h2>
+
+
+
+<p class="wp-block-paragraph">At least that&#8217;s the impression that an experienced developer like myself can get, based on questions and answers on the forums and SO. </p>
+
+
+
+<p class="wp-block-paragraph">People usually shirk code solutions and look for something that can be done by clicking. </p>
+
+
+
+<p class="wp-block-paragraph">Code design is a tabu &#8211; if it works, why structure it? </p>
+
+
+
+<p class="wp-block-paragraph">It wasn&#8217;t unusual for me to spot obvious mistakes and shortcomings in people&#8217;s code or screencasts.</p>
+
+
+
+<p class="wp-block-paragraph">Unit tests are less normal than in web dev.</p>
+
+
+
+<p class="wp-block-paragraph">Resources on code design are lacking. There are good blogs like <a href="https://gamedevbeginner.com/">this one</a>, the author is very deep yet detailed about a particular, narrow topic. But I haven&#8217;t found a good resource about how to start with Unity with a solid programming background, addressing common concerns, etc. I start seeing a niche here.</p>
+
+
+
+<p class="wp-block-paragraph">To summarize:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">There aren&#8217;t good practices on how to structure your code. Or how to debounce a function. But you can easily add bones to an image so that it&#8217;s easy to animate.</p>
+</blockquote>
+
+
+
+<h2 class="wp-block-heading">6. <strong>Unity and Mac</strong> &#8211; not a good pair</h2>
+
+
+
+<p class="wp-block-paragraph">Developing Unity project on Mac is not impossible. But it is pain. </p>
+
+
+
+<p class="wp-block-paragraph">Good luck finding other devs not working on Visual Studio. And by the way, I learned the hard way that <a href="https://stackoverflow.com/questions/74461621/impossible-to-collab-visual-studio-and-vs-for-mac">Visual Studio for Mac is a joke</a>.</p>
+
+
+
+<p class="wp-block-paragraph">I actually started feeling (for the first time in my life!) the lack of a proper workstation. A nice PC with Windows + a bunch of monitors would have been nice. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Not complaining, I obviously know who is in charge of C# and Visual Studio and what is their attitude to Apple.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">My personal inconvenience is one thing. <strong>Unfortunately, the problem is deeper. </strong></p>
+
+
+
+<p class="wp-block-paragraph">All the Unity people around there seem to use Visual Studio. They automatically assume that Unity development = using Visual Studio. </p>
+
+
+
+<p class="wp-block-paragraph">In consequence, many tutorials, forums, troubleshoots, etc. show how to solve a particular problem via Visual Studio. </p>
+
+
+
+<p class="wp-block-paragraph">People don&#8217;t know (or don&#8217;t share?) how to solve the problems directly on a project, only how to do the solution in a particular IDE. </p>
+
+
+
+<p class="wp-block-paragraph">Extremely bad design!</p>

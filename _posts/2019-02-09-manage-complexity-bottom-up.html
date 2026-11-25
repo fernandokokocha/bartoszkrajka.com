@@ -1,0 +1,368 @@
+---
+title: Manage complexity bottom-up
+date: '2019-02-09 10:05:23 +0000'
+last_modified_at: '2019-03-19 15:05:14 +0000'
+permalink: "/2019/02/09/manage-complexity-bottom-up/"
+wordpress_id: 622
+guid: http://bartoszkrajka.com/?p=622
+categories:
+- Programming
+tags:
+- Agile
+- clean code
+- complexity
+- tdd
+- YAGNI
+excerpt: "<p>When it comes to adding complexity to the code, I generally see two schools
+  of programming: Top-down: start with abstractions, then write implementations for
+  it. Bottom-up: write down the whole implementation, then make abstractions out of
+  it. This post advicates the second school.</p>"
+render_with_liquid: false
+---
+
+<p class="wp-block-paragraph">When it comes to adding complexity to the code, I generally see two schools of programming:</p>
+
+
+
+<ol class="wp-block-list"><li><strong>Top-down</strong>: <em>start with abstractions, then write implementations for it.</em></li><li><strong>Bottom-up</strong>: <em>write down the whole implementation, then make abstractions out of it.</em></li></ol>
+
+
+
+<p class="wp-block-paragraph">This post advicates the second school.</p>
+
+
+
+<!--more-->
+
+
+
+<h2 class="wp-block-heading">Sequential code is your friend</h2>
+
+
+
+<p class="wp-block-paragraph">Let&#8217;s start with apologies to an old friend, nowadays somehow despited, from our early days of programming &#8211; sequential code. </p>
+
+
+
+<p class="wp-block-paragraph">By sequential <g class="gr_ gr_6 gr-alert gr_gramm gr_inline_cards gr_run_anim Punctuation only-ins replaceWithoutSep" id="6" data-gr-id="6">code</g> I mean everything inline. Don&#8217;t write functions and classes. What&#8217;s more, don&#8217;t even refer to external world, other than maybe:</p>
+
+
+
+<ul class="wp-block-list"><li>well-known third parties</li><li>calls to well-known and well-encapsulated parts of your app</li></ul>
+
+
+
+<p class="wp-block-paragraph">If there&#8217;s any uncertainty about behavior of that third party, don&#8217;t go for it.</p>
+
+
+
+<p class="wp-block-paragraph">If there&#8217;s any uncertainty about other part of the app, don&#8217;t call it.</p>
+
+
+
+<p class="wp-block-paragraph">If there&#8217;s <g class="gr_ gr_7 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins doubleReplace replaceWithoutSep" id="7" data-gr-id="7">possibility</g> that <g class="gr_ gr_4 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar multiReplace" id="4" data-gr-id="4">other</g> part of the app is a leaky or wrong abstraction, don&#8217;t call it.</p>
+
+
+
+<p class="wp-block-paragraph">This &#8220;technique&#8221; was used by everyone when learning how to program computers. And it has some advantages!</p>
+
+
+
+<h2 class="wp-block-heading">Sequential code trumps abstractions (on a small scale)</h2>
+
+
+
+<p class="wp-block-paragraph">Why?</p>
+
+
+
+<h3 class="wp-block-heading">Less code</h3>
+
+
+
+<p class="wp-block-paragraph">Compare these codes. These are two equivalent, arguably typical Rails approaches of a very simple view.</p>
+
+
+
+<p class="wp-block-paragraph">Code 1:</p>
+
+
+
+<pre class="wp-block-code"><code># cars.yml
+en:
+  cars:
+    index:
+      make_label: "Make"
+      model_label: "Model"
+      id_label: "VIN"</code></pre>
+
+
+
+<pre class="wp-block-code"><code># site.yml
+en:
+  site:
+    title: "Bartek's Cars"</code></pre>
+
+
+
+<pre class="wp-block-code"><code># cars/index.haml
+%head
+  %title= t(‘site.title') 
+%body
+  %table
+    %tbody
+      %tr
+        %td= t(‘cars.index.id_label') 
+        %td= t(‘cars.index.make_label') 
+        %td= t(‘cars.index.model_label') 
+      - @cars.each do |car|
+        %tr
+          %td= car.id
+          %td= car.make
+          %td= car.model</code></pre>
+
+
+
+<p class="wp-block-paragraph">Code 2:</p>
+
+
+
+<pre class="wp-block-code"><code># cars/index.haml
+%head
+  %title Bartek's Cars
+%body
+  %table
+    %tbody
+      %tr
+        %td= Make
+        %td= Model
+        %td= VIN
+      - @cars.each do |car|
+        %tr
+          %td= car.id
+          %td= car.make
+          %td= car.model</code></pre>
+
+
+
+<p class="wp-block-paragraph">The first solution consists of three files. Other than the view itself, also locale.</p>
+
+
+
+<p class="wp-block-paragraph">The second solution is just one file. Even then, it contains less code than in its counterpart (!).</p>
+
+
+
+<p class="wp-block-paragraph">Because of no functions, classes, modules, and other patterns, sequential code  produces the least code possible.</p>
+
+
+
+<h3 class="wp-block-heading">Simper code</h3>
+
+
+
+<p class="wp-block-paragraph">Among the two codes presented above:</p>
+
+
+
+<ul class="wp-block-list"><li>Which one would you prefer? (<em>if you never had to grow the view</em>)</li><li>Which one do you think a new person in the project would prefer?</li><li>Which one do you think a person who scans the file to quickly comprehend what&#8217;s going one would prefer? </li></ul>
+
+
+
+<p class="wp-block-paragraph">For me, the second one wins hands down in each competition.</p>
+
+
+
+<p class="wp-block-paragraph">On this scale jumping from one file to another is nuts. </p>
+
+
+
+<p class="wp-block-paragraph">Everything in one place feels right. This might be caused by the fact time passes as the lines go. Reading top to bottom and left to right is what humans are used to. We expect &#8220;the next thing&#8221; to appear in this order.</p>
+
+
+
+<p class="wp-block-paragraph">On the other hand, when the program consists of multiple classes, functions etc., the flow jumps from one place to another.  To comprehend what&#8217;s really going on, one has to comprehend each piece separately and memorize&nbsp;the whole call stack. That&#8217;s an overhead, maybe not the biggest one, but it accumulates.</p>
+
+
+
+<h3 class="wp-block-heading">Less chances for speculative generality</h3>
+
+
+
+<p class="wp-block-paragraph">Once you wrote all the code that you need, you plainly see which parts need to be abstracted away, and which not.</p>
+
+
+
+<p class="wp-block-paragraph">When you introduce abstractions without knowing all the details, you might easily overlook and overestimate the complexity of the problem, and prepare for scenarios that can&#8217;t possibly happen.</p>
+
+
+
+<p class="wp-block-paragraph">In other words, starting with abstractions exposes you to <a href="https://refactoring.guru/smells/speculative-generality">Speculative Generality</a> code smell. In my opinion, it&#8217;s one of the most dangerous <g class="gr_ gr_18 gr-alert gr_gramm gr_inline_cards gr_disable_anim_appear Grammar multiReplace" id="18" data-gr-id="18">one</g>. This small exemplifies a closely unidentified trait &#8211; over-engineering.</p>
+
+
+
+<h3 class="wp-block-heading">Less chances for wrong abstractions</h3>
+
+
+
+<p class="wp-block-paragraph">Starting with abstractions forces you to guess how the implementation will look like.  This may cause <a href="https://www.sandimetz.com/blog/2016/1/20/the-wrong-abstraction">wrong abstractions</a> in your code at the very beginning.</p>
+
+
+
+<h2 class="wp-block-heading"><g class="gr_ gr_14 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="14" data-gr-id="14"><g class="gr_ gr_16 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="16" data-gr-id="16">Sequential</g> </g>code doesn&#8217;t scale</h2>
+
+
+
+<p class="wp-block-paragraph">We shouldn&#8217;t stick to sequential code forever because in the long run, maintaining a sequential-only code is a nightmare. What was a bliss (no call stack) on a small scale, on a large scale becomes a curse (you can&#8217;t easily abstract some portions of the code<g class="gr_ gr_12 gr-alert gr_gramm gr_inline_cards gr_run_anim Punctuation multiReplace" id="12" data-gr-id="12">).</g></p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s when paradigms (OOP, FP), clean code, and other rules come into play. </p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<p class="wp-block-paragraph">Haw can we levarage the benefits of sequential coding and at the same time not fall into its pitfals? By managing complexity bottom-up!</p>
+
+
+
+<h2 class="wp-block-heading">Step 1: Start at the bottom</h2>
+
+
+
+<p class="wp-block-paragraph">Just start with showing what&#8217;s going on with the code, from head to toe. That means very flat code, possibly no abstractions, with room for abstractions later. </p>
+
+
+
+<p class="wp-block-paragraph">Remember, don&#8217;t speculate!</p>
+
+
+
+<ul class="wp-block-list"><li>use only those third parties that you&#8217;re certain about</li><li>don&#8217;t rely on other code in the codebase &#8211; it could be wrongly abstracted</li></ul>
+
+
+
+<p class="wp-block-paragraph">Also, remember that I only ask for <strong>starting</strong> this way.</p>
+
+
+
+<h2 class="wp-block-heading">Step 2: Move complexity up</h2>
+
+
+
+<p class="wp-block-paragraph">Only where you are done with the sequential solution, clean up the code (<em>if you find it cluttered</em>). </p>
+
+
+
+<p class="wp-block-paragraph">Cleaning up means usually introducing some pattern, class, function, whatever feels right in your case. But every cleaning comes down to one generality: <em class="">hoist&nbsp;the&nbsp;complexity&nbsp;to&nbsp;higher&nbsp;layers</em>.</p>
+
+
+
+<p class="wp-block-paragraph">Here is a big deal: <strong>you probably won&#8217;t abstract as much code as you would do, if you started with abstractions.</strong> Some code will remain at the bottom, and this is a huge win of <g class="gr_ gr_64 gr-alert gr_tiny gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="64" data-gr-id="64">&#8220;</g>bottom-up&#8221; approach. You&#8217;ve just found a simpler solution.</p>
+
+
+
+<p class="wp-block-paragraph"><em>Which code should be moved up and when?</em> &#8211; you may ask.</p>
+
+
+
+<p class="wp-block-paragraph">¯\_(ツ)_/¯</p>
+
+
+
+<p class="wp-block-paragraph">Very personal topic. I believe the answer is &#8211; when maintaining this sequential mess is not worth it. </p>
+
+
+
+<p class="wp-block-paragraph">For me, there are two symptoms of when to get rid of sequential code:</p>
+
+
+
+<ul class="wp-block-list"><li>repeated code</li><li>long procedure</li></ul>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t really see any other reasons why to get rid of sequential (remember: better from abstractions in many ways!) code.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">How does it relate to other principles?</h2>
+
+
+
+<h3 class="wp-block-heading">Agile</h3>
+
+
+
+<p class="wp-block-paragraph"><a href="https://en.wikipedia.org/wiki/The_Pragmatic_Programmer">Pragmatic Programmer</a> made a great point. Agile replaced the need for speculative generality.</p>
+
+
+
+<p class="wp-block-paragraph">Programmers had to be ready for unexpected. The more, the better.</p>
+
+
+
+<p class="wp-block-paragraph">But this is no longer true in agile reality. Agile means short feedback loops with our clients. Nowadays, we build software meeting specific requirements and validate the ideas quickly. We as programmers should aim for tailor-made (<em>sequential</em>) solutions because they can likely be rolled back in next iteration. </p>
+
+
+
+<p class="wp-block-paragraph">If you are in position to deliver quickly less general code (you are, if you work in agile environment), you definitely shouldn&#8217;t start with abstractions.</p>
+
+
+
+<h3 class="wp-block-heading">TDD</h3>
+
+
+
+<p class="wp-block-paragraph">Every TDD cycle (Red -&gt; Green -&gt; Refactor) is in line with managing complexity bottom-up. </p>
+
+
+
+<ol class="wp-block-list"><li><strong>Red</strong>. You start with writing a failing test, a new functionality.  <em>(complexity extends)</em></li><li><strong>Green</strong>. Then you make the test pass in the simplest possible way. Copy &amp; paste from Stack Overflow is more than welcome. We don&#8217;t engineer it yet. (<em>simplest, sequential solution</em>)</li><li><strong>Refactor</strong>. You are free to refactor the code now, add the craziest patterns and remove the tiniest duplications, because you have the safety net in form of tests. (<em>move complexity higher</em>)</li></ol>
+
+
+
+<p class="wp-block-paragraph">I would define TDD as &#8220;managing complexity bottom-up step by step&#8221;.</p>
+
+
+
+<h3 class="wp-block-heading">YAGNI</h3>
+
+
+
+<p class="wp-block-paragraph">This is my favorite rule of software development. I hate &#8220;just in case code&#8221;.</p>
+
+
+
+<p class="wp-block-paragraph">Abstractions and generalizations go together. The less abstractions, the less generalization, hopefully less unnecessary code.</p>
+
+
+
+<p class="wp-block-paragraph">If you start with abstractions, you automatically generalize your code. This might be expensive, if you don&#8217;t know all the details.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Recap</h2>
+
+
+
+<p class="wp-block-paragraph">Don&#8217;t start with abstractions. Start simple, possibly sequential, but don&#8217;t stay simple when it becomes a pain.</p>
+
+
+
+<p class="wp-block-paragraph">I believe nobody&#8217;s ever shared with me this thought in such a concise form. When I realized this simple rule, I had to write this post. </p>
+
+
+
+<p class="wp-block-paragraph">What do you think of it? Don&#8217;t hesitate to share your opinion!</p>
