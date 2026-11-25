@@ -64,7 +64,7 @@ pre {
   background: var(--code-background);
   font-size: 13px;
 }
-.hljs-string { color: var(--code-string); }
+.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-number { color: var(--code-string); }
 .hljs-comment { color: var(--code-comment); font-style: italic; }
-.hljs-keyword, .hljs-built_in, .hljs-literal { color: var(--code-keyword); }
-.hljs-title, .hljs-type { color: var(--code-name); }
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta, .hljs-selector-tag { color: var(--code-keyword); }
+.hljs-title, .hljs-type, .hljs-name, .hljs-attr, .hljs-attribute, .hljs-selector-class, .hljs-selector-id, .hljs-section { color: var(--code-name); }
