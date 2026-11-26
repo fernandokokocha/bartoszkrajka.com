@@ -1,5 +1,6 @@
 title: Bartosz Krajka
 url: https://bartoszkrajka.com
+timezone: UTC
 permalink: /:year/:month/:day/:title/
 defaults:
   - scope:
