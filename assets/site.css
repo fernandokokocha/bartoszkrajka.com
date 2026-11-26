@@ -71,6 +71,14 @@ pre {
 .hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta, .hljs-selector-tag { color: var(--code-keyword); }
 .hljs-title, .hljs-type, .hljs-name, .hljs-attr, .hljs-attribute, .hljs-selector-class, .hljs-selector-id, .hljs-section { color: var(--code-name); }
 
+.tagline {
+  font-size: clamp(36px, 9vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
 .posts { list-style: none; margin: 0; padding: 0; }
 .posts li { display: flex; gap: 16px; padding: 5px 0; }
 .posts a { text-decoration: none; }
