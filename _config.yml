@@ -8,7 +8,7 @@ defaults:
       layout: post
 nav:
   - title: Writing
-    url: /writing/
+    url: /
   - title: Projects
     url: /projects/
   - title: About

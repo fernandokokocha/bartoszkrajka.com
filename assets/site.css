@@ -36,12 +36,13 @@ header {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 18px;
-  margin-bottom: 24px;
+  margin-bottom: 48px;
 }
 .site-name { color: var(--text); font-weight: bold; text-decoration: none; }
 nav a { margin-right: 12px; text-decoration: none; }
 nav a:last-child { margin-right: 0; }
-nav a[aria-current] { text-decoration: underline; }
+nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+nav a:hover, .posts a:hover { text-decoration: underline; }
 
 figure { margin: 0 0 1em; }
 table {
@@ -69,3 +70,8 @@ pre {
 .hljs-comment { color: var(--code-comment); font-style: italic; }
 .hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta, .hljs-selector-tag { color: var(--code-keyword); }
 .hljs-title, .hljs-type, .hljs-name, .hljs-attr, .hljs-attribute, .hljs-selector-class, .hljs-selector-id, .hljs-section { color: var(--code-name); }
+
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts li { display: flex; gap: 16px; padding: 5px 0; }
+.posts a { text-decoration: none; }
+.posts time { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
