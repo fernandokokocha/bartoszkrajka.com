@@ -4,6 +4,7 @@
   --muted: #8F96A0;
   --link: #F2C94C;
   --rule: #30343B;
+  --shelf: #1C1F25;
   --code-background: #0E1013;
   --code-string: #9FD39F;
   --code-comment: #7A828E;
@@ -78,6 +79,41 @@ pre {
   text-transform: uppercase;
   margin: 0 0 20px;
 }
+
+.shelf h2 {
+  margin: 34px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.shelf:first-child h2 { margin-top: 0; }
+.shelf ul { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.shelf li { padding: 12px 16px; background: var(--shelf); border-radius: 8px; }
+.shelf h3 { margin: 0; font-size: 17px; }
+.shelf p { margin: 6px 0 0; }
+.shelf h3 a { color: var(--text); text-decoration: none; }
+.shelf h3 a:hover { color: var(--link); text-decoration: underline; }
+
+.crumb { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.crumb a { text-decoration: none; }
+.project h1 { margin: 0; font-size: 26px; }
+.project h1 .tags { vertical-align: 5px; }
+.project .summary { margin: 10px 0 0; font-size: 17px; }
+.tags { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 8px; vertical-align: 2px; }
+.tags span {
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 12px;
+  font-weight: normal;
+}
+.tag-rails { color: #FF8A80; }
+.tag-webgl { color: #7CC4FF; }
+.tag-csharp { color: #C3A6FF; }
+.tag-unity { color: #9FD39F; }
 
 .posts { list-style: none; margin: 0; padding: 0; }
 .posts li { display: flex; gap: 16px; padding: 5px 0; }

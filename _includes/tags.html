@@ -1,0 +1,1 @@
+<span class="tags">{% for tag in include.project.tags %}<span class="tag-{{ tag | downcase | replace: '#', 'sharp' }}">{{ tag }}</span>{% endfor %}</span>

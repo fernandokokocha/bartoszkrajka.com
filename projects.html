@@ -3,6 +3,19 @@ layout: default
 title: Projects
 permalink: /projects/
 ---
-<h2>papi</h2>
-<p>API spec done right. Design, review and version your API in one place.</p>
-<p><small>Close to release.</small></p>
+{% assign kinds = "Products,Games,Tools" | split: "," %}
+{%- for kind in kinds %}
+<section class="shelf">
+<h2>{{ kind }}</h2>
+<ul>
+{%- assign projects = site.projects | where: "kind", kind | sort: "order" %}
+{%- for project in projects %}
+<li>
+<h3><a href="{{ project.url }}">{{ project.title }}</a> {% include tags.html project=project %}</h3>
+<p>{{ project.summary }}</p>
+{% include project-meta.html project=project %}
+</li>
+{%- endfor %}
+</ul>
+</section>
+{%- endfor %}

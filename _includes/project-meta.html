@@ -1,0 +1,6 @@
+<p><small>
+{%- for link in include.project.links -%}
+{% unless forloop.first %} · {% endunless %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% if link.note %} ({{ link.note }}){% endif %}
+{%- endfor -%}
+{%- if include.project.status %}{% if include.project.links %} · {% endif %}{{ include.project.status }}{% endif -%}
+</small></p>

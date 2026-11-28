@@ -7,6 +7,10 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      type: projects
+    values:
+      layout: project
 nav:
   - title: Writing
     url: /
@@ -14,3 +18,7 @@ nav:
     url: /projects/
   - title: About
     url: /about/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/

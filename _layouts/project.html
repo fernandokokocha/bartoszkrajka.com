@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="project">
+<p class="crumb"><a href="/projects/">Projects</a> / {{ page.kind }}</p>
+<h1>{{ page.title }} {% include tags.html project=page %}</h1>
+<p class="summary">{{ page.summary }}</p>
+{% include project-meta.html project=page %}
+{{ content }}
+</article>
