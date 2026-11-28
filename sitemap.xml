@@ -1,0 +1,12 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign entries = site.posts | concat: site.projects | concat: site.html_pages %}
+{%- for entry in entries %}
+{%- unless entry.sitemap == false %}
+<url><loc>{{ entry.url | absolute_url }}</loc>{% if entry.last_modified_at %}<lastmod>{{ entry.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}</url>
+{%- endunless %}
+{%- endfor %}
+</urlset>

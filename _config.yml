@@ -1,4 +1,6 @@
 title: Bartosz Krajka
+description: A one-man lab
+share_image: /assets/share.png
 url: https://bartoszkrajka.com
 timezone: UTC
 permalink: /:year/:month/:day/:title/
