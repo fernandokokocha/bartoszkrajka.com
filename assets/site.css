@@ -1,8 +1,12 @@
+@font-face { font-family: Bringshoot; src: url(/assets/fonts/Bringshoot.ttf); font-display: block; }
+@font-face { font-family: LatoHeavy; src: url(/assets/fonts/Lato-Heavy.ttf); font-display: block; }
+
 :root {
+  --brand: #1ABC9C;
   --background: #15171B;
   --text: #DDE0E5;
   --muted: #8F96A0;
-  --link: #F2C94C;
+  --link: var(--brand);
   --rule: #30343B;
   --shelf: #1C1F25;
   --code-background: #0E1013;
@@ -13,11 +17,12 @@
 }
 
 * { box-sizing: border-box; }
+html { overflow-x: clip; }
 
 body {
   margin: 0 auto;
   max-width: 680px;
-  padding: 20px 16px 72px;
+  padding: 0 16px 72px;
   background: var(--background);
   color: var(--text);
   font-family: Verdana, sans-serif;
@@ -32,18 +37,55 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 22px 0; }
 h2 { font-size: 17px; margin-bottom: 0; }
 img { max-width: 100%; height: auto; background: #fff; }
 
-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 18px;
-  margin-bottom: 48px;
+header { margin-bottom: 44px; }
+.banner, nav {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
 }
-.site-name { color: var(--text); font-weight: bold; text-decoration: none; }
-nav a { margin-right: 12px; text-decoration: none; }
-nav a:last-child { margin-right: 0; }
-nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
-nav a:hover, .posts a:hover { text-decoration: underline; }
+.banner {
+  display: block;
+  padding-block: 56px 44px;
+  background: var(--brand);
+  text-align: center;
+  text-decoration: none;
+}
+.site-name {
+  display: block;
+  color: #fff;
+  font-family: Bringshoot, cursive;
+  font-size: clamp(56px, 13vw, 120px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.site-description {
+  display: block;
+  margin-top: 6px;
+  color: #000;
+  font-family: LatoHeavy, Verdana, sans-serif;
+  font-size: clamp(11px, 2.4vw, 17px);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+}
+nav {
+  display: flex;
+  gap: 40px;
+  padding-block: 16px;
+  background: var(--code-background);
+}
+nav a {
+  position: relative;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  color: #C9CCD1;
+  font-family: LatoHeavy, Verdana, sans-serif;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+nav a + a::before { content: "/"; position: absolute; left: -25px; color: #555; }
+nav a[aria-current], nav a:hover { color: var(--link); border-bottom-color: var(--link); }
+.posts a:hover { text-decoration: underline; }
 
 figure { margin: 0 0 1em; }
 table {

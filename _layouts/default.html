@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title | escape }} – {% endif %}{{ site.title }}</title>
 {% include meta.html %}
+<link rel="preload" href="/assets/fonts/Bringshoot.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/Lato-Heavy.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +15,10 @@
 </head>
 <body>
 <header>
-<a class="site-name" href="/">{{ site.title }}</a>
+<a class="banner" href="/">
+<span class="site-name">{{ site.title }}</span>
+<span class="site-description">{{ site.description }}</span>
+</a>
 <nav aria-label="Site">
 {%- for item in site.nav %}
 <a href="{{ item.url }}"{% if page.url == item.url or page.collection == "projects" and item.url == "/projects/" %} aria-current="page"{% endif %}>{{ item.title }}</a>
