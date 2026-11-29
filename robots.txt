@@ -2,6 +2,6 @@
 layout: null
 ---
 User-agent: *
-Allow: /
+{% if site.hidden_from_search_engines %}Disallow: /{% else %}Allow: /
 
-Sitemap: {{ "/sitemap.xml" | absolute_url }}
+Sitemap: {{ "/sitemap.xml" | absolute_url }}{% endif %}
