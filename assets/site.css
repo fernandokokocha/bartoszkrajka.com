@@ -178,6 +178,8 @@ pre {
 }
 .nugget blockquote + p { margin-top: 4px; padding-left: 34px; color: var(--muted); font-size: 16px; }
 
+.shelf small a, .project small a { font-size: 18px; }
+
 @media (max-width: 460px) {
   nav { gap: clamp(16px, 5vw, 20px); }
   nav a { font-size: clamp(12px, 3.7vw, 15px); }
