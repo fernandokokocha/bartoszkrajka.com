@@ -3,7 +3,7 @@ title: Zeus
 kind: Games
 order: 1
 tags: [WebGL]
-summary: "A city-builder in the browser, after <i>Zeus: Master of Olympus</i>. Unattended Claude sessions build it one slice at a time; I playtest and approve."
+summary: "A game inspired by <i>Zeus: Master of Olympus</i> (boy, do I love this game!). <br><br>It's ancient and magnificent, and so am I."
 links:
   - label: Play it
     url: https://fernandokokocha.github.io/zeus/

@@ -3,7 +3,7 @@ layout: default
 title: Projects
 permalink: /projects/
 ---
-{% assign kinds = "Products,Games,Tools" | split: "," %}
+{% assign kinds = "Products,Games" | split: "," %}
 {%- for kind in kinds %}
 <section class="shelf">
 <h2>{{ kind }}</h2>
@@ -11,7 +11,7 @@ permalink: /projects/
 {%- assign projects = site.projects | where: "kind", kind | sort: "order" %}
 {%- for project in projects %}
 <li>
-<h3><a href="{{ project.url }}">{{ project.title }}</a> {% include tags.html project=project %}</h3>
+<h3>{{ project.title }} {% include tags.html project=project %}</h3>
 <p>{{ project.summary }}</p>
 {% include project-meta.html project=project %}
 </li>
