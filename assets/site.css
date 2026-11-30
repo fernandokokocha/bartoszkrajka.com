@@ -59,7 +59,7 @@ header { margin-bottom: 44px; }
 .site-description {
   display: block;
   margin-top: 6px;
-  color: #fff;
+  color: var(--code-background);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 24px;
   font-style: italic;
