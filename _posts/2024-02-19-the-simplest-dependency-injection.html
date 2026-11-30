@@ -13,8 +13,8 @@ tags:
 - tests
 - typescript
 excerpt: "<p>Consider a method that calculates some ETA: Notice how add3WorkingDays
-  depends on the time when it&#8217;s called (result is initially now). Because of
-  that, you&#8217;d have trouble writing reliable unit tests for this. My recommendation:
+  depends on the time when it's called (result is initially now). Because of
+  that, you'd have trouble writing reliable unit tests for this. My recommendation:
   change the implicit dependency of now to explicit one and inject it: It takes only
   so much to implement dependency [&hellip;]</p>"
 render_with_liquid: false
@@ -45,7 +45,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Notice how <code>add3WorkingDays</code> depends on the time when it&#8217;s called (<code>result</code> is initially now). Because of that, you&#8217;d have trouble writing reliable unit tests for this. </p>
+<p class="wp-block-paragraph">Notice how <code>add3WorkingDays</code> depends on the time when it's called (<code>result</code> is initially now). Because of that, you'd have trouble writing reliable unit tests for this. </p>
 
 
 
@@ -59,7 +59,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">It takes only so much to implement <a href="https://en.wikipedia.org/wiki/Dependency_injection">dependency injection</a>, the most overcomplicated technique in the history of programming. You don&#8217;t need frameworks, containers, service locators, interfaces, or decorators. You only need to know how to parameterize a method.</p>
+<p class="wp-block-paragraph">It takes only so much to implement <a href="https://en.wikipedia.org/wiki/Dependency_injection">dependency injection</a>, the most overcomplicated technique in the history of programming. You don't need frameworks, containers, service locators, interfaces, or decorators. You only need to know how to parameterize a method.</p>
 
 
 
@@ -67,7 +67,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Does this mean you don&#8217;t want to introduce dependency injection later in the project, to avoid risky refactors? No. You can still have DI without changing the interface <strong>using the default parameter</strong>:</p>
+<p class="wp-block-paragraph">Does this mean you don't want to introduce dependency injection later in the project, to avoid risky refactors? No. You can still have DI without changing the interface <strong>using the default parameter</strong>:</p>
 
 
 
@@ -91,7 +91,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">When the list of rules is long and much easier to comprehend in isolation, you can inject a 1-item array in tests. Don&#8217;t forget to use types, so that your tests are reliable.</p>
+<p class="wp-block-paragraph">When the list of rules is long and much easier to comprehend in isolation, you can inject a 1-item array in tests. Don't forget to use types, so that your tests are reliable.</p>
 
 
 
@@ -179,7 +179,7 @@ console.log(new Random(() =&gt; 0.0).getRandomInt(1, 10)); // prints &quot;1&quo
 
 
 
-<p class="wp-block-paragraph">Instead of using <code>console.log</code> you can hide the concrete implementation of it behind an interface. This way it&#8217;s easily replaceable eg. in tests when you don&#8217;t want to pollute your console. Note how the interface is a useful feature here.</p>
+<p class="wp-block-paragraph">Instead of using <code>console.log</code> you can hide the concrete implementation of it behind an interface. This way it's easily replaceable eg. in tests when you don't want to pollute your console. Note how the interface is a useful feature here.</p>
 
 
 
@@ -291,7 +291,7 @@ new UserService(new InMemoryUserRepository([{ id: &#39;1&#39;, name: &#39;John D
 
 
 
-<p class="wp-block-paragraph">Note how there are two instances of dependency injection here. You can inject a <code>UserRepositry</code> (you don&#8217;t have to, but you want it in your tests). And you can inject initial values to <code>InMemoryUserRepository</code> (again, you don&#8217;t have to).</p>
+<p class="wp-block-paragraph">Note how there are two instances of dependency injection here. You can inject a <code>UserRepositry</code> (you don't have to, but you want it in your tests). And you can inject initial values to <code>InMemoryUserRepository</code> (again, you don't have to).</p>
 
 
 
@@ -308,7 +308,7 @@ new UserService(new InMemoryUserRepository([{ id: &#39;1&#39;, name: &#39;John D
 
 
 <ul class="wp-block-list">
-<li>Dependency injection is not a pattern, should be written all lowercase. Don&#8217;t be fooled by people who say that you need DI containers/service locators/frameworks to implement dependency injection.</li>
+<li>Dependency injection is not a pattern, should be written all lowercase. Don't be fooled by people who say that you need DI containers/service locators/frameworks to implement dependency injection.</li>
 
 
 
@@ -320,7 +320,7 @@ new UserService(new InMemoryUserRepository([{ id: &#39;1&#39;, name: &#39;John D
 
 
 
-<li>You can leverage the default parameter to introduce dependency injection without changing the callers&#8217; code.</li>
+<li>You can leverage the default parameter to introduce dependency injection without changing the callers' code.</li>
 
 
 

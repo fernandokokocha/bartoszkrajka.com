@@ -14,7 +14,7 @@ tags:
 excerpt: "<p>We often design our code so that one procedure comprises many classes,
   often grouped by layers. For example, in web dev, that could be controllers, models,
   repositories, etc: Layers are good. Often at least two layers are desirable for
-  maintainability: domain and low-level. If you&#8217;re like me, you like 2-5 layers
+  maintainability: domain and low-level. If you're like me, you like 2-5 layers
   but not too many. [&hellip;]</p>"
 render_with_liquid: false
 ---
@@ -27,11 +27,11 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Layers are good. Often at least two layers are desirable for maintainability: domain and low-level. If you&#8217;re like me, you like 2-5 layers but not too many. </p>
+<p class="wp-block-paragraph">Layers are good. Often at least two layers are desirable for maintainability: domain and low-level. If you're like me, you like 2-5 layers but not too many. </p>
 
 
 
-<p class="wp-block-paragraph">Now how do you test such code? It comes naturally to want to test each component separately and mock out the collaborators from other layers. I believe it’s because unit tests are said to be run “in isolation”:</p>
+<p class="wp-block-paragraph">Now how do you test such code? It comes naturally to want to test each component separately and mock out the collaborators from other layers. I believe it's because unit tests are said to be run “in isolation”:</p>
 
 
 
@@ -39,7 +39,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph"><strong>My advice &#8211; don&#8217;t automatically do this. Aim for this instead:</strong></p>
+<p class="wp-block-paragraph"><strong>My advice &#8211; don't automatically do this. Aim for this instead:</strong></p>
 
 
 
@@ -63,7 +63,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Sheer class tests don&#8217;t make enough of a <a href="https://www.yegor256.com/2022/07/05/safety-net.html">safety net</a> or an oracle. I bet you can remember code having 100% test coverage by singular class tests, yet still failing in production. </p>
+<p class="wp-block-paragraph">Sheer class tests don't make enough of a <a href="https://www.yegor256.com/2022/07/05/safety-net.html">safety net</a> or an oracle. I bet you can remember code having 100% test coverage by singular class tests, yet still failing in production. </p>
 
 
 
@@ -91,15 +91,15 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Such tests are better than none but don&#8217;t help too much in understanding the code. We can often do better. </p>
+<p class="wp-block-paragraph">Such tests are better than none but don't help too much in understanding the code. We can often do better. </p>
 
 
 
-<p class="wp-block-paragraph">Good spec offers a <em>triangulation</em> &#8211; a different way of looking at code instead of blindly repeating what&#8217;s in the code.</p>
+<p class="wp-block-paragraph">Good spec offers a <em>triangulation</em> &#8211; a different way of looking at code instead of blindly repeating what's in the code.</p>
 
 
 
-<p class="wp-block-paragraph">The collaboration of classes is usually harder to comprehend. That&#8217;s when the tests can help too. Expecting a certain behavior from a group of classes in the form of a test can be massively helpful in understanding what&#8217;s going on in the system.</p>
+<p class="wp-block-paragraph">The collaboration of classes is usually harder to comprehend. That's when the tests can help too. Expecting a certain behavior from a group of classes in the form of a test can be massively helpful in understanding what's going on in the system.</p>
 
 
 
@@ -107,7 +107,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Now that&#8217;s a biggie.</p>
+<p class="wp-block-paragraph">Now that's a biggie.</p>
 
 
 
@@ -123,7 +123,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Think about what happens when you want to bypass <strong>one class</strong> by removing one layer. You not only need to change tests of that class but also mocks of collaborator&#8217;s tests:</p>
+<p class="wp-block-paragraph">Think about what happens when you want to bypass <strong>one class</strong> by removing one layer. You not only need to change tests of that class but also mocks of collaborator's tests:</p>
 
 
 
@@ -155,7 +155,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">A common reaction is that it&#8217;s not a unit test if you test more than one class. You&#8217;re testing integration.</p>
+<p class="wp-block-paragraph">A common reaction is that it's not a unit test if you test more than one class. You're testing integration.</p>
 
 
 
@@ -169,7 +169,7 @@ render_with_liquid: false
 
 
 
-<h3 class="wp-block-heading">What&#8217;s a unit anyway?</h3>
+<h3 class="wp-block-heading">What's a unit anyway?</h3>
 
 
 
@@ -199,11 +199,11 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">There is also one more trait that is more questionable and it&#8217;s <strong>isolation</strong>. As I said in the beginning, unit tests are also said to be <strong>isolated</strong> and this word must carry more confusion.</p>
+<p class="wp-block-paragraph">There is also one more trait that is more questionable and it's <strong>isolation</strong>. As I said in the beginning, unit tests are also said to be <strong>isolated</strong> and this word must carry more confusion.</p>
 
 
 
-<p class="wp-block-paragraph"><strong>I&#8217;d argue the isolation of unit tests means the isolation from other tests</strong>. You should be able to run a particular test case without depending on others. </p>
+<p class="wp-block-paragraph"><strong>I'd argue the isolation of unit tests means the isolation from other tests</strong>. You should be able to run a particular test case without depending on others. </p>
 
 
 
@@ -211,7 +211,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Yes, units should not always go through the entire system. The unit can&#8217;t cross <em>something</em>. But this <em>something</em> is bigger than just a class.</p>
+<p class="wp-block-paragraph">Yes, units should not always go through the entire system. The unit can't cross <em>something</em>. But this <em>something</em> is bigger than just a class.</p>
 
 
 
@@ -228,7 +228,7 @@ render_with_liquid: false
 
 
 <blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
-<p class="wp-block-paragraph"><strong>Unit test</strong> &#8211; the most granular test in your system that fits in memory and doesn&#8217;t cross <strong><em>modules</em></strong>. </p>
+<p class="wp-block-paragraph"><strong>Unit test</strong> &#8211; the most granular test in your system that fits in memory and doesn't cross <strong><em>modules</em></strong>. </p>
 
 
 
@@ -283,7 +283,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">This is a very good idea. My point is that a combinatorial explosion is hard to notice from a distance. Like every other design concept should not be predicted but dealt with only after it&#8217;s become a real problem.</p>
+<p class="wp-block-paragraph">This is a very good idea. My point is that a combinatorial explosion is hard to notice from a distance. Like every other design concept should not be predicted but dealt with only after it's become a real problem.</p>
 
 
 
@@ -300,7 +300,7 @@ render_with_liquid: false
 
 
 <ul class="wp-block-list">
-<li>Don&#8217;t equate unit tests with class tests. This is lazy.</li>
+<li>Don't equate unit tests with class tests. This is lazy.</li>
 
 
 
@@ -316,7 +316,7 @@ render_with_liquid: false
 
 
 
-<li>You don&#8217;t have to mock every collaborator of your system under test. Mock on boundaries &#8211; 3rd parties or modules</li>
+<li>You don't have to mock every collaborator of your system under test. Mock on boundaries &#8211; 3rd parties or modules</li>
 </ul>
 
 

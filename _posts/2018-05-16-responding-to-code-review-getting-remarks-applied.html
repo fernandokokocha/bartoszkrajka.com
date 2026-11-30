@@ -20,25 +20,25 @@ render_with_liquid: false
 <h3>Responding to actionable comments</h3>
 <p>There are non-actionable and actionable comments.  For every actionable comment (bug, suggestion, request for clarification), the developer can respond in three ways.</p>
 <ol>
-<li>ignore it &#8211; that&#8217;s always an option, but don&#8217;t be this guy 😉</li>
+<li>ignore it &#8211; that's always an option, but don't be this guy 😉</li>
 <li>acknowledge it, but postpone the action (for example by leaving a TODO or creating a task)</li>
 <li>do it now &#8211; push some new code as a part of the review</li>
 </ol>
 <p>Think about the difference between the second and the third option.</p>
-<p>It feels obvious that <strong>the best time to act is now</strong> when everybody is in context. Possible delays with the fix could mean more time spent on getting in the loop. Let&#8217;s get it straight &#8211; <strong>if you put off the action for later, you degrade the quality of the code.</strong></p>
+<p>It feels obvious that <strong>the best time to act is now</strong> when everybody is in context. Possible delays with the fix could mean more time spent on getting in the loop. Let's get it straight &#8211; <strong>if you put off the action for later, you degrade the quality of the code.</strong></p>
 <p>On the other hand, if you fix a thing immediately, you block the code review. Reviewers have to wait for the new code to review it. You risk another context switching if it takes too long.</p>
-<p>It doesn&#8217;t seem that obvious which option to choose. To help you with deciding, let me bring up the famous <strong>2-Minute Rule</strong>.</p>
+<p>It doesn't seem that obvious which option to choose. To help you with deciding, let me bring up the famous <strong>2-Minute Rule</strong>.</p>
 <h3>2-Minute Rule</h3>
-<p>The rule comes from <a href="https://en.wikipedia.org/wiki/Getting_Things_Done">Getting Things Done</a> and has nothing to do with programming per se. It&#8217;s a part of task management system.</p>
+<p>The rule comes from <a href="https://en.wikipedia.org/wiki/Getting_Things_Done">Getting Things Done</a> and has nothing to do with programming per se. It's a part of task management system.</p>
 <p>It says:</p>
 <blockquote><p><strong>If it takes less than two minutes, then do it now.</strong></p></blockquote>
-<p>Simple but powerful. In fact, its magic is way beyond just reducing the number of tasks postponed for later. Immediate sweeping tiny tasks out of your way gives you the clarity in thinking in higher perspective. As David Allen says, <em>If the boat sinks, you don&#8217;t think about its course</em>.</p>
+<p>Simple but powerful. In fact, its magic is way beyond just reducing the number of tasks postponed for later. Immediate sweeping tiny tasks out of your way gives you the clarity in thinking in higher perspective. As David Allen says, <em>If the boat sinks, you don't think about its course</em>.</p>
 <p>Important note: 2-Minute Rule is not about <i>precisely </i>2 minute time. Rather it means <strong>a relatively little amount of time. Less than it would take to track the issue instead of resolving it immediately.  </strong>Specific time depends on the context. 2 minutes is a safe bet for personal, individual issues. In software engineering, it could be more (<em>or less</em>!).</p>
 <p>Feel free to make it &#8220;5-Minute Rule&#8221; if more convenient.</p>
 <h3>2-Minute Rule in code reviews</h3>
 <p>Let me only advertise that I find it surprisingly efficient in real life. Now it will be able to help us with responding to code review dilemmas.</p>
 <p><strong>You can establish a rule that if the commonly agreed fix takes less than 2/5/your-call minutes to do, then the dev is supposed to do it immediately.</strong></p>
-<p>Of course, there are numerous tasks that take time when implementing &#8220;quick&#8221; fixes &#8211; code, tests, linting, all the git things (commit &amp; push at least), CI loop. Feels to me that there&#8217;s not much we can do to spend only irrelevant amount of time on it.</p>
+<p>Of course, there are numerous tasks that take time when implementing &#8220;quick&#8221; fixes &#8211; code, tests, linting, all the git things (commit &amp; push at least), CI loop. Feels to me that there's not much we can do to spend only irrelevant amount of time on it.</p>
 <p>But still, most likely there exist such things. For instance:</p>
 <ul>
 <li>typos</li>
@@ -47,25 +47,25 @@ render_with_liquid: false
 <li>extracting variables/methods</li>
 </ul>
 <p>Those little nasty things tend to pile up to eventually become unmanageable monster called &#8220;legacy code&#8221;. The more you can get done immediately, the better. <a href="https://en.wikipedia.org/wiki/Broken_windows_theory">Broken windows theory</a>, anyone?</p>
-<p>And of course &#8211; <strong>the rule doesn&#8217;t say how to act in case of longer issues</strong>. If it&#8217;s something substantial, well, you will have to make your reviewers wait for it.</p>
+<p>And of course &#8211; <strong>the rule doesn't say how to act in case of longer issues</strong>. If it's something substantial, well, you will have to make your reviewers wait for it.</p>
 <h3>Benefits of this approach</h3>
 <ul>
-<li><strong>you don&#8217;t degrade the quality of the codebase</strong></li>
+<li><strong>you don't degrade the quality of the codebase</strong></li>
 <li>you do block the code review, but only for little time</li>
-<li>when you postpone a thing, you know it&#8217;s something worth it</li>
+<li>when you postpone a thing, you know it's something worth it</li>
 <li>it gives you a more systematic way of responding to code review comments. This thing is often neglected in the code review process but can help people in recognizing team standards.</li>
 <li>it gives you a clear way to escape pitfalls of tricky tasks
 <ul>
-<li><em>Hm, it&#8217;s not as easy as I thought. 2 minutes are long gone. Let me message my reviewers that it requires a separate task and more time to do</em></li>
+<li><em>Hm, it's not as easy as I thought. 2 minutes are long gone. Let me message my reviewers that it requires a separate task and more time to do</em></li>
 </ul>
 </li>
-<li>it&#8217;s a metric with all its benefits. It&#8217;s easier to discuss with numbers brought to the table:
+<li>it's a metric with all its benefits. It's easier to discuss with numbers brought to the table:
 <ul>
 <li><em>You know, this 2-minute rule is useless in our case. Our tests need 10 minutes on the CI, so people are getting distracted anyway. </em></li>
-<li>This sounds much better a discussion than, say: <em>I won&#8217;t fix it just now, because we need to ship it ASAP.</em></li>
+<li>This sounds much better a discussion than, say: <em>I won't fix it just now, because we need to ship it ASAP.</em></li>
 </ul>
 </li>
 </ul>
 <h3>Summary</h3>
-<p>Responding to comments is a part of The Art of Code Review. It shouldn&#8217;t be forgotten when establishing a process for code reviews in teams and companies.</p>
-<p>Moreover, real-life inspirations can influence and enhance this process. You don&#8217;t necessarily have to reinvent the wheel.</p>
+<p>Responding to comments is a part of The Art of Code Review. It shouldn't be forgotten when establishing a process for code reviews in teams and companies.</p>
+<p>Moreover, real-life inspirations can influence and enhance this process. You don't necessarily have to reinvent the wheel.</p>

@@ -12,23 +12,23 @@ tags:
 - personal
 - progress
 - ruby
-excerpt: "<p>Recently I&#8217;ve come across my Ruby code from 13 months ago. The
+excerpt: "<p>Recently I've come across my Ruby code from 13 months ago. The
   code regarded my very first task in a project, while I was about to leave the project.
   Those 13 months were enough to spot right away that the code was, well, bad.</p>"
 render_with_liquid: false
 ---
-<p>Recently I&#8217;ve come across my Ruby code from 13 months ago. The code regarded my very first task in a project, while I was about to leave the project. Those 13 months were enough to spot right away that the code was, well, bad.</p>
+<p>Recently I've come across my Ruby code from 13 months ago. The code regarded my very first task in a project, while I was about to leave the project. Those 13 months were enough to spot right away that the code was, well, bad.</p>
 <p><!--more--></p>
-<p>OK, it had some nice parts. It&#8217;s proved its correctness in the wild, had nice test coverage and was fairly understandable. However, the first word that came to mind when I was re-reviewing it was <strong>cluttered</strong>.</p>
-<p>Just to be clear &#8211; I like the situation! If you don&#8217;t like your code from ago, it means progress! 13 months of teamwork must have changed my mind.</p>
-<p>I&#8217;ll confess five sins of the code and show some advice from today&#8217;s point of view.</p>
-<p><em>(Unfortunately, I can&#8217;t show the source code, so I&#8217;ll be speaking in generalities)</em></p>
+<p>OK, it had some nice parts. It's proved its correctness in the wild, had nice test coverage and was fairly understandable. However, the first word that came to mind when I was re-reviewing it was <strong>cluttered</strong>.</p>
+<p>Just to be clear &#8211; I like the situation! If you don't like your code from ago, it means progress! 13 months of teamwork must have changed my mind.</p>
+<p>I'll confess five sins of the code and show some advice from today's point of view.</p>
+<p><em>(Unfortunately, I can't show the source code, so I'll be speaking in generalities)</em></p>
 <h3><em>puts</em> in production code</h3>
 <p>That just happened. I had no better idea how to handle it.</p>
-<p>It wasn&#8217;t the worst thing in the world. It worked <em>fine</em>. One drawback though &#8211; it pollutes the console during tests.</p>
+<p>It wasn't the worst thing in the world. It worked <em>fine</em>. One drawback though &#8211; it pollutes the console during tests.</p>
 <p><strong>Lesson learned</strong>: use logger as a configurable variable (dependency injection, if you prefer). In tests, inject RSpec double and test against received messages.</p>
 <h3>Only class methods</h3>
-<p>This cluttered the code and obscured the intention. The code had nothing to do with metaprogramming or anything clever, it was a simple call&amp;forget case. I&#8217;ve overcomplicated it.</p>
+<p>This cluttered the code and obscured the intention. The code had nothing to do with metaprogramming or anything clever, it was a simple call&amp;forget case. I've overcomplicated it.</p>
 <p><strong>Lesson learned</strong>: avoid class methods in simple cases.</p>
 <h3>All methods public</h3>
 <p>All 5 methods were public while only one was supposed to be called publicly.</p>
@@ -39,10 +39,10 @@ render_with_liquid: false
 <pre class="prettyprint">if $0 == __FILE__
   # run main method
 end</pre>
-<p>Again, TDD got me there. On retrospective, I started the TDD session with a wrong question. I asked myself: &#8220;<em>what should my script do?</em>&#8220;. I should have asked instead: &#8220;<em>what should my <strong>code</strong> do?</em>&#8220;, and then plug the console interface to such unopinionated code (<a href="https://en.wikipedia.org/wiki/Dependency_inversion_principle">D from SOLID</a>, if you&#8217;re curious).</p>
+<p>Again, TDD got me there. On retrospective, I started the TDD session with a wrong question. I asked myself: &#8220;<em>what should my script do?</em>&#8220;. I should have asked instead: &#8220;<em>what should my <strong>code</strong> do?</em>&#8220;, and then plug the console interface to such unopinionated code (<a href="https://en.wikipedia.org/wiki/Dependency_inversion_principle">D from SOLID</a>, if you're curious).</p>
 <p><strong>Lesson learned</strong>: encapsulate as much as possible into a Service Object. Make the script itself as straightforward as possible. It should only call the Service Object after unpacking the parameters from I/O.</p>
 <h3>Poor specs structure</h3>
 <p>As I mentioned, the code had a decent test coverage (thanks to TDD). Even my client boasted me &#8211; he could easily understand what was going on.</p>
 <p>However, there was a dozen of <code>it</code>s in a single <code>describe</code>, without nesting or anything. Each case was also lengthy and written similar to <a href="http://wiki.c2.com/?ArrangeActAssert">Arrange Act Assert</a> fashion.</p>
-<p>This is not how I write specs today and there&#8217;s a good reason for that. Returning to the code after some time caused me to read all the specs. It was clearly the fault of the structure of the specs.</p>
+<p>This is not how I write specs today and there's a good reason for that. Returning to the code after some time caused me to read all the specs. It was clearly the fault of the structure of the specs.</p>
 <p><strong>Lesson learned</strong>: boldly use <code>context</code>, <code>before</code>, and <code>let</code> to ease incidental diving into the code and specs.</p>

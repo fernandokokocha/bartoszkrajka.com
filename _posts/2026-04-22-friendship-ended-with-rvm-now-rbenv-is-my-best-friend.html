@@ -14,14 +14,14 @@ tags:
 - rbenv
 - rvm
 excerpt: "<p>After about 10 years, I had to break up with RVM &#8211; mostly because
-  a third party (Claude Code) wouldn’t cooperate. RVM works through shell functions.
+  a third party (Claude Code) wouldn't cooperate. RVM works through shell functions.
   When you install it, it wraps your cd command with a custom function that checks
   .ruby-version on every directory change. This only works in interactive shells that
   have loaded [&hellip;]</p>"
 render_with_liquid: false
 ---
 
-<p class="wp-block-paragraph">After about 10 years, I had to break up with RVM &#8211; mostly because a third party (Claude Code) wouldn’t cooperate.</p>
+<p class="wp-block-paragraph">After about 10 years, I had to break up with RVM &#8211; mostly because a third party (Claude Code) wouldn't cooperate.</p>
 
 
 
@@ -29,7 +29,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">rbenv works through <strong>shims</strong>. It puts a directory of tiny wrapper scripts (<code>~/.rbenv/shims/</code>) at the front of your PATH. Every time you call <code>ruby</code>, <code>bundle</code>, <code>rake</code>, or any ruby binary, you&#8217;re actually calling a shim. The shim reads <code>.ruby-version</code> from the current directory (walking up the tree if needed) and delegates to the right ruby version. It relies on standard PATH behavior rather than shell hooks.</p>
+<p class="wp-block-paragraph">rbenv works through <strong>shims</strong>. It puts a directory of tiny wrapper scripts (<code>~/.rbenv/shims/</code>) at the front of your PATH. Every time you call <code>ruby</code>, <code>bundle</code>, <code>rake</code>, or any ruby binary, you're actually calling a shim. The shim reads <code>.ruby-version</code> from the current directory (walking up the tree if needed) and delegates to the right ruby version. It relies on standard PATH behavior rather than shell hooks.</p>
 
 
 
@@ -37,8 +37,8 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Any tool that spawns subshells &#8211; CI runners, editors, AI coding assistants &#8211; often uses non-interactive shells that skip <code>.zshrc</code>. With RVM, that means version switching won&#8217;t happen unless you explicitly source it. With rbenv, as long as <code>~/.rbenv/shims</code> is in PATH, everything behaves the same as in your terminal.</p>
+<p class="wp-block-paragraph">Any tool that spawns subshells &#8211; CI runners, editors, AI coding assistants &#8211; often uses non-interactive shells that skip <code>.zshrc</code>. With RVM, that means version switching won't happen unless you explicitly source it. With rbenv, as long as <code>~/.rbenv/shims</code> is in PATH, everything behaves the same as in your terminal.</p>
 
 
 
-<p class="wp-block-paragraph">This was the original motivation: Claude Code spawns a fresh non-interactive subshell per Bash call, so RVM&#8217;s setup never ran and version switching simply didn&#8217;t happen.</p>
+<p class="wp-block-paragraph">This was the original motivation: Claude Code spawns a fresh non-interactive subshell per Bash call, so RVM's setup never ran and version switching simply didn't happen.</p>

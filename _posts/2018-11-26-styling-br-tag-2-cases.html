@@ -20,7 +20,7 @@ render_with_liquid: false
 <p><!--more--></p>
 <h3>1. Legacy layout</h3>
 <p>Once upon a time, there was a project with two divs, which depending on screen width, should be positioned horizontally or vertically. The solution &#8211; separate the divs with &lt;br&gt; tag&#8230;</p>
-<p>&#8230;so that now, if you want the divs next to each other, you can style the &lt;br&gt; tag! Of course, we&#8217;re talking <code>display: none;</code> property:</p>
+<p>&#8230;so that now, if you want the divs next to each other, you can style the &lt;br&gt; tag! Of course, we're talking <code>display: none;</code> property:</p>
 <p>You can switch between vertical and horizontal layout by only setting styles to this &lt;br&gt; tag, so we can do something like:</p>
 <pre class="prettyprint">.wrapper {
   @media screen and (min-width: 992px) {
@@ -30,7 +30,7 @@ render_with_liquid: false
   }
 }</pre>
 <p><em>(note that without wrapper we could easily break other parts of the application)</em></p>
-<p>The solution doesn&#8217;t fit 2018 (flexbox, anyone?) but I have to say &#8211; is pretty smart. (and I wasn&#8217;t the author &#8211; I just happened to do some fixes on such layout)</p>
+<p>The solution doesn't fit 2018 (flexbox, anyone?) but I have to say &#8211; is pretty smart. (and I wasn't the author &#8211; I just happened to do some fixes on such layout)</p>
 <h3>2. Legacy markdown processor</h3>
 <p>Another situation: on the backend side, there was the processor from markdown to HTML. Either by invalid inputs or invalid implementation, the output HTML from it was not always correct. There were some weird &lt;br&gt; tags all over the places, something like this:</p>
 <pre class="prettyprint">&lt;div class="description"&gt;
@@ -55,5 +55,5 @@ render_with_liquid: false
   }
 }</pre>
 <hr />
-<p>Note that both cases share &#8220;legacy&#8221; burden. I believe there&#8217;s no room for styling &lt;br&gt; in greenfields, or when you have enough time to refactor first. (<em>Flexbox master race!)</em></p>
+<p>Note that both cases share &#8220;legacy&#8221; burden. I believe there's no room for styling &lt;br&gt; in greenfields, or when you have enough time to refactor first. (<em>Flexbox master race!)</em></p>
 <p>PS. Did you know that <a href="https://google.github.io/styleguide/htmlcssguide.html#Document_Type">Google prefers &lt;br&gt; over &lt;br /&gt;</a>?</p>

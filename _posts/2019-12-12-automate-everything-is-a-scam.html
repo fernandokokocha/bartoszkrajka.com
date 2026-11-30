@@ -11,14 +11,14 @@ tags:
 - automation
 - docker
 excerpt: "<p>Nowadays I see people going crazy about automation. Everything must be
-  in Docker containers, If it&#8217;s not in docker, I ain&#8217;t touch it. Every
+  in Docker containers, If it's not in docker, I ain't touch it. Every
   task must be performed on the CI server, every repetitive task must be converted
   to a script, nothing in the MVP can the back office do manually. People are praised
   when [&hellip;]</p>"
 render_with_liquid: false
 ---
 
-<p class="wp-block-paragraph">Nowadays I see people going crazy about automation. Everything <strong>must</strong> be in Docker containers, <em>If it&#8217;s not in docker, I ain&#8217;t touch it</em>.</p>
+<p class="wp-block-paragraph">Nowadays I see people going crazy about automation. Everything <strong>must</strong> be in Docker containers, <em>If it's not in docker, I ain't touch it</em>.</p>
 
 
 
@@ -26,7 +26,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">I am on the very opposite side. I think automation generally isn&#8217;t worth it. It can be harmful to your project and see the trend of &#8220;automate everything&#8221; kinda crazy. Let me explain why.</p>
+<p class="wp-block-paragraph">I am on the very opposite side. I think automation generally isn't worth it. It can be harmful to your project and see the trend of &#8220;automate everything&#8221; kinda crazy. Let me explain why.</p>
 
 
 
@@ -34,11 +34,11 @@ render_with_liquid: false
 
 
 
-<h2 class="wp-block-heading">It ain&#8217;t gonna automate itself</h2>
+<h2 class="wp-block-heading">It ain't gonna automate itself</h2>
 
 
 
-<p class="wp-block-paragraph">When it comes to automation, the rule of thumb goes: <strong>you don&#8217;t want to spend more time on automation than it can save you</strong>.</p>
+<p class="wp-block-paragraph">When it comes to automation, the rule of thumb goes: <strong>you don't want to spend more time on automation than it can save you</strong>.</p>
 
 
 
@@ -46,12 +46,12 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Let&#8217;s see this in practice. <strong>Let&#8217;s compare a brand new bare Rails server versus the same Rails server dockerized</strong>. How much time does dockerizing save?</p>
+<p class="wp-block-paragraph">Let's see this in practice. <strong>Let's compare a brand new bare Rails server versus the same Rails server dockerized</strong>. How much time does dockerizing save?</p>
 
 
 
 <ul class="wp-block-list">
-<li>When it comes to starting a project, <code>rails new</code> followed by <code>rails s</code> works faster than doing the same inside docker. Docker requires more time to set config files up, insignificantly (everybody can look it up) but still. For the beginning of the project, let&#8217;s assume a tie.</li>
+<li>When it comes to starting a project, <code>rails new</code> followed by <code>rails s</code> works faster than doing the same inside docker. Docker requires more time to set config files up, insignificantly (everybody can look it up) but still. For the beginning of the project, let's assume a tie.</li>
 
 
 
@@ -67,7 +67,7 @@ render_with_liquid: false
 
 
 
-<li>To be fair, we shouldn&#8217;t count only new developers. &#8220;Old&#8221; devs happen to be the &#8220;new devs&#8221; from time to time &#8211; when they mess up with the project, move to a new machine, etc.</li>
+<li>To be fair, we shouldn't count only new developers. &#8220;Old&#8221; devs happen to be the &#8220;new devs&#8221; from time to time &#8211; when they mess up with the project, move to a new machine, etc.</li>
 </ul>
 
 
@@ -76,23 +76,23 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">I know what you&#8217;re thinking. The numbers are made up. That&#8217;s true, they&#8217;re based on my honest experience, but I&#8217;ve never measured it.</p>
+<p class="wp-block-paragraph">I know what you're thinking. The numbers are made up. That's true, they're based on my honest experience, but I've never measured it.</p>
 
 
 
-<p class="wp-block-paragraph">For many devs, the numbers feel very pessimistic. My colleagues had radically different perception &#8211; dockers save hours if not days. Good for them. From my point of view, it&#8217;s wishful thinking. We want things to smoothly automate, but in reality, it happens very rarely.</p>
+<p class="wp-block-paragraph">For many devs, the numbers feel very pessimistic. My colleagues had radically different perception &#8211; dockers save hours if not days. Good for them. From my point of view, it's wishful thinking. We want things to smoothly automate, but in reality, it happens very rarely.</p>
 
 
 
-<p class="wp-block-paragraph">Why do we have different perceptions? Because <strong>we&#8217;re talking about perceptions, not number.</strong></p>
+<p class="wp-block-paragraph">Why do we have different perceptions? Because <strong>we're talking about perceptions, not number.</strong></p>
 
 
 
-<p class="wp-block-paragraph"><strong>Metrics are lacking</strong>. Maybe I&#8217;m terribly wrong on how much time docker containers can save you. Because of that, I might underestimate the power of automation. But I don&#8217;t see the other side having metrics as the argument, either. Honestly, I have never seen numbers in discussion &#8220;is it worth automating or not&#8221;. Without numbers, I&#8217;m skeptical if it&#8217;s worth it.</p>
+<p class="wp-block-paragraph"><strong>Metrics are lacking</strong>. Maybe I'm terribly wrong on how much time docker containers can save you. Because of that, I might underestimate the power of automation. But I don't see the other side having metrics as the argument, either. Honestly, I have never seen numbers in discussion &#8220;is it worth automating or not&#8221;. Without numbers, I'm skeptical if it's worth it.</p>
 
 
 
-<p class="wp-block-paragraph">&#8220;I&#8217;m skeptical&#8221; doesn&#8217;t mean I always turn it down. Even though I have never measured, I can still <em>feel</em> some automation saving time. Namely two: </p>
+<p class="wp-block-paragraph">&#8220;I'm skeptical&#8221; doesn't mean I always turn it down. Even though I have never measured, I can still <em>feel</em> some automation saving time. Namely two: </p>
 
 
 
@@ -110,7 +110,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">The lack of metrics and my bad experience with automation make me very skeptical about automation. However, there&#8217;s more.</p>
+<p class="wp-block-paragraph">The lack of metrics and my bad experience with automation make me very skeptical about automation. However, there's more.</p>
 
 
 
@@ -118,7 +118,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">The upfront cost of the automation (<em>it ain&#8217;t gonna automate itself</em>) is one thing. Another thing is that automation needs to be maintained.</p>
+<p class="wp-block-paragraph">The upfront cost of the automation (<em>it ain't gonna automate itself</em>) is one thing. Another thing is that automation needs to be maintained.</p>
 
 
 
@@ -126,7 +126,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Let&#8217;s discuss three ideas from that post, in the context of automation: </p>
+<p class="wp-block-paragraph">Let's discuss three ideas from that post, in the context of automation: </p>
 
 
 
@@ -134,15 +134,15 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">That&#8217;s the title Law of leaky abstractions.</p>
+<p class="wp-block-paragraph">That's the title Law of leaky abstractions.</p>
 
 
 
-<p class="wp-block-paragraph">Speaking of automation &#8211; it&#8217;s impossible to write automation that is 100% bulletproof. The wet dream of all the &#8220;automators&#8221; &#8211; write a script once, and it works every single time to every single body. This isn&#8217;t reality. </p>
+<p class="wp-block-paragraph">Speaking of automation &#8211; it's impossible to write automation that is 100% bulletproof. The wet dream of all the &#8220;automators&#8221; &#8211; write a script once, and it works every single time to every single body. This isn't reality. </p>
 
 
 
-<p class="wp-block-paragraph">In reality, every automation breaks sooner or later &#8211; doesn&#8217;t work on somebody&#8217;s computer, some OS, some strange network occurs, etc. </p>
+<p class="wp-block-paragraph">In reality, every automation breaks sooner or later &#8211; doesn't work on somebody's computer, some OS, some strange network occurs, etc. </p>
 
 
 
@@ -154,7 +154,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">When we let it be, the automation gets worthless. The automation is there and takes your attention and cognitive load, but doesn&#8217;t serve its purpose. From my experience, <strong>leaky automation is close to no automation at all</strong>.</p>
+<p class="wp-block-paragraph">When we let it be, the automation gets worthless. The automation is there and takes your attention and cognitive load, but doesn't serve its purpose. From my experience, <strong>leaky automation is close to no automation at all</strong>.</p>
 
 
 
@@ -175,12 +175,12 @@ render_with_liquid: false
 
 
 <blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
-<p class="wp-block-paragraph">A metaphor that spoke to my colleague&#8217;s heart: when you automate pushing 5 buttons with another button, you wish to only work on that one button. Instead, as all automations are leaky, you now have 6 buttons to take care of.</p>
+<p class="wp-block-paragraph">A metaphor that spoke to my colleague's heart: when you automate pushing 5 buttons with another button, you wish to only work on that one button. Instead, as all automations are leaky, you now have 6 buttons to take care of.</p>
 </blockquote>
 
 
 
-<p class="wp-block-paragraph">In my experience, projects consist of multiple layers of automation that we hope to never need to learn. Among them, there&#8217;s a very thin layer of what the project is about. Eventually, it can be not clear what the project is actually about &#8211; do we develop features or handle automation?</p>
+<p class="wp-block-paragraph">In my experience, projects consist of multiple layers of automation that we hope to never need to learn. Among them, there's a very thin layer of what the project is about. Eventually, it can be not clear what the project is actually about &#8211; do we develop features or handle automation?</p>
 
 
 
@@ -192,23 +192,23 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">The fewer layers you operate on, the better you can learn them. Devs not knowing what&#8217;s under all the automation can harm your business. </p>
+<p class="wp-block-paragraph">The fewer layers you operate on, the better you can learn them. Devs not knowing what's under all the automation can harm your business. </p>
 
 
 
-<p class="wp-block-paragraph">My experience is that the vast majority of production issues aren&#8217;t &#8220;my&#8221; code, but &#8220;their&#8221; code that I didn&#8217;t understand or take time studying. Which leads us to another point.</p>
+<p class="wp-block-paragraph">My experience is that the vast majority of production issues aren't &#8220;my&#8221; code, but &#8220;their&#8221; code that I didn't understand or take time studying. Which leads us to another point.</p>
 
 
 
-<h4 class="wp-block-heading">3. The abstractions save us time working, but they don’t save us time learning </h4>
+<h4 class="wp-block-heading">3. The abstractions save us time working, but they don't save us time learning </h4>
 
 
 
-<p class="wp-block-paragraph">We shouldn&#8217;t think of automation as a way to avoid learning. Instead, think of automation as another book you need to read. With that in mind, you should be very picky about what layer you <strong><em>really </em></strong>need.</p>
+<p class="wp-block-paragraph">We shouldn't think of automation as a way to avoid learning. Instead, think of automation as another book you need to read. With that in mind, you should be very picky about what layer you <strong><em>really </em></strong>need.</p>
 
 
 
-<p class="wp-block-paragraph">If you&#8217;re not careful about it, you easily end up with 20 layers of automation of servers, tools, languages, libraries and all that kind of &#8220;magic&#8221;. Learning the whole stack is becoming impossible.</p>
+<p class="wp-block-paragraph">If you're not careful about it, you easily end up with 20 layers of automation of servers, tools, languages, libraries and all that kind of &#8220;magic&#8221;. Learning the whole stack is becoming impossible.</p>
 
 
 
@@ -220,7 +220,7 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph"><a href="https://bartoszkrajka.com/2019/04/17/how-to-communicate-in-it-extreme-visibility/">I&#8217;m a huge fan of visibility</a> in IT and consider this as the most efficient way of communicating. Visibility can be useful here as well. Leverage it and do what real businesses do with their processes:</p>
+<p class="wp-block-paragraph"><a href="https://bartoszkrajka.com/2019/04/17/how-to-communicate-in-it-extreme-visibility/">I'm a huge fan of visibility</a> in IT and consider this as the most efficient way of communicating. Visibility can be useful here as well. Leverage it and do what real businesses do with their processes:</p>
 
 
 

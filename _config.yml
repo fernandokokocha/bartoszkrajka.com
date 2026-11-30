@@ -24,3 +24,6 @@ collections:
   projects:
     output: true
     permalink: /projects/:name/
+
+kramdown:
+  smart_quotes: ["apos", "apos", "ldquo", "rdquo"]

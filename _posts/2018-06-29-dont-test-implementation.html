@@ -1,5 +1,5 @@
 ---
-title: Don’t Test Implementation
+title: Don't Test Implementation
 date: '2018-06-29 06:19:59 +0000'
 last_modified_at: '2019-03-19 15:06:08 +0000'
 permalink: "/2018/06/29/dont-test-implementation/"
@@ -10,19 +10,19 @@ categories:
 tags:
 - clean code
 - testing
-excerpt: "<p>Contrary to popular belief, I don&#8217;t think you should test as much
+excerpt: "<p>Contrary to popular belief, I don't think you should test as much
   as possible. I stand by smarter, not more numerous tests. But what makes tests smarter?</p>"
 render_with_liquid: false
 ---
-<p>Contrary to popular belief, I don&#8217;t think you should test as much as possible. I stand by smarter, not more numerous tests. But what makes tests smarter?</p>
+<p>Contrary to popular belief, I don't think you should test as much as possible. I stand by smarter, not more numerous tests. But what makes tests smarter?</p>
 <p><!--more--></p>
 <p>Of course, it depends on the system under test, but there are some rules of thumb. One of them being&#8230;</p>
 <blockquote><p>Test behavior, not implementation</p></blockquote>
 <p>In other words, tests should assert output, not the way it is produced. <em>Like the thing under test was a black box.</em></p>
-<p>Let&#8217;s nail this down on different levels of abstraction, starting with methods.</p>
+<p>Let's nail this down on different levels of abstraction, starting with methods.</p>
 <h3>On the method level</h3>
 <p>You should give an input and test an output. Nothing more.</p>
-<p>Take an example. Let&#8217;s test this method:</p>
+<p>Take an example. Let's test this method:</p>
 <pre class="prettyprint">def nl2br(str)
   str.gsub(/\n/, '&lt;br&gt;')
 end
@@ -35,10 +35,10 @@ expect(nl2br(input)).to eq(input.gsub(/\n/, '&lt;br&gt;'))
 <p>Instead, I would recommend to explicitly show what the resulting string looks like. Without any further method calls. Like this:</p>
 <pre class="prettyprint">expect(nl2br(input)).to eq('line 1&lt;br&gt;line 2&lt;br&gt;')
 </pre>
-<p>For more complex methods tests will very rarely remain that simple. This is ok, as long as you don&#8217;t put actual implementation into test code.</p>
-<p>Let&#8217;s discuss why.</p>
+<p>For more complex methods tests will very rarely remain that simple. This is ok, as long as you don't put actual implementation into test code.</p>
+<p>Let's discuss why.</p>
 <hr />
-<p>Two (and a half) reasons why you shouldn&#8217;t test implementation:</p>
+<p>Two (and a half) reasons why you shouldn't test implementation:</p>
 <ol>
 <li>Cementing the code</li>
 <li>Worse documentation</li>
@@ -46,20 +46,20 @@ expect(nl2br(input)).to eq(input.gsub(/\n/, '&lt;br&gt;'))
 </ol>
 <h4>Cementing the code</h4>
 <p><span class="TextRun SCXO147025231" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXO147025231">Too much implementation in the test can lead to a rigid code. In case of refactoring, it makes developers type every code change twice (in production code and tests). Those are two downsides of writing tests that many people complain about. These are completely valid points, but if you find yourself in that position, you probably test too much implementation.</span></span> You want your test to support your refactoring, not restrain you from it.</p>
-<p><span class="TextRun SCXO147025231" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXO147025231">What&#8217;s more, you want to be able to refactor at any given point without changing tests and implementation <strong>at the same time</strong>. You should only alter one at a time. One supports and validates the other.</span></span></p>
-<p>In short &#8211; testing behavior allows you to quickly refactor with the assurance that you didn&#8217;t break anything.</p>
+<p><span class="TextRun SCXO147025231" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXO147025231">What's more, you want to be able to refactor at any given point without changing tests and implementation <strong>at the same time</strong>. You should only alter one at a time. One supports and validates the other.</span></span></p>
+<p>In short &#8211; testing behavior allows you to quickly refactor with the assurance that you didn't break anything.</p>
 <h4>Worse documentation</h4>
 <p>Tests document the code. That is one of the easily forgotten or overlooked objectives.</p>
-<p>How do you like your documentation? <em>&#8220;Given X, the method produces&#8230; em&#8230; I don&#8217;t know, read the source code&#8221;</em>.  Doesn&#8217;t sound right. Some kind of elaboration instead of particular output is fine, but not at such low level.</p>
-<p>Rather you want to <em>triangulate </em>the perception of the code. If someone doesn&#8217;t understand the source code, you give them another chance.</p>
+<p>How do you like your documentation? <em>&#8220;Given X, the method produces&#8230; em&#8230; I don't know, read the source code&#8221;</em>.  Doesn't sound right. Some kind of elaboration instead of particular output is fine, but not at such low level.</p>
+<p>Rather you want to <em>triangulate </em>the perception of the code. If someone doesn't understand the source code, you give them another chance.</p>
 <p>I like thinking of unit test as a living equivalent of code comments that explain how it works:</p>
 <pre class="prettyprint"># Examples:
 #   issue.workflow_rule_by_attribute # =&gt; {'due_date' =&gt; 'required', 'start_date' =&gt; 'readonly'}
 </pre>
 <p>In that case, you probably want to see the output of the method, not the guts.</p>
 <h4>Worse design</h4>
-<p>There&#8217;s also the premise of TDD is that it leads to better design. That is because you don&#8217;t think ahead and focus on the present situation. You separate the phase of thinking (<em>input-output</em>) from the phase of implementation. In both cases, <a href="https://en.wikipedia.org/wiki/Transformation_Priority_Premise">you should take as little steps as possible</a>.</p>
-<p>I&#8217;m not the one to advocate this idea, but it&#8217;s noteworthy. And it&#8217;s against testing implementation.</p>
+<p>There's also the premise of TDD is that it leads to better design. That is because you don't think ahead and focus on the present situation. You separate the phase of thinking (<em>input-output</em>) from the phase of implementation. In both cases, <a href="https://en.wikipedia.org/wiki/Transformation_Priority_Premise">you should take as little steps as possible</a>.</p>
+<p>I'm not the one to advocate this idea, but it's noteworthy. And it's against testing implementation.</p>
 <h3>On the class level</h3>
 <p>&#8220;Test behavior, not implementation&#8221; rule for classes means testing via its public interface.</p>
 <p>The gain is the same:</p>
@@ -71,10 +71,10 @@ expect(nl2br(input)).to eq(input.gsub(/\n/, '&lt;br&gt;'))
 <p>Of course, there are classes that use dependencies, so the tests will be more complicated than <em>input-output</em>. You probably want to mock something from time to time. No worries. The way a class communicates with the external world I still consider a &#8220;public interface&#8221;.</p>
 <h3>On the system level</h3>
 <p>On the level of the whole system, almost everything seems like testing implementation. Either a test case is end-to-end, or examines implementation.</p>
-<p><strong>If it was possible, I would end-to-end test every possible case of the app usage</strong>. But it&#8217;s simply too expensive. The sense of testing individual components rather than the app as a whole comes from the expensiveness of end-to-end testing in general.</p>
-<p>What should be the granularity of the units we test? In Rails, you could stop at testing every controller and models, as there is no app without controllers and models. In-between steps like decorators, service objects etc. &#8211; they can be seen as implementation details, and therefore tested not directly. In reality, there&#8217;s too much orchestration in performing eg. the model test to assure every branch in a decorator.</p>
+<p><strong>If it was possible, I would end-to-end test every possible case of the app usage</strong>. But it's simply too expensive. The sense of testing individual components rather than the app as a whole comes from the expensiveness of end-to-end testing in general.</p>
+<p>What should be the granularity of the units we test? In Rails, you could stop at testing every controller and models, as there is no app without controllers and models. In-between steps like decorators, service objects etc. &#8211; they can be seen as implementation details, and therefore tested not directly. In reality, there's too much orchestration in performing eg. the model test to assure every branch in a decorator.</p>
 <p>Anyway, I would suggest starting with high-level tests. As the app grows, locate the units that concentrate more complicated logic and unit test it. This is somehow related to <a href="https://en.wikipedia.org/wiki/Acceptance_test%E2%80%93driven_development">ATDD</a> approach.</p>
 <h3>Finale</h3>
-<p>This is the first article on what you should not test, and probably not the last one. As I said at the beginning, I care for better tests, not more tests in general. As programmers, the code is our enemy. Let&#8217;s have it as little as possible.</p>
-<p><strong>EDIT (2018-07-20)</strong>: I&#8217;ve discovered a nice blog post about <a href="http://randycoulman.com/blog/2016/12/20/tautological-tests/">tautological tests</a>. It explains the topic even further.</p>
-<p><strong>EDIT (2018-09-26)</strong>: <a href="https://www.reddit.com/r/programming/comments/9fvhry/ian_cooper_tdd_where_did_it_all_go_wrong/">This talk</a> is excellent in why you shouldn&#8217;t be testing implementation.</p>
+<p>This is the first article on what you should not test, and probably not the last one. As I said at the beginning, I care for better tests, not more tests in general. As programmers, the code is our enemy. Let's have it as little as possible.</p>
+<p><strong>EDIT (2018-07-20)</strong>: I've discovered a nice blog post about <a href="http://randycoulman.com/blog/2016/12/20/tautological-tests/">tautological tests</a>. It explains the topic even further.</p>
+<p><strong>EDIT (2018-09-26)</strong>: <a href="https://www.reddit.com/r/programming/comments/9fvhry/ian_cooper_tdd_where_did_it_all_go_wrong/">This talk</a> is excellent in why you shouldn't be testing implementation.</p>

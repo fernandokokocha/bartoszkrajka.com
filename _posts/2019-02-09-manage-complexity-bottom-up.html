@@ -40,11 +40,11 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">Let&#8217;s start with apologies to an old friend, nowadays somehow despited, from our early days of programming &#8211; sequential code. </p>
+<p class="wp-block-paragraph">Let's start with apologies to an old friend, nowadays somehow despited, from our early days of programming &#8211; sequential code. </p>
 
 
 
-<p class="wp-block-paragraph">By sequential <g class="gr_ gr_6 gr-alert gr_gramm gr_inline_cards gr_run_anim Punctuation only-ins replaceWithoutSep" id="6" data-gr-id="6">code</g> I mean everything inline. Don&#8217;t write functions and classes. What&#8217;s more, don&#8217;t even refer to external world, other than maybe:</p>
+<p class="wp-block-paragraph">By sequential <g class="gr_ gr_6 gr-alert gr_gramm gr_inline_cards gr_run_anim Punctuation only-ins replaceWithoutSep" id="6" data-gr-id="6">code</g> I mean everything inline. Don't write functions and classes. What's more, don't even refer to external world, other than maybe:</p>
 
 
 
@@ -52,15 +52,15 @@ render_with_liquid: false
 
 
 
-<p class="wp-block-paragraph">If there&#8217;s any uncertainty about behavior of that third party, don&#8217;t go for it.</p>
+<p class="wp-block-paragraph">If there's any uncertainty about behavior of that third party, don't go for it.</p>
 
 
 
-<p class="wp-block-paragraph">If there&#8217;s any uncertainty about other part of the app, don&#8217;t call it.</p>
+<p class="wp-block-paragraph">If there's any uncertainty about other part of the app, don't call it.</p>
 
 
 
-<p class="wp-block-paragraph">If there&#8217;s <g class="gr_ gr_7 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins doubleReplace replaceWithoutSep" id="7" data-gr-id="7">possibility</g> that <g class="gr_ gr_4 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar multiReplace" id="4" data-gr-id="4">other</g> part of the app is a leaky or wrong abstraction, don&#8217;t call it.</p>
+<p class="wp-block-paragraph">If there's <g class="gr_ gr_7 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins doubleReplace replaceWithoutSep" id="7" data-gr-id="7">possibility</g> that <g class="gr_ gr_4 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar multiReplace" id="4" data-gr-id="4">other</g> part of the app is a leaky or wrong abstraction, don't call it.</p>
 
 
 
@@ -107,14 +107,14 @@ en:
 
 <pre class="wp-block-code"><code># cars/index.haml
 %head
-  %title= t(‘site.title') 
+  %title= t('site.title') 
 %body
   %table
     %tbody
       %tr
-        %td= t(‘cars.index.id_label') 
-        %td= t(‘cars.index.make_label') 
-        %td= t(‘cars.index.model_label') 
+        %td= t('cars.index.id_label') 
+        %td= t('cars.index.make_label') 
+        %td= t('cars.index.model_label') 
       - @cars.each do |car|
         %tr
           %td= car.id
@@ -165,7 +165,7 @@ en:
 
 
 
-<ul class="wp-block-list"><li>Which one would you prefer? (<em>if you never had to grow the view</em>)</li><li>Which one do you think a new person in the project would prefer?</li><li>Which one do you think a person who scans the file to quickly comprehend what&#8217;s going one would prefer? </li></ul>
+<ul class="wp-block-list"><li>Which one would you prefer? (<em>if you never had to grow the view</em>)</li><li>Which one do you think a new person in the project would prefer?</li><li>Which one do you think a person who scans the file to quickly comprehend what's going one would prefer? </li></ul>
 
 
 
@@ -181,7 +181,7 @@ en:
 
 
 
-<p class="wp-block-paragraph">On the other hand, when the program consists of multiple classes, functions etc., the flow jumps from one place to another.  To comprehend what&#8217;s really going on, one has to comprehend each piece separately and memorize&nbsp;the whole call stack. That&#8217;s an overhead, maybe not the biggest one, but it accumulates.</p>
+<p class="wp-block-paragraph">On the other hand, when the program consists of multiple classes, functions etc., the flow jumps from one place to another.  To comprehend what's really going on, one has to comprehend each piece separately and memorize&nbsp;the whole call stack. That's an overhead, maybe not the biggest one, but it accumulates.</p>
 
 
 
@@ -193,11 +193,11 @@ en:
 
 
 
-<p class="wp-block-paragraph">When you introduce abstractions without knowing all the details, you might easily overlook and overestimate the complexity of the problem, and prepare for scenarios that can&#8217;t possibly happen.</p>
+<p class="wp-block-paragraph">When you introduce abstractions without knowing all the details, you might easily overlook and overestimate the complexity of the problem, and prepare for scenarios that can't possibly happen.</p>
 
 
 
-<p class="wp-block-paragraph">In other words, starting with abstractions exposes you to <a href="https://refactoring.guru/smells/speculative-generality">Speculative Generality</a> code smell. In my opinion, it&#8217;s one of the most dangerous <g class="gr_ gr_18 gr-alert gr_gramm gr_inline_cards gr_disable_anim_appear Grammar multiReplace" id="18" data-gr-id="18">one</g>. This small exemplifies a closely unidentified trait &#8211; over-engineering.</p>
+<p class="wp-block-paragraph">In other words, starting with abstractions exposes you to <a href="https://refactoring.guru/smells/speculative-generality">Speculative Generality</a> code smell. In my opinion, it's one of the most dangerous <g class="gr_ gr_18 gr-alert gr_gramm gr_inline_cards gr_disable_anim_appear Grammar multiReplace" id="18" data-gr-id="18">one</g>. This small exemplifies a closely unidentified trait &#8211; over-engineering.</p>
 
 
 
@@ -209,15 +209,15 @@ en:
 
 
 
-<h2 class="wp-block-heading"><g class="gr_ gr_14 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="14" data-gr-id="14"><g class="gr_ gr_16 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="16" data-gr-id="16">Sequential</g> </g>code doesn&#8217;t scale</h2>
+<h2 class="wp-block-heading"><g class="gr_ gr_14 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="14" data-gr-id="14"><g class="gr_ gr_16 gr-alert gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="16" data-gr-id="16">Sequential</g> </g>code doesn't scale</h2>
 
 
 
-<p class="wp-block-paragraph">We shouldn&#8217;t stick to sequential code forever because in the long run, maintaining a sequential-only code is a nightmare. What was a bliss (no call stack) on a small scale, on a large scale becomes a curse (you can&#8217;t easily abstract some portions of the code<g class="gr_ gr_12 gr-alert gr_gramm gr_inline_cards gr_run_anim Punctuation multiReplace" id="12" data-gr-id="12">).</g></p>
+<p class="wp-block-paragraph">We shouldn't stick to sequential code forever because in the long run, maintaining a sequential-only code is a nightmare. What was a bliss (no call stack) on a small scale, on a large scale becomes a curse (you can't easily abstract some portions of the code<g class="gr_ gr_12 gr-alert gr_gramm gr_inline_cards gr_run_anim Punctuation multiReplace" id="12" data-gr-id="12">).</g></p>
 
 
 
-<p class="wp-block-paragraph">That&#8217;s when paradigms (OOP, FP), clean code, and other rules come into play. </p>
+<p class="wp-block-paragraph">That's when paradigms (OOP, FP), clean code, and other rules come into play. </p>
 
 
 
@@ -233,15 +233,15 @@ en:
 
 
 
-<p class="wp-block-paragraph">Just start with showing what&#8217;s going on with the code, from head to toe. That means very flat code, possibly no abstractions, with room for abstractions later. </p>
+<p class="wp-block-paragraph">Just start with showing what's going on with the code, from head to toe. That means very flat code, possibly no abstractions, with room for abstractions later. </p>
 
 
 
-<p class="wp-block-paragraph">Remember, don&#8217;t speculate!</p>
+<p class="wp-block-paragraph">Remember, don't speculate!</p>
 
 
 
-<ul class="wp-block-list"><li>use only those third parties that you&#8217;re certain about</li><li>don&#8217;t rely on other code in the codebase &#8211; it could be wrongly abstracted</li></ul>
+<ul class="wp-block-list"><li>use only those third parties that you're certain about</li><li>don't rely on other code in the codebase &#8211; it could be wrongly abstracted</li></ul>
 
 
 
@@ -261,7 +261,7 @@ en:
 
 
 
-<p class="wp-block-paragraph">Here is a big deal: <strong>you probably won&#8217;t abstract as much code as you would do, if you started with abstractions.</strong> Some code will remain at the bottom, and this is a huge win of <g class="gr_ gr_64 gr-alert gr_tiny gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="64" data-gr-id="64">&#8220;</g>bottom-up&#8221; approach. You&#8217;ve just found a simpler solution.</p>
+<p class="wp-block-paragraph">Here is a big deal: <strong>you probably won't abstract as much code as you would do, if you started with abstractions.</strong> Some code will remain at the bottom, and this is a huge win of <g class="gr_ gr_64 gr-alert gr_tiny gr_gramm gr_inline_cards gr_run_anim Grammar only-ins replaceWithoutSep" id="64" data-gr-id="64">&#8220;</g>bottom-up&#8221; approach. You've just found a simpler solution.</p>
 
 
 
@@ -285,7 +285,7 @@ en:
 
 
 
-<p class="wp-block-paragraph">I don&#8217;t really see any other reasons why to get rid of sequential (remember: better from abstractions in many ways!) code.</p>
+<p class="wp-block-paragraph">I don't really see any other reasons why to get rid of sequential (remember: better from abstractions in many ways!) code.</p>
 
 
 
@@ -313,7 +313,7 @@ en:
 
 
 
-<p class="wp-block-paragraph">If you are in position to deliver quickly less general code (you are, if you work in agile environment), you definitely shouldn&#8217;t start with abstractions.</p>
+<p class="wp-block-paragraph">If you are in position to deliver quickly less general code (you are, if you work in agile environment), you definitely shouldn't start with abstractions.</p>
 
 
 
@@ -325,7 +325,7 @@ en:
 
 
 
-<ol class="wp-block-list"><li><strong>Red</strong>. You start with writing a failing test, a new functionality.  <em>(complexity extends)</em></li><li><strong>Green</strong>. Then you make the test pass in the simplest possible way. Copy &amp; paste from Stack Overflow is more than welcome. We don&#8217;t engineer it yet. (<em>simplest, sequential solution</em>)</li><li><strong>Refactor</strong>. You are free to refactor the code now, add the craziest patterns and remove the tiniest duplications, because you have the safety net in form of tests. (<em>move complexity higher</em>)</li></ol>
+<ol class="wp-block-list"><li><strong>Red</strong>. You start with writing a failing test, a new functionality.  <em>(complexity extends)</em></li><li><strong>Green</strong>. Then you make the test pass in the simplest possible way. Copy &amp; paste from Stack Overflow is more than welcome. We don't engineer it yet. (<em>simplest, sequential solution</em>)</li><li><strong>Refactor</strong>. You are free to refactor the code now, add the craziest patterns and remove the tiniest duplications, because you have the safety net in form of tests. (<em>move complexity higher</em>)</li></ol>
 
 
 
@@ -345,7 +345,7 @@ en:
 
 
 
-<p class="wp-block-paragraph">If you start with abstractions, you automatically generalize your code. This might be expensive, if you don&#8217;t know all the details.</p>
+<p class="wp-block-paragraph">If you start with abstractions, you automatically generalize your code. This might be expensive, if you don't know all the details.</p>
 
 
 
@@ -357,12 +357,12 @@ en:
 
 
 
-<p class="wp-block-paragraph">Don&#8217;t start with abstractions. Start simple, possibly sequential, but don&#8217;t stay simple when it becomes a pain.</p>
+<p class="wp-block-paragraph">Don't start with abstractions. Start simple, possibly sequential, but don't stay simple when it becomes a pain.</p>
 
 
 
-<p class="wp-block-paragraph">I believe nobody&#8217;s ever shared with me this thought in such a concise form. When I realized this simple rule, I had to write this post. </p>
+<p class="wp-block-paragraph">I believe nobody's ever shared with me this thought in such a concise form. When I realized this simple rule, I had to write this post. </p>
 
 
 
-<p class="wp-block-paragraph">What do you think of it? Don&#8217;t hesitate to share your opinion!</p>
+<p class="wp-block-paragraph">What do you think of it? Don't hesitate to share your opinion!</p>
