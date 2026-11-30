@@ -23,7 +23,7 @@ jobs:
         with:
           bundler-cache: true
       - uses: actions/configure-pages@v5
-      - run: bundle exec jekyll build --config _config.yml,_config.preview.yml
+      - run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@v3
