@@ -160,3 +160,26 @@ pre {
 .posts li { display: flex; gap: 16px; padding: 5px 0; }
 .posts a { text-decoration: none; }
 .posts time { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.nugget { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.nugget:first-child { padding-top: 0; }
+.nugget:last-child { border-bottom: 0; }
+.nugget > a { color: var(--muted); font-size: 13px; text-decoration: none; }
+.nugget > a:hover { color: var(--link); text-decoration: underline; }
+.nugget p { margin: 8px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.45; }
+.nugget blockquote { position: relative; margin: 0; padding-left: 34px; font-style: italic; }
+.nugget blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  color: var(--brand);
+  font: 56px/1 Georgia, "Times New Roman", serif;
+}
+.nugget blockquote + p { margin-top: 4px; padding-left: 34px; color: var(--muted); font-size: 16px; }
+
+@media (max-width: 460px) {
+  nav { gap: clamp(16px, 5vw, 20px); }
+  nav a { font-size: clamp(12px, 3.7vw, 15px); }
+  nav a + a::before { left: calc(clamp(16px, 5vw, 20px) / -2 - 3px); }
+}

@@ -1,0 +1,13 @@
+---
+layout: default
+title: Nuggets
+permalink: /nuggets/
+---
+{% assign nuggets = site.nuggets | sort: "date" | reverse %}
+{%- for nugget in nuggets %}
+{%- assign anchor = nugget.date | date: "%Y-%m-%d" | append: "-" | append: nugget.slug %}
+<article class="nugget" id="{{ anchor }}">
+<a href="#{{ anchor }}"><time datetime="{{ nugget.date | date_to_xmlschema }}">{{ nugget.date | date: "%Y-%m-%d" }}</time></a>
+{{ nugget.content }}
+</article>
+{%- endfor %}

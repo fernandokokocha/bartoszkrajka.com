@@ -16,11 +16,15 @@ defaults:
 nav:
   - title: Writing
     url: /
+  - title: Nuggets
+    url: /nuggets/
   - title: Projects
     url: /projects/
   - title: About
     url: /about/
 collections:
+  nuggets:
+    output: false
   projects:
     output: true
     permalink: /projects/:name/
