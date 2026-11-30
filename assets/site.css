@@ -44,7 +44,7 @@ header { margin-bottom: 44px; }
 }
 .banner {
   display: block;
-  padding-block: 56px 44px;
+  padding-block: 44px 16px;
   background: var(--brand);
   text-align: center;
   text-decoration: none;
@@ -68,7 +68,7 @@ header { margin-bottom: 44px; }
 nav {
   display: flex;
   gap: 40px;
-  padding-block: 16px;
+  padding-block: 12px;
   background: var(--code-background);
 }
 nav a {
